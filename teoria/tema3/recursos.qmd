@@ -74,5 +74,5 @@ Tema 3 · Recursos
 ::: {.lesson-nav}
 [← Anterior](tarjetas.qmd)
 
-[Siguiente →](../../index.qmd)
+[Siguiente →](../tema4/01-modelos.qmd)
 :::

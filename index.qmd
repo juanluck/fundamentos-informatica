@@ -78,6 +78,22 @@ toc: false
     </div>
   </section>
 
-  <footer class="running-foot"><span>Fundamentos de Informática</span><span>Temas 1, 2 y 3</span></footer>
+  <section class="lesson-section">
+    <h2>Tema 4 · Bases de datos</h2>
+    <p>Conocemos el origen y el destino de un vuelo. <strong>¿Cómo averiguamos cuántos asientos tiene el avión si el horario no incluye ese dato?</strong></p>
+    <div class="lesson-list" aria-label="Lecciones del Tema 4">
+      <a class="lesson-link" href="teoria/tema4/01-modelos.html"><span class="lesson-number">4.1</span><span class="lesson-title">¿Para qué sirve una base de datos?</span><span class="lesson-arrow" aria-hidden="true">→</span></a>
+      <a class="lesson-link" href="teoria/tema4/02-relacionales.html"><span class="lesson-number">4.2</span><span class="lesson-title">¿Cómo se relacionan las tablas?</span><span class="lesson-arrow" aria-hidden="true">→</span></a>
+      <a class="lesson-link" href="teoria/tema4/03-sql.html"><span class="lesson-number">4.3</span><span class="lesson-title">¿Cómo se trabaja con SQL?</span><span class="lesson-arrow" aria-hidden="true">→</span></a>
+      <a class="lesson-link exercise-link" href="teoria/tema4/ejercicios.html"><span class="lesson-number">E</span><span class="lesson-title">Ejercicios</span><span class="lesson-arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="theme-resources" aria-label="Recursos complementarios del Tema 4">
+      <span class="theme-resources-label">RECURSOS DEL TEMA</span>
+      <a href="teoria/tema4/tarjetas.html"><b>Tarjetas de repaso</b><small>18 preguntas y respuestas</small></a>
+      <a href="teoria/tema4/recursos.html"><b>Material complementario</b><small>diapositivas con notas · SQLite · consultas SQL</small></a>
+    </div>
+  </section>
+
+  <footer class="running-foot"><span>Fundamentos de Informática</span><span>Temas 1, 2, 3 y 4</span></footer>
 </article>
 ```

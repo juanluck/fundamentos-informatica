@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 210" width="520" height="210" role="img">
+<title>De un vuelo a la capacidad de su modelo</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#132A3A"/></marker></defs>
+<g font-family="Verdana, sans-serif" fill="#132A3A" text-anchor="middle" font-size="17">
+<text x="142" y="23" font-size="17" font-weight="700" fill="#132A3A">VUELOS</text>
+<text x="406" y="23" font-size="17" font-weight="700" fill="#132A3A">FLOTA</text>
+<text x="70.5" y="58" font-size="17" font-weight="400" fill="#132A3A">Código</text>
+<rect x="8" y="73" width="125" height="47" rx="5" fill="#E1EBEC" stroke="#132A3A"/>
+<text x="70.5" y="102.5" font-size="17" font-weight="700" fill="#132A3A">1257</text>
+<text x="207.5" y="58" font-size="17" font-weight="400" fill="#132A3A">Modelo</text>
+<rect x="145" y="73" width="125" height="47" rx="5" fill="#F5E5D3" stroke="#132A3A"/>
+<text x="207.5" y="102.5" font-size="17" font-weight="700" fill="#132A3A">MD-88</text>
+<text x="346.0" y="58" font-size="17" font-weight="400" fill="#132A3A">Modelo</text>
+<rect x="290" y="73" width="112" height="47" rx="5" fill="#F5E5D3" stroke="#132A3A"/>
+<text x="346.0" y="102.5" font-size="17" font-weight="700" fill="#132A3A">MD-88</text>
+<text x="464.5" y="58" font-size="17" font-weight="400" fill="#132A3A">Asientos</text>
+<rect x="417" y="73" width="95" height="47" rx="5" fill="#E1EBEC" stroke="#132A3A"/>
+<text x="464.5" y="102.5" font-size="17" font-weight="700" fill="#132A3A">150</text>
+<path d="M207 120 V149 H346 V120" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<text x="277" y="183" font-size="17" font-weight="700" fill="#A03F22">El mismo modelo</text>
+</g></svg>

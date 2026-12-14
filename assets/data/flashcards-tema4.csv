@@ -1,0 +1,18 @@
+¿Qué agrupa un registro del archivo de vehículos?,"Los campos que describen un mismo vehículo, como matrícula, marca y modelo."
+¿En qué se diferencian una base de datos y su gestor?,"La base reúne los datos organizados. El gestor es el software que permite consultarlos, modificarlos y aplicar las restricciones."
+¿Cuándo se convierte la redundancia en una inconsistencia?,"Cuando las copias del mismo hecho ofrecen valores incompatibles, por ejemplo, dos horarios vigentes para una misma salida."
+¿Qué aporta una transacción al realizar una reserva?,Permite confirmar juntos los cambios necesarios o deshacerlos si la operación no se completa.
+"¿Qué representan los niveles conceptual, lógico y físico?","Los objetos y sus vínculos, su representación en un modelo de datos y su almacenamiento y acceso, respectivamente."
+¿En qué se distinguen fragmentación y replicación?,Fragmentar es dividir los datos en partes. Replicar es mantener copias en varios nodos.
+¿Qué es una tupla en ASIGNATURA?,"Una fila completa que describe una asignatura, con su código, siglas y nombre."
+¿Es lo mismo el dominio de un atributo que los valores que aparecen hoy en su columna?,"No. El dominio comprende todos los valores permitidos, aunque algunos todavía no aparezcan."
+¿Por qué no sirve el número de asientos como clave de FLOTA?,Distintos modelos pueden tener la misma capacidad. Una clave debe identificar una única fila.
+¿Qué exige la integridad referencial en vuelos.modelo?,Cada modelo no nulo al que se haga referencia debe existir en FLOTA.
+¿Dónde se incorpora la clave foránea en una relación 1:N?,En la tabla del lado N. Cada película del ejemplo lleva la clave de su estudio.
+¿Por qué CURSA necesita la pareja de alumno y asignatura?,Un alumno puede cursar varias asignaturas y una asignatura tener varios alumnos. La pareja identifica la matrícula del curso considerado.
+¿Qué diferencia hay entre CREATE TABLE e INSERT?,CREATE TABLE define la estructura. INSERT añade filas a una tabla existente.
+¿Cómo se distinguen proyección y selección en una consulta?,La lista de SELECT elige columnas y WHERE filtra filas.
+¿Qué ocurre si se omite WHERE en UPDATE o DELETE?,La operación se aplica a todas las filas de la tabla.
+¿Por qué se enlaza fabricante.id con producto.id_fabricante?,Porque id_fabricante referencia al fabricante. El identificador del producto designa otra cosa.
+¿Qué ocurre con los duplicados al combinar dos consultas con UNION?,UNION elimina filas repetidas. UNION ALL conserva todas las apariciones.
+¿Cómo se obtiene lo que aparece por la tarde pero no por la mañana?,"Con el resultado de la tarde a la izquierda de EXCEPT y el de la mañana a la derecha, comparando las mismas columnas."

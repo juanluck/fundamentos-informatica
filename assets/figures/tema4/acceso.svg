@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 316" width="580" height="316" role="img">
+<title>Tres formas de acceso a los datos</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#132A3A"/></marker></defs>
+<g font-family="Verdana, sans-serif" fill="#132A3A" text-anchor="middle" font-size="17">
+<text x="290" y="20" font-size="17" font-weight="700" fill="#A03F22">Entrada directa</text>
+<text x="290" y="119" font-size="17" font-weight="700" fill="#A03F22">Archivo</text>
+<text x="290" y="220" font-size="17" font-weight="700" fill="#A03F22">Base de datos</text>
+<rect x="8" y="34" width="150" height="42" rx="5" fill="#E1EBEC" stroke="#132A3A"/>
+<text x="83.0" y="61.0" font-size="17" font-weight="700" fill="#132A3A">Horas</text>
+<rect x="215" y="34" width="150" height="42" rx="5" fill="#E1EBEC" stroke="#132A3A"/>
+<text x="290.0" y="61.0" font-size="17" font-weight="700" fill="#132A3A">Programa</text>
+<rect x="422" y="34" width="150" height="42" rx="5" fill="#E1EBEC" stroke="#132A3A"/>
+<text x="497.0" y="61.0" font-size="17" font-weight="700" fill="#132A3A">Duración</text>
+<path d="M158 55 H215" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<path d="M365 55 H422" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<rect x="8" y="133" width="150" height="42" rx="5" fill="#E1EBEC" stroke="#132A3A"/>
+<text x="83.0" y="160.0" font-size="17" font-weight="700" fill="#132A3A">Usuario</text>
+<rect x="215" y="133" width="150" height="42" rx="5" fill="#E1EBEC" stroke="#132A3A"/>
+<text x="290.0" y="160.0" font-size="17" font-weight="700" fill="#132A3A">Programa</text>
+<rect x="422" y="133" width="150" height="42" rx="5" fill="#E1EBEC" stroke="#132A3A"/>
+<text x="497.0" y="160.0" font-size="17" font-weight="700" fill="#132A3A">Archivo</text>
+<path d="M158 154 H215" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path d="M365 154 H422" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<rect x="8" y="232" width="150" height="36" rx="5" fill="#E1EBEC" stroke="#132A3A"/>
+<text x="83.0" y="256.0" font-size="17" font-weight="700" fill="#132A3A">Reservas</text>
+<rect x="8" y="277" width="150" height="36" rx="5" fill="#E1EBEC" stroke="#132A3A"/>
+<text x="83.0" y="301.0" font-size="17" font-weight="700" fill="#132A3A">Panel</text>
+<rect x="215" y="251" width="150" height="42" rx="5" fill="#F5E5D3" stroke="#132A3A"/>
+<text x="290.0" y="278.0" font-size="17" font-weight="700" fill="#132A3A">SGBD</text>
+<rect x="422" y="251" width="150" height="42" rx="5" fill="#E1EBEC" stroke="#132A3A"/>
+<text x="497.0" y="278.0" font-size="17" font-weight="700" fill="#132A3A">Datos</text>
+<path d="M158 250 L215 264" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path d="M158 295 L215 280" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path d="M365 272 H422" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+</g></svg>

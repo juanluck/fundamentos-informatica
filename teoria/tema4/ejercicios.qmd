@@ -1,0 +1,397 @@
+---
+title: "Ejercicios · Ponte a prueba"
+sidebar: false
+page-navigation: false
+toc: false
+---
+
+::::::: {.sheet .tema4-sheet}
+
+:::::: {.running-head}
+Tema 4 · Bases de datos
+
+Ejercicios
+::::::
+
+:::::: {.opening}
+::::: {.kicker}
+TEMA 4 · EJERCICIOS
+:::::
+
+# Ponte a prueba
+
+::::: {.deck}
+18 ejercicios organizados por lección. Intenta predecir el resultado antes de desplegar la solución. Para ejecutar las consultas utiliza la [base de datos del tema](recursos.qmd#descargas).
+:::::
+
+::::: {.short-rule}
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 4.1 · Nociones y modelos {#modelos}
+
+::::: {.exercise-item}
+### 1. Del byte al registro
+
+**Enunciado.** En el archivo de vehículos aparecen `GR-7784A`, `Peugeot`, `406` y `0`. Identifica el registro, el campo que permite distinguir el vehículo y el primer carácter de ese campo. ¿Cuántos bytes ocupa la matrícula en UTF-8 sin contar separadores del archivo?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+El conjunto de los cuatro valores es un registro. La matrícula identifica al vehículo y empieza por `G`, cuyo byte es `01000111`. Las dos letras iniciales, el guion, las cuatro cifras y la letra final suman ocho caracteres del repertorio ASCII. Ocupan **8 bytes** en UTF-8.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 2. Un cambio de horario
+
+**Enunciado.** Reservas y facturación guardan cada una el horario del vuelo 1619. Una copia dice 05:30 y otra 06:00. Identifica la redundancia y la inconsistencia. ¿Bastaría con borrar arbitrariamente una de las copias?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+Guardar el mismo horario en dos archivos es redundancia. Que las horas difieran para la misma salida es inconsistencia. Primero hay que determinar cuál es el horario válido. Después conviene que ambas aplicaciones consulten el dato común o que el gestor mantenga las réplicas sincronizadas.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 3. El último asiento
+
+**Enunciado.** Las reservas 841 y 842 asignan el asiento 12A al vuelo 0271 del mismo día. ¿Ha fallado la unicidad del número de reserva? ¿Qué combinación debería ser única para impedir la doble asignación entre reservas activas?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+841 y 842 son distintos. La clave de reserva no se ha repetido. Lo que coincide es la combinación **vuelo, fecha de salida y asiento**. Suponiendo una salida diaria por código, la restricción debe aplicarse a esa combinación y comprobarse también cuando dos usuarios reservan a la vez.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 4. Tres niveles
+
+**Enunciado.** Clasifica estas decisiones: a) una persona cursa varias asignaturas; b) CURSA guarda dos claves foráneas; c) se crea un índice para buscar por código.
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+**a) Conceptual:** describe una asociación. **b) Lógico:** elige cómo representarla mediante tablas. **c) Físico:** proporciona una forma de localizar las filas sin cambiar su significado.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 5. Datos en dos aeropuertos
+
+**Enunciado.** Un nodo guarda los vuelos con salida de Granada y otro los restantes. Los dos contienen una copia completa de FLOTA. ¿Qué técnicas se utilizan? ¿Deja la base de ser relacional?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+VUELOS se **fragmenta** por filas según el origen. FLOTA se **replica** porque hay dos copias del mismo catálogo. La distribución física cambia, pero podemos seguir utilizando tablas y claves.
+::::
+
+</details>
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 4.2 · Diseño relacional {#relacionales}
+
+::::: {.exercise-item}
+### 6. La clave de FLOTA
+
+**Enunciado.** Tanto el CRJ-200 como el Fokker-50 tienen 50 asientos. ¿Podemos identificar un modelo mediante su capacidad? ¿Serviría el modelo como clave primaria en AVIONES?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+La capacidad 50 identifica al menos dos filas. En FLOTA utilizamos `modelo`. En AVIONES puede haber varios aparatos del mismo modelo; por eso usamos la matrícula como clave primaria y el modelo como clave foránea.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 7. Un vuelo y su capacidad
+
+**Enunciado.** El vuelo 0270 utiliza un Airbus-319 y sale de Madrid. Localiza su capacidad en FLOTA. ¿Qué información faltaría para afirmar que quedan 20 plazas libres?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+La referencia `Airbus-319` lleva a la fila de **126 asientos**. Para que queden 20 libres tendrían que estar ocupados o bloqueados 106, suponiendo que las 126 plazas están disponibles inicialmente. La capacidad no informa de las reservas.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 8. Una matrícula repetida
+
+**Enunciado.** CURSA contiene las parejas `(95000001, A01)`, `(95000001, A02)` y `(95000002, A01)`. Explica por qué ninguna columna sirve por sí sola como clave. ¿Qué ocurre si volvemos a insertar la primera pareja?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+El código 95000001 aparece en dos filas y A01 también. La pareja completa es única en cada matrícula. Si se declara `PRIMARY KEY (codigo, dni)`, el gestor rechazará la segunda aparición de `(95000001, A01)`.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 9. ¿Dónde va la clave foránea?
+
+**Enunciado.** Diseña las asociaciones universidad–rector (1:1), estudio–película (1:N) y actor–película (N:M). Indica qué restricción impide que la misma persona sea rectora de dos universidades en este modelo.
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+1. UNIVERSIDAD incluye `id_rector`, referencia a PERSONA con `UNIQUE`. Si es obligatorio tener rector se añade `NOT NULL`.
+2. PELÍCULA incluye `id_estudio`. El identificador se permite repetir porque un estudio puede producir varias películas.
+3. ACTÚA contiene `id_actor` e `id_peli` como claves foráneas. La pareja es la clave primaria si registramos una sola participación por actor y película.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 10. Una película que no existe
+
+**Enunciado.** En la página 38 del PDF se ven las películas 1 y 2, pero ACTÚA contiene las parejas `(1,2)`, `(2,4)` y `(3,5)`. Si los catálogos visibles fueran completos y existieran los actores 1, 2 y 3, ¿qué filas incumplirían la integridad referencial?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+`(1,2)` tiene ambos extremos. Las parejas `(2,4)` y `(3,5)` apuntan a películas que no figuran en el catálogo. Habría que comprobar si faltan las películas o si son incorrectas las referencias. No basta con que las parejas sean únicas.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 11. Una segunda lectura
+
+**Enunciado.** En la biblioteca, LEE utiliza como clave la pareja `(id_lector, id_libro)`. ¿Podemos registrar dos lecturas del mismo libro por el mismo lector? Propón un diseño que admita varias lecturas incluso el mismo día.
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+La clave actual admite una sola fila por pareja. Añadir la fecha a la clave permitiría repetir en días diferentes, pero no en el mismo día. Una solución es asignar a cada lectura un `id_lectura` propio y mantener las dos claves foráneas, la fecha y la opinión.
+::::
+
+</details>
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 4.3 · Consultas y cambios con SQL {#sql}
+
+::::: {.exercise-item}
+### 12. Una tabla vacía
+
+**Enunciado.** Se acaba de ejecutar `CREATE TABLE vuelos`. Escribe la inserción del vuelo 0271 de Granada a Madrid, de 07:15 a 08:10 UTC en MD-88. ¿Cuántas filas habrá antes y después? ¿Por qué usamos comillas en el código?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+En una tabla recién creada hay cero filas. Ejecuta este ejemplo en la [tabla vacía de la lección](03-sql.qmd#crear), ya que la base descargable ya contiene el vuelo.
+
+```sql
+INSERT INTO vuelos
+    (codigo_vuelo, origen, destino,
+     salida, llegada, modelo)
+VALUES ('0271', 'Granada', 'Madrid',
+        '07:15', '08:10', 'MD-88');
+```
+
+Queda una fila. El literal de texto conserva las cuatro cifras, incluido el cero inicial.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 13. ¿Qué vuelos salen de Granada?
+
+**Enunciado.** Obtén los códigos y las horas de los vuelos de Granada a Madrid. Ordena el resultado por salida. ¿Qué cambiaría si sustituyeras `AND` por `OR`?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+```sql
+SELECT codigo_vuelo, salida
+FROM vuelos
+WHERE origen = 'Granada'
+  AND destino = 'Madrid'
+ORDER BY salida;
+```
+
+Aparecen **0271 a las 07:15** y **1245 a las 16:30**. Con `OR` también entrarían, por ejemplo, Granada–Melilla y Vigo–Madrid. En los datos de clase se obtendrían seis filas.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 14. Cambiar solo el vuelo 1619
+
+**Enunciado.** Retrasa media hora las dos horas del vuelo 1619 y verifica el resultado sin conservar el cambio. ¿Qué separa las dos asignaciones?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+```sql
+BEGIN;
+UPDATE vuelos
+SET salida = '06:00', llegada = '07:30'
+WHERE codigo_vuelo = '1619';
+SELECT salida, llegada FROM vuelos
+WHERE codigo_vuelo = '1619';
+ROLLBACK;
+```
+
+La **coma** separa las asignaciones. Antes de deshacer el cambio se leen 06:00 y 07:30. Después se recuperan 05:30 y 07:00.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 15. Asientos de los vuelos de Granada
+
+**Enunciado.** Obtén el código y la capacidad de cada vuelo con origen en Granada. ¿Por qué no se repite el código de un mismo vuelo aunque haya varios con el mismo modelo?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+```sql
+SELECT v.codigo_vuelo, f.asientos
+FROM vuelos AS v
+JOIN flota AS f ON v.modelo = f.modelo
+WHERE v.origen = 'Granada'
+ORDER BY v.codigo_vuelo;
+```
+
+| Código | 0271 | 1245 | 1257 | 8254 | 9211 |
+|:--|--:|--:|--:|--:|--:|
+| Asientos | 150 | 150 | 150 | 50 | 126 |
+
+`flota.modelo` es clave primaria. Cada vuelo encuentra una única fila para su modelo, aunque otros vuelos encuentren esa misma fila.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 16. Coincidir en tres columnas
+
+**Enunciado.** Obtén los trayectos y modelos que aparecen tanto por la mañana como por la tarde. ¿Qué pasaría si incluyeras `codigo_vuelo` en las dos consultas?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+```sql
+SELECT origen, destino, modelo
+FROM vuelos_manana
+INTERSECT
+SELECT origen, destino, modelo
+FROM vuelos_tarde;
+```
+
+Coincide la terna **Granada, Madrid, MD-88**. Si incluimos el código, 0271 y 1245 son distintos y la intersección queda vacía.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 17. ¿Qué fabrica el librero?
+
+**Enunciado.** Escribe una consulta que devuelva el producto del librero y su precio. Después elimina el filtro de fabricante y prueba `precio > 2` y `precio >= 2`. Explica la diferencia.
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+```sql
+SELECT p.nombre, p.precio
+FROM fabricante AS f
+JOIN producto AS p
+  ON f.id = p.id_fabricante
+WHERE f.nombre = 'librero';
+```
+
+El resultado es **libreta, 2**. Al sustituir la última condición por `p.precio > 2` solo aparece la pescadilla. Con `p.precio >= 2` se incluyen también la libreta y la rosca.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 18. La biblioteca: ¿quién ha leído El faro?
+
+**Enunciado.** Recupera el nombre del lector, la fecha y su opinión sobre *El faro*. ¿Por qué hace falta consultar tres tablas?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+```sql
+SELECT l.nombre, e.fechaLectura, e.opinion
+FROM lector AS l
+JOIN lee AS e ON l.idLector = e.id_lector
+JOIN libro AS b ON b.idLibro = e.id_libro
+WHERE b.titulo = 'El faro'
+ORDER BY e.fechaLectura;
+```
+
+| Lector | Fecha | Opinión |
+|:--|:--|:--|
+| Inés | 2025-03-01 | Me gustó el final |
+| Omar | 2025-04-22 | Lo recomendaría |
+
+LECTOR aporta el nombre y LIBRO permite seleccionar el título. LEE enlaza ambos identificadores y contiene lo que corresponde a cada lectura: fecha y opinión.
+::::
+
+</details>
+:::::
+::::::
+
+:::::: {.running-foot}
+Fundamentos de Informática
+
+Tema 4 · Ejercicios
+::::::
+
+:::::::
+
+::: {.lesson-nav}
+[← Anterior](03-sql.qmd)
+
+[Siguiente →](tarjetas.qmd)
+:::

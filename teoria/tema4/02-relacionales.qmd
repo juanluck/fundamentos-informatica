@@ -1,0 +1,184 @@
+---
+title: "4.2 · ¿Cómo se relacionan las tablas?"
+sidebar: false
+page-navigation: false
+toc: false
+---
+
+::::::: {.sheet .tema4-sheet}
+
+:::::: {.running-head}
+Tema 4 · Bases de datos
+
+4.2
+::::::
+
+:::::: {.opening}
+::::: {.kicker}
+LECCIÓN 4.2
+:::::
+
+# ¿Cómo se relacionan las tablas?
+
+::::: {.deck}
+El horario indica que el vuelo 1257 utiliza un MD-88. La ficha del MD-88 dice que dispone de 150 asientos. ¿Cómo obtenemos la capacidad del vuelo sin copiarla en cada fila del horario?
+:::::
+
+::::: {.short-rule}
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 1. La tabla ASIGNATURA
+
+Una **base de datos relacional** organiza la información en tablas bidimensionales que pueden relacionarse entre sí. Para leer una tabla necesitamos saber qué representa cada fila. En ASIGNATURA, cada fila describe una asignatura.
+
+| Código | Siglas | Nombre |
+|:--|:--|:--|
+| 95000001 | ALGE | Álgebra |
+| 95000002 | CALC | Cálculo |
+| 95000003 | FIS1 | Física General 1 |
+| 95000004 | IING | Introducción a la Ingeniería de Telecomunicación |
+| 95000005 | FTEL | Fundamentos de los Sistemas Telemáticos |
+
+- La **relación** se representa mediante la tabla. ASIGNATURA tiene tres columnas y, en este ejemplo, cinco filas.
+- Una **tupla** es una fila. La segunda reúne los valores `95000002`, `CALC` y `Cálculo`.
+- Un **atributo** es una propiedad representada por una columna, por ejemplo, `siglas`.
+- El **dominio** de un atributo es el conjunto de valores que puede tomar. Para `codigo` se han elegido enteros y para `siglas` y `nombre`, textos.
+
+El dominio puede ser más restrictivo que el tipo de dato. Una capacidad de −20 asientos es un entero, pero queda fuera del dominio de capacidades admisibles.
+
+¿Qué sucede si mañana ordenamos la tabla por nombre? La asignatura que hoy ocupa la segunda fila podría cambiar de posición. Para identificarla sin depender del orden utilizaremos una **clave primaria**: un atributo o conjunto mínimo de atributos que identifica de manera única cada tupla y no admite valores nulos. En ASIGNATURA utilizamos `codigo`.
+::::::
+
+:::::: {.lesson-section}
+## 2. El horario y la flota {#vuelos}
+
+En la base de datos de una compañía aérea distinguimos tres cosas: un **modelo** de avión, un **avión concreto** identificado por su matrícula y un **vuelo** programado. Dos aviones pueden ser del mismo modelo y realizar vuelos distintos. En el ejemplo de clase basta identificar cada vuelo del horario por su código. Para distinguir salidas de varios días necesitaríamos también la fecha u otro identificador.
+
+La tabla FLOTA describe **modelos**. Estas cifras corresponden al supuesto de clase.
+
+| Modelo | Asientos | Autonomía (mi) | Revisión (h de vuelo) |
+|:--|--:|--:|--:|
+| Airbus-319 | 126 | 2 200 | 2 000 |
+| MD-88 | 150 | 2 900 | 750 |
+| Fokker-50 | 50 | 2 252 | 750 |
+| CRJ-200 | 50 | 3 045 | 1 250 |
+
+La capacidad no identifica al modelo: dos filas tienen 50 asientos. El atributo `modelo`, en cambio, es la clave primaria de FLOTA. Veamos un extracto de VUELOS, con las horas en UTC:
+
+| Código | Origen | Destino | Salida | Llegada | Modelo |
+|:--|:--|:--|:--|:--|:--|
+| 1257 | Granada | Barcelona | 11:15 | 12:30 | MD-88 |
+| 0270 | Madrid | Granada | 16:30 | 17:35 | Airbus-319 |
+| 8254 | Granada | Melilla | 16:10 | 17:00 | Fokker-50 |
+| 1245 | Granada | Madrid | 16:30 | 17:35 | MD-88 |
+| 0271 | Granada | Madrid | 07:15 | 08:10 | MD-88 |
+
+En VUELOS, `modelo` es una **clave foránea**: hace referencia a la clave de FLOTA. Se puede repetir porque varios vuelos emplean el mismo modelo. La **integridad referencial** exige que cada referencia no nula corresponda a una fila existente.
+
+![Para el vuelo 1257, el valor MD-88 permite llegar a la fila de FLOTA que contiene la capacidad.](../../assets/figures/tema4/vuelos.svg){fig-alt="La clave foránea modelo del vuelo 1257 coincide con el modelo MD-88 de FLOTA. Allí se leen 150 asientos."}
+
+¿Hay 150 plazas libres en ese vuelo? Solo conocemos la **capacidad** prevista. Para contar las plazas disponibles harían falta datos sobre la ocupación.
+::::::
+
+:::::: {.lesson-section}
+## 3. Dos condiciones a la vez
+
+Queremos viajar de Granada a Madrid. La fila `1257` cumple la condición sobre el origen, pero termina en Barcelona. La `0270` une las dos ciudades en el sentido contrario. Solo sirven las filas que cumplen **simultáneamente** las dos condiciones.
+
+| Código | Origen | Destino | Salida UTC | Llegada UTC | Modelo |
+|:--|:--|:--|:--|:--|:--|
+| 0271 | Granada | Madrid | 07:15 | 08:10 | MD-88 |
+| 1245 | Granada | Madrid | 16:30 | 17:35 | MD-88 |
+
+Hemos seleccionado filas y las hemos ordenado por la hora de salida. Si solo quisiéramos ver el código y la hora elegiríamos además dos columnas. En [SQL](03-sql.qmd#consultas) distinguiremos esas operaciones.
+::::::
+
+:::::: {.lesson-section}
+## 4. Del enunciado al diagrama entidad–relación {#universidad}
+
+Para diseñar la base de datos de una universidad empezamos por describir qué información interesa, sin elegir todavía tipos de SQL. El **diagrama entidad–relación** (E-R) recoge cuatro elementos:
+
+1. **Entidades.** Objetos, personas o conceptos de los que queremos guardar información: alumno, asignatura, centro o carrera.
+2. **Atributos.** Propiedades de cada entidad. Una asignatura tiene código, siglas, nombre y semestre; un alumno tiene un identificador y un nombre.
+3. **Relaciones.** Asociaciones entre entidades. Un alumno *cursa* una asignatura y un centro *imparte* una carrera.
+4. **Cardinalidad.** Cuántas instancias de una entidad se pueden asociar con una instancia de otra. Hay que leer cada vínculo en los dos sentidos.
+
+![Diseño conceptual de la universidad. Los rectángulos representan entidades y los rombos, relaciones. Se indican las cardinalidades máximas del ejemplo.](../../assets/figures/tema4/universidad.svg){fig-alt="Una universidad tiene varios centros y un rector. Un centro imparte varias carreras y cada carrera incluye varias asignaturas. Un alumno cursa varias asignaturas y cada asignatura admite varios alumnos."}
+
+En el diagrama E-R, la palabra *relación* describe un vínculo como *cursa*. En el modelo relacional la misma palabra designa la estructura que representamos mediante una tabla. ¿Cuándo hace falta una tabla adicional para representar un vínculo?
+::::::
+
+:::::: {.lesson-section}
+## 5. De la cardinalidad a las claves {#claves}
+
+| Cardinalidad | Ejemplo | Transformación |
+|:--|:--|:--|
+| 1:1 | Una universidad y su rector en un momento dado | Si mantenemos dos tablas, podemos incluir en UNIVERSIDAD una referencia a PERSONA con restricción `UNIQUE`. |
+| 1:N | Un estudio produce varias películas y cada película pertenece a un estudio en este modelo. | La clave del estudio pasa a PELÍCULA como clave foránea. |
+| N:M | Un alumno cursa varias asignaturas y una asignatura tiene varios alumnos. | Se crea CURSA con una referencia a cada una de las dos tablas. |
+
+Una clave foránea por sí sola permite repetir referencias. Por eso en el caso 1:1 añadimos `UNIQUE`. Además, si toda universidad debe tener rector, la referencia debe ser obligatoria (`NOT NULL`). La obligatoriedad y el máximo de asociaciones son condiciones distintas.
+
+Veamos cómo queda CURSA. Para poder seguir las matrículas usamos identificadores ficticios en lugar de números de documento.
+
+| Código de asignatura | DNI del alumno |
+|:--|:--|
+| 95000001 | A01 |
+| 95000001 | A02 |
+| 95000001 | A03 |
+| 95000002 | A01 |
+| 95000002 | A02 |
+
+¿Qué asignaturas cursa `A01`? Hay dos filas con ese identificador. Sus códigos nos llevan a **Álgebra** y **Cálculo**. ¿Quién cursa Álgebra? Si buscamos `95000001` encontramos a `A01`, `A02` y `A03`.
+
+::: {.rule-band}
+En CURSA se repiten códigos y se repiten alumnos. Lo que no se repite es la **pareja** `(codigo, dni)`. Ambas columnas forman una sola clave primaria compuesta.
+:::
+
+Este diseño recoge las matrículas de un curso académico. Si un alumno pudiera repetir asignatura en cursos sucesivos, necesitaríamos distinguir también el curso de cada matrícula.
+::::::
+
+:::::: {.lesson-section}
+## 6. Diseñar una base de datos de cine {#cine}
+
+Queremos saber qué estudio produce cada película y quién actúa en ella. Seguiremos el mismo procedimiento desde el enunciado hasta las tablas.
+
+**Paso 1. Identificar entidades y atributos.** De una película interesan título y año; del estudio y de cada actor, su nombre. Asignamos identificadores para poder distinguir, por ejemplo, dos películas con el mismo título.
+
+**Paso 2. Establecer los vínculos.** Para este ejercicio asignamos a cada película un único estudio. Un estudio puede producir muchas películas: 1:N. En cambio, un actor puede participar en varias películas y cada película tiene varios intérpretes: N:M.
+
+**Paso 3. Construir las tablas de entidades.** Guardamos el identificador de estudio en la película. En este extracto, el estudio 3 representa a Century Fox y el 1 a Paramount. Se trata de una simplificación para estudiar las claves, sin representar coproducciones.
+
+| id_peli | Título | Año | id_estudio |
+|--:|:--|--:|--:|
+| 1 | Avatar | 2009 | 3 |
+| 2 | Titanic | 1997 | 1 |
+
+**Paso 4. Construir la tabla de la relación.** Para registrar el reparto, cada fila de ACTÚA combina un identificador de actor con uno de película. A la derecha se muestra la interpretación de la pareja, que obtenemos consultando las otras tablas.
+
+| id_actor | id_peli | Lectura de la pareja |
+|--:|--:|:--|
+| 1 | 2 | Leonardo DiCaprio actúa en Titanic. |
+| 2 | 2 | Kate Winslet actúa en Titanic. |
+| 3 | 1 | Zoe Saldaña actúa en Avatar. |
+
+Las dos primeras columnas bastan para almacenar la asociación. Si quisiéramos registrar el personaje interpretado, ¿lo guardaríamos en ACTOR, en PELÍCULA o en ACTÚA? El personaje depende de **quién actúa y en qué película**. Suponiendo un papel por intérprete y película, es un atributo de ACTÚA.
+
+[Practica el diseño relacional](ejercicios.qmd#relacionales) o continúa con [la creación de tablas en SQL](03-sql.qmd).
+::::::
+
+:::::: {.running-foot}
+Fundamentos de Informática
+
+Tema 4 · 4.2
+::::::
+
+:::::::
+
+::: {.lesson-nav}
+[← Anterior](01-modelos.qmd)
+
+[Siguiente →](03-sql.qmd)
+:::
