@@ -1,0 +1,134 @@
+---
+title: "3.6 · ¿Por qué hay varios niveles de memoria?"
+sidebar: false
+page-navigation: false
+toc: false
+---
+
+::::::: {.sheet .tema3-sheet}
+
+:::::: {.running-head}
+Tema 3 · Estructura funcional de los ordenadores
+
+3.6
+::::::
+
+:::::: {.opening}
+::::: {.kicker}
+LECCIÓN 3.6
+:::::
+
+# ¿Por qué hay varios niveles de memoria?
+
+::::: {.deck}
+El programa de la tabla lee diez datos distintos, pero vuelve a buscar las mismas instrucciones. Si pudiésemos conservar cerca del procesador algunas palabras de memoria, ¿cuáles convendría elegir?
+:::::
+
+::::: {.short-rule}
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 1. Rapidez, capacidad y coste
+
+La memoria de un computador se organiza en niveles. Cerca de la unidad de tratamiento encontramos pocos registros que se pueden consultar muy deprisa. En el otro extremo podemos almacenar gran cantidad de información, aunque tardemos más en recuperarla.
+
+![Jerarquía de memoria. Al descender suele aumentar la capacidad y disminuir el coste por bit.](../../assets/figures/tema3/jerarquia.svg){fig-alt="De arriba abajo: registros, caché SRAM, memoria principal DRAM y almacenamiento secundario. Los niveles superiores son más rápidos."}
+
+Los **registros**, la **caché** y la **memoria principal** forman la memoria interna del modelo. La caché suele construirse con SRAM, memoria estática que mantiene su estado mientras recibe alimentación. La DRAM, utilizada en la memoria principal, requiere refresco periódico. Ambas son volátiles.
+
+El **almacenamiento secundario** conserva la información sin alimentación. Incluye memorias flash, como las de un SSD o una unidad USB, soportes magnéticos, como discos y cintas, y soportes ópticos.
+
+En una jerarquía *inclusiva*, las palabras de un nivel también están presentes en el nivel inferior correspondiente. Esta propiedad facilita razonar sobre las copias, pero no todas las cachés son inclusivas.
+::::::
+
+:::::: {.lesson-section}
+## 2. Dos formas de localidad
+
+Volvamos al [bucle de CODE2](04-programacion.qmd#listado). Si registramos las direcciones de las instrucciones y de los datos por separado, aparecen dos regularidades:
+
+- **Localidad temporal.** Después de ejecutar las instrucciones de `0035` a `003B` es probable que volvamos a necesitarlas pronto. Conservarlas en caché evita tener que buscarlas lejos en cada vuelta.
+- **Localidad espacial.** Después de leer el dato de `0015` leeremos el de `0016` y luego el de `0017`. Si la caché trae un bloque de posiciones contiguas, una sola lectura del nivel inferior puede servir para varios accesos posteriores.
+
+El programa no necesita conocer el tamaño exacto de la caché para beneficiarse de estas propiedades. Tampoco podemos deducir una tasa de aciertos exacta solo por saber que existe localidad: importa qué bloques caben, cuáles estaban presentes y cuándo se sustituyen.
+::::::
+
+:::::: {.lesson-section}
+## 3. ¿Sobre qué accesos se calcula una tasa?
+
+Hay un **acierto** si el nivel consultado dispone de la información solicitada. En caso de **fallo** hay que continuar la búsqueda. Para cada nivel $i$:
+
+$$\zeta_{\text{aciertos},i}=\frac{\text{aciertos en }i}{\text{consultas a }i}$$
+
+$$\zeta_{\text{fallos},i}=1-\zeta_{\text{aciertos},i}$$
+
+Imagina que 100 peticiones llegan a la caché y 80 se resuelven allí. Solo 20 llegan a la RAM. Si queremos calcular la tasa de aciertos de la RAM, el denominador es **20**. Para poder contar también un porcentaje pequeño de fallos, ampliemos el ejemplo a 1 000 peticiones.
+
+| Nivel | Consultas | Aciertos | Fallos |
+|:--|--:|--:|--:|
+| Caché (80 %) | 1 000 | 800 | 200 |
+| RAM (99,5 %) | 200 | 199 | 1 |
+| Disco (100 %) | 1 | 1 | 0 |
+
+El 0,5 % de las consultas a la RAM falla. Sobre el total inicial, la proporción que llega al disco es $0{,}2\times0{,}005=0{,}001$, es decir, **una de cada mil**.
+::::::
+
+:::::: {.lesson-section}
+## 4. Qué cuesta un fallo {#tae}
+
+Sea $t_i$ el tiempo de consulta del nivel $i$ y $t_{ae,i}$ el **tiempo medio de acceso efectivo** cuando empezamos a buscar en ese nivel. Suponemos accesos secuenciales: antes de consultar el nivel siguiente hemos pagado ya la consulta al actual.
+
+- Si hay acierto, el tiempo es $t_i$.
+- Si hay fallo, el tiempo medio es $t_i+t_{ae,i+1}$.
+
+Ponderamos cada coste por la fracción de consultas que siguen ese camino:
+
+$$t_{ae,i}=\zeta_{\text{aciertos},i}\,t_i+\zeta_{\text{fallos},i}\,(t_i+t_{ae,i+1})$$
+
+Como las dos tasas suman uno, podemos reunir los términos que contienen $t_i$.
+
+::: {.rule-band}
+$$t_{ae,i}=t_i+\zeta_{\text{fallos},i}\,t_{ae,i+1}$$
+Pagamos siempre la consulta al nivel actual. Solo en caso de fallo pagamos además la búsqueda en el siguiente.
+:::
+
+En este modelo, si la página solicitada no reside en RAM y se encuentra en disco, se produce un **fallo de página**. El sistema operativo trae la página a memoria y se reintenta la instrucción. Para el cálculo representamos ese recorrido por $t_1+t_2+t_3$, sin añadir otros costes del sistema operativo. Un fallo de caché no implica por sí mismo un fallo de página.
+::::::
+
+:::::: {.lesson-section}
+## 5. De los milisegundos a los nanosegundos
+
+Tomemos los porcentajes de la tabla anterior. La caché tarda 4 ns, la memoria principal 80 ns y el disco 12 ms. Empezamos por el último nivel, donde suponemos que todas las peticiones pendientes se resuelven.
+
+$$t_{ae,3}=12\ \mathrm{ms}=12\,000\,000\ \mathrm{ns}$$
+
+Por cada 200 consultas a RAM, una requiere disco. El coste medio **desde la RAM** es:
+
+$$t_{ae,2}=80+0{,}005\times12\,000\,000=60\,080\ \mathrm{ns}$$
+
+Una de cada cinco consultas a caché requiere acudir a RAM. El coste medio **desde la caché** es:
+
+$$t_{ae,1}=4+0{,}2\times60\,080=12\,020\ \mathrm{ns}$$
+
+Son **60,08 µs** y **12,02 µs**, respectivamente. Podemos comprobar la segunda cifra contando las consultas de la tabla:
+
+$$\frac{1\,000\times4+200\times80+1\times12\,000\,000}{1\,000}=12\,020\ \mathrm{ns}$$
+
+El único acceso a disco aporta, por sí solo, 12 000 ns a la media. Las otras consultas aportan 20 ns. Por eso una operación muy poco frecuente puede determinar casi todo el tiempo medio.
+
+[Resuelve los ejercicios de memoria](ejercicios.qmd#memoria) o [repasa las seis lecciones con tarjetas](tarjetas.qmd).
+::::::
+
+:::::: {.running-foot}
+Fundamentos de Informática
+
+Tema 3 · 3.6
+::::::
+
+:::::::
+
+::: {.lesson-nav}
+[← Anterior](05-ejecucion.qmd)
+
+[Siguiente →](ejercicios.qmd)
+:::

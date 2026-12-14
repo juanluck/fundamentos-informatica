@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 269" width="580" height="269" role="img">
+<title>Jerarquía de memoria</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#132A3A"/></marker></defs>
+<g font-family="Verdana, sans-serif" fill="#132A3A" text-anchor="middle" font-size="17">
+<path d="M199 4 H319 L351 59 H167Z" fill="#F5E5D3" stroke="#132A3A"/>
+<text x="259" y="39" font-size="18" font-weight="700" fill="#132A3A">Registros</text>
+<path d="M164 65 H354 L386 120 H132Z" fill="#F3E9DC" stroke="#132A3A"/>
+<text x="259" y="99" font-size="18" font-weight="700" fill="#132A3A">Caché · SRAM</text>
+<path d="M129 126 H389 L421 181 H97Z" fill="#E1EBEC" stroke="#132A3A"/>
+<text x="259" y="160" font-size="18" font-weight="700" fill="#132A3A">Memoria principal · DRAM</text>
+<path d="M94 187 H424 L456 242 H62Z" fill="#D0E0E2" stroke="#132A3A"/>
+<text x="259" y="220" font-size="18" font-weight="700" fill="#132A3A">Almacenamiento secundario</text>
+<path d="M36 194 V30" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<text x="107" y="23" font-size="16" font-weight="700" fill="#A03F22">Más rapidez</text>
+<path d="M539 56 V228" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<text x="500" y="260" font-size="16" font-weight="700" fill="#132A3A">Más capacidad</text>
+</g></svg>

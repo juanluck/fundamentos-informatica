@@ -1,0 +1,108 @@
+---
+title: "3.2 · ¿Quién coordina las operaciones?"
+sidebar: false
+page-navigation: false
+toc: false
+---
+
+::::::: {.sheet .tema3-sheet}
+
+:::::: {.running-head}
+Tema 3 · Estructura funcional de los ordenadores
+
+3.2
+::::::
+
+:::::: {.opening}
+::::: {.kicker}
+LECCIÓN 3.2
+:::::
+
+# ¿Quién coordina las operaciones?
+
+::::: {.deck}
+Los mismos circuitos que calculan una suma pueden calcular una resta. Para obtener el resultado correcto hay que seleccionar la operación y decidir qué registro va a recibirlo y en qué momento.
+:::::
+
+::::: {.short-rule}
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 1. Una instrucción, varias órdenes
+
+Queremos calcular `r0 ← r1 + r2`. Si la ALU recibe dos veces el contenido de `r1`, sumará correctamente dos valores equivocados. Si los operandos son los adecuados pero se activa la carga de `r2`, perderemos uno de ellos. El camino de datos necesita una **unidad de control** que gobierne tanto el cálculo como las transferencias.
+
+En CODE2 hay **29 señales de control**. Unas seleccionan el valor que debe circular, otras ordenan una operación y otras permiten actualizar un registro o iniciar un acceso. No hace falta una instrucción distinta del programa para activar cada señal.
+
+| Acción que se desea realizar | Decisiones de control |
+|:--|:--|
+| Conservar el primer operando | Seleccionar el registro fuente y habilitar la carga del temporal. |
+| Sumar | Presentar los dos operandos y seleccionar la suma en la ALU. |
+| Guardar | Elegir el registro destino y habilitar su escritura. |
+
+La tabla describe decisiones funcionales. Algunas pueden coincidir en el tiempo. Para determinar cuántos ciclos dura una instrucción necesitaremos la secuencia concreta de CODE2.
+::::::
+
+:::::: {.lesson-section}
+## 2. El secuenciador
+
+Una **microoperación** es una operación elemental de la micromáquina, por ejemplo, copiar el contenido de `PC` en `AR`. La orden que activa las señales necesarias para realizarla es una **microorden**. La lógica que genera las microórdenes en el orden adecuado recibe el nombre de **secuenciador**.
+
+![Las entradas del secuenciador y las órdenes que genera. El estado interno permite distinguir pasos sucesivos de una misma instrucción.](../../assets/figures/tema3/control.svg){fig-alt="El reloj, la instrucción en IR y los indicadores de resultado intervienen en el secuenciador, que genera señales para registros, ALU y accesos externos."}
+
+- El **reloj** marca los instantes en que puede avanzar la secuencia. Su periodo es el tiempo transcurrido entre dos pulsos equivalentes.
+- El **registro IR** contiene los bits que permiten reconocer la operación y sus parámetros.
+- Los **indicadores** `Z`, `S`, `C` y `V` permiten tomar decisiones que dependen de un resultado anterior.
+
+¿Bastaría conocer `IR` y los indicadores? Imagina que, para ejecutar una instrucción, primero hay que preparar una dirección y después leer la memoria. Ni la instrucción ni los indicadores tienen por qué cambiar entre esos dos pasos. El secuenciador debe recordar también **en qué paso se encuentra**.
+
+::: {.rule-band}
+El estado de la secuencia indica **qué falta por hacer**. Los indicadores describen **qué resultado se obtuvo**.
+:::
+::::::
+
+:::::: {.lesson-section}
+## 3. Cuando el resultado decide el siguiente paso
+
+Supongamos que deseamos repetir una operación hasta que un índice alcance el valor diez. El programa resta diez al índice y a continuación ejecuta un salto si el resultado ha sido cero. El destino del salto ya está preparado en `rD`.
+
+| Índice | Resta en 16 bits | `Z` | Decisión |
+|:--|:--|:--|:--|
+| 9 | `0009 − 000A = FFFF` | 0 | Conservar el avance secuencial. |
+| 10 | `000A − 000A = 0000` | 1 | Cargar en `PC` el contenido de `rD`. |
+
+La resta produce el indicador. La instrucción siguiente lo consulta. Si intercalamos otra operación que modifica `Z`, la decisión podría depender de esa otra operación. Esta dependencia explica el orden de las instrucciones del [programa de la tabla](04-programacion.qmd).
+::::::
+
+:::::: {.lesson-section}
+## 4. Captar antes de ejecutar
+
+La unidad de control dirige también la lectura de las propias instrucciones. A esta primera fase la llamamos **captación**. Para empezar, `PC` proporciona una dirección y se solicita una lectura. Una vez en `IR`, los bits de la instrucción permiten decidir cómo continúa la **ejecución**.
+
+Una suma requiere los operandos del banco de registros. Una carga desde memoria necesita calcular otra dirección e iniciar una segunda lectura. Una parada impide volver a empezar. La secuencia de captación es común; lo que ocurre después depende del código de operación.
+::::::
+
+:::::: {.lesson-section}
+## 5. Del modelo al chip
+
+Un núcleo reúne funciones de control y tratamiento. En un mismo chip pueden integrarse varios núcleos, memorias caché y unidades especializadas: la **FPU** realiza operaciones en coma flotante, la **MMU** interviene en la traducción de direcciones y la **GPU** se ocupa, entre otras tareas, del procesamiento gráfico.
+
+Como referencia histórica, el ejemplo de Core 2 Duo del material de clase reúne unos 291 millones de transistores en un cuadrado de unos 12 mm de lado. El esquema de CODE2 permite aislar una cuestión que sigue siendo relevante a esa escala: [¿qué información recibe el procesador en cada instrucción?](03-lenguaje-maquina.qmd)
+
+[Practica las decisiones de control](ejercicios.qmd#control).
+::::::
+
+:::::: {.running-foot}
+Fundamentos de Informática
+
+Tema 3 · 3.2
+::::::
+
+:::::::
+
+::: {.lesson-nav}
+[← Anterior](01-procesador.qmd)
+
+[Siguiente →](03-lenguaje-maquina.qmd)
+:::

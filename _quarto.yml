@@ -38,6 +38,15 @@ book:
         - teoria/tema2/ejercicios.qmd
         - teoria/tema2/tarjetas.qmd
         - teoria/tema2/recursos.qmd
+        - teoria/tema3/01-procesador.qmd
+        - teoria/tema3/02-control.qmd
+        - teoria/tema3/03-lenguaje-maquina.qmd
+        - teoria/tema3/04-programacion.qmd
+        - teoria/tema3/05-ejecucion.qmd
+        - teoria/tema3/06-memoria.qmd
+        - teoria/tema3/ejercicios.qmd
+        - teoria/tema3/tarjetas.qmd
+        - teoria/tema3/recursos.qmd
     - part: "PARTE II · PRÁCTICAS"
       chapters:
         - practicas/index.qmd

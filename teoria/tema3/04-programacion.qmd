@@ -1,0 +1,151 @@
+---
+title: "3.4 · ¿Cómo se programa un bucle en CODE2?"
+sidebar: false
+page-navigation: false
+toc: false
+---
+
+::::::: {.sheet .tema3-sheet}
+
+:::::: {.running-head}
+Tema 3 · Estructura funcional de los ordenadores
+
+3.4
+::::::
+
+:::::: {.opening}
+::::: {.kicker}
+LECCIÓN 3.4
+:::::
+
+# ¿Cómo se programa un bucle en CODE2?
+
+::::: {.deck}
+Hay diez enteros en posiciones consecutivas de memoria. Queremos enviarlos, en orden, al puerto OP02. Escribiremos una sola vez las instrucciones que se repiten y comprobaremos cuándo dejan de ejecutarse.
+:::::
+
+::::: {.short-rule}
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 1. El problema de la tabla
+
+El ejercicio 6 del material de clase fija dos direcciones: los datos empiezan en `H'0015` y el programa debe comenzar en `H'0030`. Tenemos que construir el organigrama, asignar los registros, escribir el programa, comprobar su ejecución y calcular cuánto tarda a 3,5 MHz.
+
+Para empezar, recorre la tabla a mano. Los datos del ejemplo son los enteros del 1 al 10, pero el programa debe servir para diez palabras cualesquiera. Todas las columnas salvo el índice se expresan en hexadecimal.
+
+| Índice $i$ | Dirección | Contenido | Salida por OP02 |
+|--:|:--|:--|:--|
+| 0 | `0015` | `0001` | `0001` |
+| 1 | `0016` | `0002` | `0002` |
+| 2 | `0017` | `0003` | `0003` |
+| … | … | … | … |
+| 9 | `001E` | `000A` | `000A` |
+
+Podría parecer que basta con sumar uno al índice para producir cada salida. Prueba a cambiar el primer dato por `BEEF`. El primer valor enviado debe ser ahora `BEEF`. El índice solo sirve para **localizar** el dato.
+::::::
+
+:::::: {.lesson-section}
+## 2. Del algoritmo al organigrama
+
+Llamando $b$ a la dirección inicial y $n$ al número de elementos, el dato que ocupa la posición de índice $i$ es $M(b+i)$. Como sabemos que la tabla tiene diez elementos, podemos leer el primero y comprobar el final después de cada envío.
+
+```
+i ← 0
+repetir
+    dirección ← b + i
+    dato ← M(dirección)
+    OP02 ← dato
+    i ← i + 1
+hasta que i = n
+```
+
+![Organigrama del recorrido. La rama «No» vuelve al cálculo de la dirección, sin repetir la inicialización.](../../assets/figures/tema3/bucle.svg){fig-alt="Tras inicializar el índice, se calcula la dirección, se lee el dato, se envía al puerto y se incrementa el índice. Si vale diez se termina; en otro caso se repite."}
+
+En un organigrama, los óvalos señalan el inicio y el fin, los rectángulos agrupan operaciones, el paralelogramo representa la entrada o salida y el rombo plantea una decisión. Las flechas indican el orden. Un conector permite continuar el recorrido en otro lugar del dibujo.
+::::::
+
+:::::: {.lesson-section}
+## 3. Asignar registros y memoria
+
+| Registro | Qué representa | Valor al comenzar el bucle |
+|:--|:--|:--|
+| `r0` | Dato que se enviará al puerto | `0000` antes de la primera lectura |
+| `r1` | Incremento | `0001` |
+| `r2` | Número de elementos | `000A` |
+| `r3` | Índice $i$ | `0000` en la primera vuelta |
+| `r4` | Dirección base $b$ | `0015` |
+| `r5` | Resultado auxiliar de comparar $i$ con $n$ | No se necesita un valor inicial. |
+| `rD` | Dirección para una carga o un salto | Se calcula antes de usarla. |
+
+¿Por qué reservar `r4` si podemos cargar la base en `rD`? La instrucción `LD` utiliza `rD` para leer un dato y los saltos lo utilizan después como destino. La base debe sobrevivir a todos esos cambios. Por eso se conserva en otro registro.
+::::::
+
+:::::: {.lesson-section}
+## 4. Escribir y codificar el programa {#listado}
+
+Lee el listado por columnas: dirección de la instrucción, palabra de código máquina e instrucción simbólica. Las direcciones de las etiquetas se deducen contando una posición por instrucción a partir de `0030`.
+
+```
+             ORG H'0030
+0030  2000   LLI r0, H'00
+0031  2101   LLI r1, H'01
+0032  220A   LLI r2, H'0A
+0033  2300   LLI r3, H'00
+0034  2415   LLI r4, H'15
+
+0035  6D43   ADDS rD, r4, r3    ; bucle
+0036  0000   LD r0, [rD+H'00]
+0037  5002   OUT H'02, r0
+0038  6331   ADDS r3, r3, r1
+0039  2D3E   LLI rD, lo(fin)
+003A  7532   SUBS r5, r3, r2
+003B  C100   BZ
+
+003C  2D35   LLI rD, lo(bucle)
+003D  C000   BR
+003E  F000   HALT               ; fin
+```
+
+La palabra `0000` de la posición `0036` es una instrucción válida. El código de operación 0 indica `LD`, el registro elegido es `r0` y el desplazamiento es cero. En `0037`, `OUT H'02, r0` corresponde a la notación `OUT OP02, r0` del repertorio.
+
+`lo(fin)` toma el byte bajo de `003E` y `lo(bucle)` el de `0035`. Podemos escribir `H'3E` y `H'35`, respectivamente. Con las etiquetas, si insertamos una instrucción antes de `fin`, el ensamblador recalcula su dirección. Aquí basta el byte bajo porque ambas direcciones tienen la mitad alta a cero. Si el destino fuese `013E` habría que preparar también la mitad alta.
+
+[Descargar tabla.asm](../../assets/media/tema3/tabla.asm){download="tabla.asm"}. El fichero contiene las etiquetas, las instrucciones comentadas y las diez directivas `data` que inicializan la tabla a partir de `H'0015`.
+::::::
+
+:::::: {.lesson-section}
+## 5. Comprobar la primera y la última vuelta {#traza}
+
+En la primera vuelta, `r4 + r3` da `0015`. La lectura deja `0001` en `r0` y la salida lo copia a `OP02`. Después se incrementa el índice, se prepara el destino de salida del bucle y se calcula `0001 − 000A = FFF7`. Como `Z = 0`, `BZ` no salta. Las instrucciones de `003C` y `003D` nos devuelven a `0035`.
+
+| Vuelta | `r3` al entrar | `rD` para `LD` | `OP02` | `r5` tras restar | `Z` |
+|--:|:--|:--|:--|:--|:--|
+| 1 | `0000` | `0015` | `0001` | `FFF7` | 0 |
+| 2 | `0001` | `0016` | `0002` | `FFF8` | 0 |
+| 9 | `0008` | `001D` | `0009` | `FFFF` | 0 |
+| 10 | `0009` | `001E` | `000A` | `0000` | 1 |
+
+La última vuelta empieza con índice 9. Solo después de enviar el décimo dato pasa el índice a 10. Ahora `BZ` carga `003E` en `PC` y se ejecuta `HALT`. Nunca se lee la posición `001F`.
+
+::: {.rule-band}
+Al entrar en `bucle` con índice $i$ ya se han enviado exactamente $i$ datos. Al salir se han enviado diez.
+:::
+
+En las nueve primeras vueltas se ejecutan dos instrucciones más que en la última. Esa diferencia es la clave para [calcular el tiempo del programa](05-ejecucion.qmd#tiempo-tabla). Antes de continuar, [prueba a modificar la tabla](ejercicios.qmd#programacion).
+::::::
+
+:::::: {.running-foot}
+Fundamentos de Informática
+
+Tema 3 · 3.4
+::::::
+
+:::::::
+
+::: {.lesson-nav}
+[← Anterior](03-lenguaje-maquina.qmd)
+
+[Siguiente →](05-ejecucion.qmd)
+:::

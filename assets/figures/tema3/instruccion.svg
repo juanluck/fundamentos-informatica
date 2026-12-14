@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 148" width="580" height="148" role="img">
+<title>LLI r1, H’02 en el formato F3</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#132A3A"/></marker></defs>
+<g font-family="Verdana, sans-serif" fill="#132A3A" text-anchor="middle" font-size="17">
+<rect x="4" y="29" width="140" height="77" rx="5" fill="#F5E5D3" stroke="#132A3A"/>
+<text x="74.0" y="59" font-size="22" font-weight="400" fill="#132A3A">0010</text>
+<text x="74.0" y="91" font-size="24" font-weight="700" fill="#132A3A">2</text>
+<text x="74.0" y="133" font-size="19" font-weight="700" fill="#132A3A">LLI</text>
+<rect x="148" y="29" width="140" height="77" rx="5" fill="#E1EBEC" stroke="#132A3A"/>
+<text x="218.0" y="59" font-size="22" font-weight="400" fill="#132A3A">0001</text>
+<text x="218.0" y="91" font-size="24" font-weight="700" fill="#132A3A">1</text>
+<text x="218.0" y="133" font-size="19" font-weight="700" fill="#132A3A">r1</text>
+<rect x="292" y="29" width="284" height="77" rx="5" fill="#FBF7EF" stroke="#132A3A"/>
+<text x="434.0" y="59" font-size="22" font-weight="400" fill="#132A3A">0000 0010</text>
+<text x="434.0" y="91" font-size="24" font-weight="700" fill="#132A3A">02</text>
+<text x="434.0" y="133" font-size="19" font-weight="700" fill="#132A3A">Inmediato</text>
+<text x="17" y="20" font-size="15" font-weight="400" fill="#132A3A">15</text>
+<text x="128" y="20" font-size="15" font-weight="400" fill="#132A3A">12</text>
+<text x="165" y="20" font-size="15" font-weight="400" fill="#132A3A">11</text>
+<text x="275" y="20" font-size="15" font-weight="400" fill="#132A3A">8</text>
+<text x="305" y="20" font-size="15" font-weight="400" fill="#132A3A">7</text>
+<text x="564" y="20" font-size="15" font-weight="400" fill="#132A3A">0</text>
+</g></svg>

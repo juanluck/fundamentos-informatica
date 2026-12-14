@@ -1,0 +1,36 @@
+¿Qué conserva un biestable con la carga desactivada?,"El bit almacenado, aunque cambie la entrada."
+¿Qué diferencia hay entre copiar e incrementar un registro?,Copiar sustituye su valor por el de la fuente. Incrementar suma uno al que ya tenía.
+¿Cuántas posiciones se distinguen con 16 bits de dirección?,"65 536, desde 0000 hasta FFFF. La capacidad en bytes depende del tamaño de cada posición."
+¿Qué contienen AR y DR durante una lectura?,AR selecciona la dirección y DR recibe la palabra leída.
+¿Qué diferencia hay entre C y V en una suma?,C señala el acarreo de salida. V indica que el resultado con signo no cabe.
+¿Qué registro de CODE2 actúa como puntero de pila?,"rE, también llamado SP."
+¿Qué dirige la unidad de control de CODE2?,La captación y la ejecución de las instrucciones mediante 29 señales de control.
+¿Qué diferencia hay entre una microorden y una microoperación?,La microorden activa las señales necesarias. La microoperación es la acción elemental que se realiza.
+¿Cómo distingue el secuenciador dos pasos de la misma instrucción?,Conserva el estado interno de la secuencia y avanza con el reloj.
+¿Qué información proporciona IR al secuenciador?,"La instrucción en curso, incluido el código de operación."
+¿Por qué una resta entre valores iguales permite tomar BZ?,La resta produce cero y activa Z. BZ consulta ese indicador.
+¿Qué ocurre si el resultado llega a la entrada de un registro pero no se habilita su carga?,El registro conserva su contenido anterior.
+¿Cómo se reparte 2102 en el formato F3?,"2 identifica LLI, 1 selecciona r1 y 02 es el inmediato."
+"¿Cuánto vale r2 tras LLI r2, H'AF y LHI r2, H'EF?",EFAF. LHI sustituye solo el byte alto.
+¿Cómo se interpreta 7012?,"SUBS r0, r1, r2. Se guarda en r0 la diferencia r1 menos r2."
+¿En qué se distinguen SHR y SHRA?,"SHR introduce cero. SHRA replica el signo. En ambas, el bit que sale pasa a C."
+¿Dónde está el destino de C200?,"En rD. C200 codifica BS, que toma el salto si S vale 1."
+¿Qué dirección guarda CALL en la pila?,La de la instrucción posterior a la llamada. RET la recupera antes de incrementar rE.
+¿Cuál es la última posición de diez palabras que comienzan en 0015?,001E. El último índice es 9.
+¿Por qué se mantiene en r4 la dirección base de la tabla?,Para conservarla mientras rD se reutiliza para cargar datos y dirigir saltos.
+¿Qué representa la palabra 0000 en la posición 0036 de tabla.asm?,LD r0 con desplazamiento cero. Lee la posición indicada por rD.
+¿Qué indica lo(fin) cuando fin está en 003E?,"El byte bajo de la dirección de la etiqueta, 3E."
+¿Cuántas veces se ejecuta BR al enviar los diez datos?,Nueve. En la última vuelta BZ lleva directamente a HALT.
+¿Cuándo alcanza el índice el valor diez?,Después de enviar el dato de índice nueve y antes de tomar el salto a fin.
+¿Cuáles son las cuatro microoperaciones de captación?,"AR ← PC, DR ← M(AR), IR ← DR y PC ← PC + 1."
+¿A dónde apunta PC al terminar de captar la instrucción de A001?,"A A002, la posición siguiente, antes de ejecutar la instrucción captada."
+¿Por qué LD requiere dos accesos a memoria y LLI solo uno?,Ambas captan la instrucción. LD lee además un dato; LLI lleva el literal dentro de la instrucción.
+¿Cuánto tarda una instrucción de nueve ciclos a 2 GHz?,"4,5 ns. Cada ciclo dura 0,5 ns."
+"¿Qué contiene DR al terminar IN r7, IPA3 si el puerto entrega C3C3?",C3C3. La palabra de instrucción 47A3 permanece en IR.
+"¿Cuánto tarda tabla.asm a 3,5 MHz?",644 ciclos divididos por 3 500 000 ciclos por segundo: 184 µs.
+¿Qué diferencia hay entre SRAM y DRAM?,Las dos son volátiles. La DRAM necesita refresco periódico; la SRAM no lo necesita.
+¿Qué localidad aprovecha la lectura de posiciones consecutivas?,Localidad espacial: es probable usar palabras próximas a la que se acaba de leer.
+¿Qué localidad muestra la repetición de un bucle?,Temporal: en poco tiempo se vuelven a captar las mismas instrucciones.
+¿Sobre qué total se calcula la tasa de fallos de la RAM?,"Sobre las peticiones que alcanzan la RAM, una vez descontados los aciertos en caché."
+¿Por qué en un fallo se incluye el tiempo del nivel que ha fallado?,Porque ya se ha consultado ese nivel antes de acudir al siguiente.
+"¿Qué fracción llega al disco si falla el 20 % en caché y el 0,5 % en RAM?","El 0,1 % del total: 0,2 × 0,005 = 0,001."

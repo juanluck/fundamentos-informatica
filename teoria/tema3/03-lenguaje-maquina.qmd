@@ -1,0 +1,187 @@
+---
+title: "3.3 · ¿Cómo se lee una instrucción de CODE2?"
+sidebar: false
+page-navigation: false
+toc: false
+---
+
+::::::: {.sheet .tema3-sheet}
+
+:::::: {.running-head}
+Tema 3 · Estructura funcional de los ordenadores
+
+3.3
+::::::
+
+:::::: {.opening}
+::::: {.kicker}
+LECCIÓN 3.3
+:::::
+
+# ¿Cómo se lee una instrucción de CODE2?
+
+::::: {.deck}
+En la posición 0002 de memoria encontramos 2102. ¿Es un número o una orden? Para responder hay que saber cómo ha llegado el procesador hasta esa posición.
+:::::
+
+::::: {.short-rule}
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 1. Un programa en memoria
+
+En el Tema 2 estudiamos cómo una secuencia de bits puede representar números, caracteres o imágenes. También puede representar una **instrucción**. Observa este pequeño programa en lenguaje ensamblador:
+
+```
+ORG H'0002
+    LLI r1, H'02
+    HALT
+ORG H'0006
+    data H'0026
+END
+```
+
+El prefijo `H'` indica que la cantidad está escrita en hexadecimal. El **ensamblador** traduce los nombres simbólicos de las instrucciones, o *nemónicos*, a palabras de código máquina. `ORG` fija la dirección en la que se situará lo que viene a continuación, `data` deposita una palabra y `END` marca el final del texto fuente.
+
+| Dirección | Contenido | Uso previsto |
+|:--|:--|:--|
+| `0002` | `2102` | Cargar 2 en `r1`. |
+| `0003` | `F000` | Detener la ejecución. |
+| `0006` | `0026` | Dato. |
+
+Si iniciamos la ejecución con `PC = 0002`, la primera palabra se interpreta como una instrucción. Si otra instrucción leyese la misma posición como dato, obtendría el valor `2102`. La memoria no contiene una etiqueta que diga «programa» o «dato».
+
+::: {.rule-band}
+`HALT` es una instrucción del procesador. `END` es una directiva para el ensamblador. Solo la primera detiene la ejecución.
+:::
+::::::
+
+:::::: {.lesson-section}
+## 2. Cuatro cifras hexadecimales, cinco formatos {#formatos}
+
+Todas las instrucciones de CODE2 ocupan **16 bits**. Los cuatro más significativos forman el **código de operación** (*codop*). Para interpretarlos nos conviene agrupar la palabra en cuatro cifras hexadecimales: cada cifra representa exactamente cuatro bits.
+
+![La palabra 2102 contiene el código de LLI, el número del registro y un valor inmediato de ocho bits.](../../assets/figures/tema3/instruccion.svg){fig-alt="0010 identifica LLI, 0001 selecciona r1 y 00000010 codifica el valor dos."}
+
+La primera cifra indica cómo hay que repartir las otras tres. Un guion indica un campo que no se usa en ese formato.
+
+| Formato | 15–12 | 11–8 | 7–4 | 3–0 | Ejemplo |
+|:--|:--|:--|:--|:--|:--|
+| F0 | codop | — | — | — | `F000` · HALT |
+| F1 | codop | rx | — | — | `9300` · SHL r3 |
+| F2 | codop | cnd | — | — | `C100` · BZ |
+| F3 | codop | rx | v alto | v bajo | `2102` · LLI |
+| F4 | codop | rx | rs | ra | `6012` · ADDS |
+
+`rx` identifica el registro sobre el que se opera; `rs` y `ra` seleccionan fuentes. En F3, `v` reúne los ocho bits bajos. Según la operación, puede significar un literal, un desplazamiento respecto a una dirección o un número de puerto. En F2, `cnd` identifica una condición.
+::::::
+
+:::::: {.lesson-section}
+## 3. Cargar y almacenar {#transferencias}
+
+Supón que `rD = 0003` y `M(0006) = 0026`. Ejecuta las dos primeras instrucciones de la tabla en orden. Los corchetes indican una referencia a memoria: en la notación abreviada `[v]`, la dirección efectiva es `rD + v`.
+
+| Palabra | Instrucción | Efecto |
+|:--|:--|:--|
+| `0103` | `LD r1, [03]` | Lee `M(0003 + 0003)`. Queda `r1 = 0026`. |
+| `1102` | `ST [02], r1` | Escribe `0026` en `M(0005)`. |
+| `22AF` | `LLI r2, H'AF` | Borra la mitad alta y carga la baja: `00AF`. |
+| `32EF` | `LHI r2, H'EF` | Sustituye la mitad alta y conserva la baja: `EFAF`. |
+
+En `LD` la instrucción proporciona una parte de la **dirección**. En `LLI` proporciona el propio **dato**. Para construir `EFAF` el orden importa: si ejecutas primero `LHI` y después `LLI`, esta última borra el byte alto y acabas con `00AF`.
+
+Con los puertos cambia el origen o destino de los datos. `4505`, es decir, `IN r5, IP05`, lee el puerto 05. Si este suministra `2E96`, quedará `r5 = 2E96`. La palabra `5503`, `OUT OP03, r5`, envía ese valor al puerto de salida 03.
+::::::
+
+:::::: {.lesson-section}
+## 4. Sumar, restar y operar bit a bit
+
+En el formato F4, la última parte de la palabra indica **dos registros**, no un literal. Compara los siguientes ejemplos independientes:
+
+| Palabra | Instrucción | Cálculo en 16 bits |
+|:--|:--|:--|
+| `6012` | `ADDS r0, r1, r2` | `0026 + 1001 = 1027` |
+| `7012` | `SUBS r0, r1, r2` | `0026 − 1001 = F025` |
+| `8012` | `NAND r0, r1, r2` | `NOT (0001 AND 0003) = FFFE` |
+
+En la resta, `0026` equivale a 38 y `1001` a 4097. La diferencia es $-4059$. Para interpretarla en [complemento a dos](../tema2/06-enteros.qmd), restamos $4059$ de $2^{16}$ y obtenemos $61477$, es decir, `F025`.
+
+En la tercera fila cambiamos los operandos. `NAND` produce un cero únicamente en las posiciones donde ambos bits son 1. En `0001` y `0003` solo coinciden dos unos en el extremo derecho. Por eso el resultado tiene quince unos seguidos de un cero.
+::::::
+
+:::::: {.lesson-section}
+## 5. Desplazar una palabra
+
+Partimos **cada vez** de `r0 = FFFE`, es decir, `1111 1111 1111 1110`. El bit que sale pasa a `C`. Para averiguar el resultado falta decidir qué entra por el extremo opuesto.
+
+| Palabra | Operación | Bit que entra | Resultado | `C` |
+|:--|:--|:--|:--|:--|
+| `9000` | `SHL r0` | 0 por la derecha | `FFFC` | 1 |
+| `A000` | `SHR r0` | 0 por la izquierda | `7FFF` | 0 |
+| `B000` | `SHRA r0` | Copia del signo por la izquierda | `FFFF` | 0 |
+
+Si `FFFE` representa $-2$, el desplazamiento aritmético a la derecha da $-1$. El desplazamiento lógico a la derecha da $32767$. La diferencia se debe a un único bit, el que ocupa la posición 15.
+::::::
+
+:::::: {.lesson-section}
+## 6. ¿CAFE o C0DE? {#saltos}
+
+Un salto de CODE2 toma la dirección de **`rD`**. El campo `cnd` decide cuándo copiarla en `PC`. Si la condición no se cumple, la ejecución continúa en la posición siguiente. Las llamadas a subrutina admiten las mismas condiciones.
+
+| Condición | Salto | Llamada |
+|:--|:--|:--|
+| Siempre | `BR` · `C000` | `CALL` · `D000` |
+| `Z = 1` | `BZ` · `C100` | `CALLZ` · `D100` |
+| `S = 1` | `BS` · `C200` | `CALLS` · `D200` |
+| `C = 1` | `BC` · `C300` | `CALLC` · `D300` |
+| `V = 1` | `BV` · `C400` | `CALLV` · `D400` |
+
+Considera este fragmento. El valor inicial de `rD` es `0006`, `r5` contiene `CAFE` y `r6` contiene `C0DE`. Si `r1 = 0010` y `r2 = 0012`, ¿qué palabra aparecerá en `OP03`?
+
+```
+0002  7012   SUBS r0, r1, r2
+0003  C200   BS
+0004  5503   OUT OP03, r5
+0005  F000   HALT
+0006  5603   OUT OP03, r6
+```
+
+1. La resta deja `FFFE` en `r0`. El bit de signo vale 1.
+2. Al ejecutar `BS`, `PC` ya apunta a `0004`. Como `S = 1`, se sustituye por `0006`.
+3. En `0006` se envía **`C0DE`**. También se ha saltado la parada de `0005`. Para detener esta rama habría que añadir otro `HALT` en `0007`.
+
+Con los operandos intercambiados el resultado sería `0002`. Se enviaría `CAFE` y se ejecutaría el primer `HALT`. En estos ejemplos la resta cabe en el rango con signo. Si hay desbordamiento, el signo del resultado truncado por sí solo no basta para decidir qué operando era menor.
+::::::
+
+:::::: {.lesson-section}
+## 7. Llamar y volver {#pila}
+
+Un salto cambia el recorrido. Una **llamada** debe permitir, además, reanudarlo. Supón que `CALL` se encuentra en `0020`, que la subrutina empieza en `0080` y que el puntero de pila `rE` vale `0100`. Antes de llamar hemos preparado `rD = 0080`.
+
+| Paso | Operación | Resultado |
+|:--|:--|:--|
+| Captar la llamada | `PC ← PC + 1` al final de la captación | `PC = 0021` |
+| Reservar sitio | `rE ← rE − 1` | `rE = 00FF` |
+| Guardar el retorno | `M(rE) ← PC` | `M(00FF) = 0021` |
+| Entrar en la subrutina | `PC ← rD` | `PC = 0080` |
+| Ejecutar `RET` (`E000`) | `PC ← M(rE)` y después `rE ← rE + 1` | `PC = 0021` y `rE = 0100` |
+
+La pila crece hacia direcciones menores. Si esta subrutina llama a otra, se guarda un segundo retorno debajo del primero. El último que se guarda es el primero que se recupera. Liberar una posición consiste aquí en mover el puntero; no es necesario borrar la palabra.
+
+[Comprueba tu lectura de las instrucciones](ejercicios.qmd#lenguaje) o consulta la [tabla de ciclos del repertorio](05-ejecucion.qmd#ciclos).
+::::::
+
+:::::: {.running-foot}
+Fundamentos de Informática
+
+Tema 3 · 3.3
+::::::
+
+:::::::
+
+::: {.lesson-nav}
+[← Anterior](02-control.qmd)
+
+[Siguiente →](04-programacion.qmd)
+:::

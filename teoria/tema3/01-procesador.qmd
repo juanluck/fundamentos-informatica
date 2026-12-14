@@ -1,0 +1,148 @@
+---
+title: "3.1 · ¿Qué hay dentro del procesador?"
+sidebar: false
+page-navigation: false
+toc: false
+---
+
+::::::: {.sheet .tema3-sheet}
+
+:::::: {.running-head}
+Tema 3 · Estructura funcional de los ordenadores
+
+3.1
+::::::
+
+:::::: {.opening}
+::::: {.kicker}
+LECCIÓN 3.1
+:::::
+
+# ¿Qué hay dentro del procesador?
+
+::::: {.deck}
+Para sumar dos números hay que conservarlos, llevarlos hasta un circuito que sepa sumar y guardar el resultado. Vamos a seguir esas tres operaciones dentro del procesador.
+:::::
+
+::::: {.short-rule}
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 1. De una aplicación a un circuito
+
+Tecleas dos números en una calculadora y pulsas «+». Puedes comprobar el resultado sin conocer el circuito que lo ha obtenido. También quien diseña el circuito puede comprobar que suma correctamente sin saber si se utilizará en una calculadora o en un programa de contabilidad.
+
+En el [Tema 1](../tema1/03-componentes.qmd) distinguimos procesador, memoria y periféricos. Ahora vamos a cambiar el nivel de detalle con el que observamos cada uno. ¿Qué significa «sumar» en cada nivel?
+
+| Nivel | Qué podemos observar |
+|:--|:--|
+| Usuario | La operación que queremos resolver y su resultado. |
+| Aplicaciones | El programa interpreta el «+» y presenta la respuesta. |
+| Sistema operativo | Proporciona servicios para recibir la pulsación y mostrar caracteres. La consola es una de sus interfaces. |
+| Máquina convencional | El programa contiene instrucciones como la suma de dos registros. |
+| Micromáquina | Se seleccionan los operandos, la operación de la ALU y el destino. |
+| Lógica digital | Las puertas combinan bits de entrada para obtener bits de suma y de acarreo. |
+| Dispositivo electrónico | Los transistores del circuito trabajan con magnitudes físicas, por ejemplo, tensiones. |
+
+Al subir en la tabla ganamos **abstracción**. Al bajar, explicamos cómo se realiza una operación mediante otras más elementales. La arquitectura especifica qué instrucciones puede usar el programador. La tecnología permite materializar los circuitos. Dos procesadores pueden ejecutar las mismas instrucciones y estar construidos de forma distinta.
+::::::
+
+:::::: {.lesson-section}
+## 2. Conservar un bit, una palabra o una cuenta
+
+Un cable transmite un valor. Para seguir disponiendo de él cuando cambie la entrada necesitamos **memoria**. Un biestable almacena un bit. Llamemos $Z$ al estado de este biestable y supongamos que inicialmente vale 0. En cada instante de actualización observamos la entrada y la señal de carga:
+
+| Entrada | Carga | $Z$ después | Qué ha ocurrido |
+|:--:|:--:|:--:|:--|
+| 1 | 0 | 0 | Conserva el valor inicial. |
+| 1 | 1 | 1 | Memoriza el 1. |
+| 0 | 0 | 1 | Cambia la entrada, pero conserva el 1. |
+| 0 | 1 | 0 | Memoriza el 0. |
+
+Al colocar ocho biestables en paralelo y darles una señal de carga común obtenemos un **registro de 8 bits**. Si contiene `01001110` y en la entrada aparece `10100101`, ¿qué veremos a la salida? Con la carga desactivada seguiremos viendo `01001110`. Tras la carga veremos `10100101`.
+
+::: {.rule-band}
+$R_7 \leftarrow R_M$ se lee «copiar en $R_7$ el contenido de $R_M$». El registro de origen conserva su valor.
+:::
+
+Un **contador** permite además incrementar el valor almacenado. Partiendo de `01001110`, un incremento produce `01001111`. Una carga, en cambio, sustituye la cuenta por la palabra de entrada. En ocho bits, después de 255 se vuelve a 0. El contador de programa aprovecha ambas posibilidades: puede avanzar una posición o recibir la dirección de un salto.
+::::::
+
+:::::: {.lesson-section}
+## 3. Operar y comunicar
+
+La **unidad aritmético-lógica** (ALU) recibe operandos y una selección de operación. En una ALU de cuatro bits donde `001` selecciona la suma, al aplicar `1000` y `0101` obtenemos `1101`: ocho más cinco. El código `001` identifica una operación en ese circuito concreto.
+
+¿De dónde llegan los operandos? Un **bus** agrupa líneas que transmiten señales. Las pistas de una placa o los conductores de un cable son dos realizaciones físicas. En el modelo del tema distinguimos tres funciones:
+
+- **Direcciones:** seleccionan una posición de memoria o un puerto.
+- **Datos:** transportan la palabra que se lee o escribe.
+- **Control:** indican, entre otras cosas, si se accede a memoria o a un periférico y si se solicita lectura o escritura.
+
+Un puerto de entrada (*Input Port*, IP) aporta un dato al procesador. Un puerto de salida (*Output Port*, OP) lo recibe. Dos puertos se distinguen por su dirección. Para seleccionar un puerto y para seleccionar memoria se necesita saber también qué tipo de acceso se solicita.
+::::::
+
+:::::: {.lesson-section}
+## 4. Dirección y contenido {#direccion}
+
+Una memoria con $m$ bits de dirección y $n$ bits por posición tiene $2^m$ posiciones, numeradas de 0 a $2^m-1$. Su capacidad es $2^m n$ **bits**. El número de posiciones y el tamaño de cada una responden a preguntas distintas.
+
+| Operación | Transferencia | Interpretación |
+|:--|:--|:--|
+| Escritura | `M(AB) ← DBI` | Se guarda la palabra de entrada en la posición seleccionada. |
+| Lectura | `DBO ← M(AB)` | La palabra de esa posición aparece en la salida. |
+
+`AB` lleva la dirección; `DBI` y `DBO` representan los datos de entrada y salida de la memoria. Las señales `IO/M′` y `R/W′` distinguen el tipo y el sentido del acceso. `MFC` indica que la memoria ha terminado la operación.
+
+Por ejemplo, si `M(0006) = 0026`, ¿qué valor se entrega al leer la posición `0006`? La respuesta es `0026`. La dirección se utilizó para localizarlo. En adelante, las palabras y direcciones escritas con cuatro cifras en los ejemplos de CODE2 están en **hexadecimal**.
+::::::
+
+:::::: {.lesson-section}
+## 5. El procesador CODE2
+
+El **Computador Didáctico Elemental CODE2** nos permite estudiar un procesador concreto. Seguiremos dos recorridos en su interior: el de los datos y el de las órdenes que gobiernan su movimiento.
+
+![Organización de CODE2. La unidad de tratamiento conserva y transforma las palabras; la unidad de control decide qué operación se realiza en cada paso.](../../assets/figures/tema3/procesador.svg){fig-alt="El banco RF y el temporal RT proporcionan operandos a la ALU. El resultado vuelve al banco y se obtienen indicadores. AR y DR conectan con el exterior. Reloj, IR y estado guían al control."}
+
+El **banco de registros** (RF) contiene dieciséis registros de 16 bits, `r0` a `rF`. El registro temporal `RT` permite conservar un operando mientras se prepara otro. Además del resultado, la ALU proporciona información que se guarda en biestables (*flip-flops*, FF):
+
+| Indicador | Qué indica cuando vale 1 |
+|:--|:--|
+| `Z` (*zero*) | El resultado es cero. |
+| `S` (*sign*) | El bit más significativo del resultado es 1. En complemento a dos representa un valor negativo. |
+| `C` (*carry*) | Ha habido acarreo en una suma o se ha expulsado un 1 en un desplazamiento. |
+| `V` (*overflow*) | El resultado aritmético con signo no cabe en el formato. |
+
+Recuerda la [suma en complemento a dos](../tema2/06-enteros.qmd). En 16 bits, `FFFF + 0001` da `0000` con acarreo. Si interpretamos los operandos con signo hemos calculado $-1+1=0$: no hay desbordamiento. Por eso se necesitan dos indicadores distintos.
+::::::
+
+:::::: {.lesson-section}
+## 6. ¿Qué guarda cada registro?
+
+| Registro | Función |
+|:--|:--|
+| `AR` (*Address Register*) | Dirección de memoria o de puerto que se va a utilizar. |
+| `DR` (*Data Register*) | Palabra que se recibe o se va a enviar. |
+| `IR` (*Instruction Register*) | Instrucción en curso. |
+| `PC` (*Program Counter*) | Dirección de la próxima instrucción que se va a captar. |
+| `SP` (*Stack Pointer*) | Dirección de la cima de la pila. En CODE2 se utiliza `rE`. |
+
+Al leer una instrucción, la dirección pasa de `PC` a `AR` y la palabra llega a `DR`. ¿Por qué copiarla después en `IR`? Si la instrucción pide leer un dato, necesitaremos reutilizar `DR` sin perder la instrucción.
+
+En el [ejercicio de los buses](ejercicios.qmd#procesador) cambiaremos la anchura del registro de datos. En la [lección siguiente](02-control.qmd) veremos quién ordena cada transferencia.
+::::::
+
+:::::: {.running-foot}
+Fundamentos de Informática
+
+Tema 3 · 3.1
+::::::
+
+:::::::
+
+::: {.lesson-nav}
+[← Anterior](../tema2/ejercicios.qmd)
+
+[Siguiente →](02-control.qmd)
+:::

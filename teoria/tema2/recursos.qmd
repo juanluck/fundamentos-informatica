@@ -107,5 +107,5 @@ Tema 2 · Recursos
 ::: {.lesson-nav}
 [← Anterior](tarjetas.qmd)
 
-[Siguiente →](../../index.qmd)
+[Siguiente →](../tema3/01-procesador.qmd)
 :::
