@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Ejercicios · Ponte a prueba – Fundamentos de Informática</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+
+
+<link rel="stylesheet" href="../../styles/book.css">
+<link rel="stylesheet" href="../../styles/tema1.css">
+<link rel="stylesheet" href="../../styles/exercises.css">
+<link rel="stylesheet" href="../../styles/navigation.css">
+<link rel="stylesheet" href="../../styles/markdown-refactor.css">
+<link rel="stylesheet" href="../../styles/resources.css">
+<link rel="stylesheet" href="../../styles/tema2.css">
+<link rel="stylesheet" href="../../styles/tema4.css">
+</head>
+
+<body>
+
+
+<header id="title-block-header">
+<h1 class="title"><span class="chapter-title">Ejercicios · Ponte a prueba</span></h1>
+
+</header>
+
+
+<div class="sheet tema4-sheet">
+<div class="running-head">
+<p>Tema 4 · Bases de datos</p>
+<p>Ejercicios</p>
+</div>
+<div class="opening">
+<div class="kicker">
+<p>TEMA 4 · EJERCICIOS</p>
+</div>
+<h1 id="ponte-a-prueba">Ponte a prueba</h1>
+<div class="deck">
+<p>18 ejercicios organizados por lección. Intenta predecir el resultado antes de desplegar la solución. Para ejecutar las consultas utiliza la <a href="../../teoria/tema4/recursos.html#descargas">base de datos del tema</a>.</p>
+</div>
+<div class="short-rule">
+
+</div>
+</div>
+<section id="modelos" class="lesson-section">
+<h2>4.1 · Nociones y modelos</h2>
+<section id="del-byte-al-registro" class="exercise-item">
+<h3>1. Del byte al registro</h3>
+<p><strong>Enunciado.</strong> En el archivo de vehículos aparecen <code>GR-7784A</code>, <code>Peugeot</code>, <code>406</code> y <code>0</code>. Identifica el registro, el campo que permite distinguir el vehículo y el primer carácter de ese campo. ¿Cuántos bytes ocupa la matrícula en UTF-8 sin contar separadores del archivo?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>El conjunto de los cuatro valores es un registro. La matrícula identifica al vehículo y empieza por <code>G</code>, cuyo byte es <code>01000111</code>. Las dos letras iniciales, el guion, las cuatro cifras y la letra final suman ocho caracteres del repertorio ASCII. Ocupan <strong>8 bytes</strong> en UTF-8.</p>
+</div>
+</details>
+</section>
+<section id="un-cambio-de-horario" class="exercise-item">
+<h3>2. Un cambio de horario</h3>
+<p><strong>Enunciado.</strong> Reservas y facturación guardan cada una el horario del vuelo 1619. Una copia dice 05:30 y otra 06:00. Identifica la redundancia y la inconsistencia. ¿Bastaría con borrar arbitrariamente una de las copias?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>Guardar el mismo horario en dos archivos es redundancia. Que las horas difieran para la misma salida es inconsistencia. Primero hay que determinar cuál es el horario válido. Después conviene que ambas aplicaciones consulten el dato común o que el gestor mantenga las réplicas sincronizadas.</p>
+</div>
+</details>
+</section>
+<section id="el-último-asiento" class="exercise-item">
+<h3>3. El último asiento</h3>
+<p><strong>Enunciado.</strong> Las reservas 841 y 842 asignan el asiento 12A al vuelo 0271 del mismo día. ¿Ha fallado la unicidad del número de reserva? ¿Qué combinación debería ser única para impedir la doble asignación entre reservas activas?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>841 y 842 son distintos. La clave de reserva no se ha repetido. Lo que coincide es la combinación <strong>vuelo, fecha de salida y asiento</strong>. Suponiendo una salida diaria por código, la restricción debe aplicarse a esa combinación y comprobarse también cuando dos usuarios reservan a la vez.</p>
+</div>
+</details>
+</section>
+<section id="tres-niveles" class="exercise-item">
+<h3>4. Tres niveles</h3>
+<p><strong>Enunciado.</strong> Clasifica estas decisiones: a) una persona cursa varias asignaturas; b) CURSA guarda dos claves foráneas; c) se crea un índice para buscar por código.</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p><strong>a) Conceptual:</strong> describe una asociación. <strong>b) Lógico:</strong> elige cómo representarla mediante tablas. <strong>c) Físico:</strong> proporciona una forma de localizar las filas sin cambiar su significado.</p>
+</div>
+</details>
+</section>
+<section id="datos-en-dos-aeropuertos" class="exercise-item">
+<h3>5. Datos en dos aeropuertos</h3>
+<p><strong>Enunciado.</strong> Un nodo guarda los vuelos con salida de Granada y otro los restantes. Los dos contienen una copia completa de FLOTA. ¿Qué técnicas se utilizan? ¿Deja la base de ser relacional?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>VUELOS se <strong>fragmenta</strong> por filas según el origen. FLOTA se <strong>replica</strong> porque hay dos copias del mismo catálogo. La distribución física cambia, pero podemos seguir utilizando tablas y claves.</p>
+</div>
+</details>
+</section>
+</section>
+<section id="relacionales" class="lesson-section">
+<h2>4.2 · Diseño relacional</h2>
+<section id="la-clave-de-flota" class="exercise-item">
+<h3>6. La clave de FLOTA</h3>
+<p><strong>Enunciado.</strong> Tanto el CRJ-200 como el Fokker-50 tienen 50 asientos. ¿Podemos identificar un modelo mediante su capacidad? ¿Serviría el modelo como clave primaria en AVIONES?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>La capacidad 50 identifica al menos dos filas. En FLOTA utilizamos <code>modelo</code>. En AVIONES puede haber varios aparatos del mismo modelo; por eso usamos la matrícula como clave primaria y el modelo como clave foránea.</p>
+</div>
+</details>
+</section>
+<section id="un-vuelo-y-su-capacidad" class="exercise-item">
+<h3>7. Un vuelo y su capacidad</h3>
+<p><strong>Enunciado.</strong> El vuelo 0270 utiliza un Airbus-319 y sale de Madrid. Localiza su capacidad en FLOTA. ¿Qué información faltaría para afirmar que quedan 20 plazas libres?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>La referencia <code>Airbus-319</code> lleva a la fila de <strong>126 asientos</strong>. Para que queden 20 libres tendrían que estar ocupados o bloqueados 106, suponiendo que las 126 plazas están disponibles inicialmente. La capacidad no informa de las reservas.</p>
+</div>
+</details>
+</section>
+<section id="una-matrícula-repetida" class="exercise-item">
+<h3>8. Una matrícula repetida</h3>
+<p><strong>Enunciado.</strong> CURSA contiene las parejas <code>(95000001, A01)</code>, <code>(95000001, A02)</code> y <code>(95000002, A01)</code>. Explica por qué ninguna columna sirve por sí sola como clave. ¿Qué ocurre si volvemos a insertar la primera pareja?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>El código 95000001 aparece en dos filas y A01 también. La pareja completa es única en cada matrícula. Si se declara <code>PRIMARY KEY (codigo, dni)</code>, el gestor rechazará la segunda aparición de <code>(95000001, A01)</code>.</p>
+</div>
+</details>
+</section>
+<section id="dónde-va-la-clave-foránea" class="exercise-item">
+<h3>9. ¿Dónde va la clave foránea?</h3>
+<p><strong>Enunciado.</strong> Diseña las asociaciones universidad–rector (1:1), estudio–película (1:N) y actor–película (N:M). Indica qué restricción impide que la misma persona sea rectora de dos universidades en este modelo.</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<ol type="1">
+<li>UNIVERSIDAD incluye <code>id_rector</code>, referencia a PERSONA con <code>UNIQUE</code>. Si es obligatorio tener rector se añade <code>NOT NULL</code>.</li>
+<li>PELÍCULA incluye <code>id_estudio</code>. El identificador se permite repetir porque un estudio puede producir varias películas.</li>
+<li>ACTÚA contiene <code>id_actor</code> e <code>id_peli</code> como claves foráneas. La pareja es la clave primaria si registramos una sola participación por actor y película.</li>
+</ol>
+</div>
+</details>
+</section>
+<section id="una-película-que-no-existe" class="exercise-item">
+<h3>10. Una película que no existe</h3>
+<p><strong>Enunciado.</strong> En la página 38 del PDF se ven las películas 1 y 2, pero ACTÚA contiene las parejas <code>(1,2)</code>, <code>(2,4)</code> y <code>(3,5)</code>. Si los catálogos visibles fueran completos y existieran los actores 1, 2 y 3, ¿qué filas incumplirían la integridad referencial?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p><code>(1,2)</code> tiene ambos extremos. Las parejas <code>(2,4)</code> y <code>(3,5)</code> apuntan a películas que no figuran en el catálogo. Habría que comprobar si faltan las películas o si son incorrectas las referencias. No basta con que las parejas sean únicas.</p>
+</div>
+</details>
+</section>
+<section id="una-segunda-lectura" class="exercise-item">
+<h3>11. Una segunda lectura</h3>
+<p><strong>Enunciado.</strong> En la biblioteca, LEE utiliza como clave la pareja <code>(id_lector, id_libro)</code>. ¿Podemos registrar dos lecturas del mismo libro por el mismo lector? Propón un diseño que admita varias lecturas incluso el mismo día.</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>La clave actual admite una sola fila por pareja. Añadir la fecha a la clave permitiría repetir en días diferentes, pero no en el mismo día. Una solución es asignar a cada lectura un <code>id_lectura</code> propio y mantener las dos claves foráneas, la fecha y la opinión.</p>
+</div>
+</details>
+</section>
+</section>
+<section id="sql" class="lesson-section">
+<h2>4.3 · Consultas y cambios con SQL</h2>
+<section id="una-tabla-vacía" class="exercise-item">
+<h3>12. Una tabla vacía</h3>
+<p><strong>Enunciado.</strong> Se acaba de ejecutar <code>CREATE TABLE vuelos</code>. Escribe la inserción del vuelo 0271 de Granada a Madrid, de 07:15 a 08:10 UTC en MD-88. ¿Cuántas filas habrá antes y después? ¿Por qué usamos comillas en el código?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>En una tabla recién creada hay cero filas. Ejecuta este ejemplo en la <a href="../../teoria/tema4/03-sql.html#crear">tabla vacía de la lección</a>, ya que la base descargable ya contiene el vuelo.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> vuelos</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    (codigo_vuelo, origen, destino,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>     salida, llegada, modelo)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">VALUES</span> (<span class="st">'0271'</span>, <span class="st">'Granada'</span>, <span class="st">'Madrid'</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">'07:15'</span>, <span class="st">'08:10'</span>, <span class="st">'MD-88'</span>);</span></code></pre></div>
+<p>Queda una fila. El literal de texto conserva las cuatro cifras, incluido el cero inicial.</p>
+</div>
+</details>
+</section>
+<section id="qué-vuelos-salen-de-granada" class="exercise-item">
+<h3>13. ¿Qué vuelos salen de Granada?</h3>
+<p><strong>Enunciado.</strong> Obtén los códigos y las horas de los vuelos de Granada a Madrid. Ordena el resultado por salida. ¿Qué cambiaría si sustituyeras <code>AND</code> por <code>OR</code>?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<div class="sourceCode" id="cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> codigo_vuelo, salida</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> vuelos</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> origen <span class="op">=</span> <span class="st">'Granada'</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> destino <span class="op">=</span> <span class="st">'Madrid'</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> salida;</span></code></pre></div>
+<p>Aparecen <strong>0271 a las 07:15</strong> y <strong>1245 a las 16:30</strong>. Con <code>OR</code> también entrarían, por ejemplo, Granada–Melilla y Vigo–Madrid. En los datos de clase se obtendrían seis filas.</p>
+</div>
+</details>
+</section>
+<section id="cambiar-solo-el-vuelo-1619" class="exercise-item">
+<h3>14. Cambiar solo el vuelo 1619</h3>
+<p><strong>Enunciado.</strong> Retrasa media hora las dos horas del vuelo 1619 y verifica el resultado sin conservar el cambio. ¿Qué separa las dos asignaciones?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<div class="sourceCode" id="cb3"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span>;</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">UPDATE</span> vuelos</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> salida <span class="op">=</span> <span class="st">'06:00'</span>, llegada <span class="op">=</span> <span class="st">'07:30'</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> codigo_vuelo <span class="op">=</span> <span class="st">'1619'</span>;</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> salida, llegada <span class="kw">FROM</span> vuelos</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> codigo_vuelo <span class="op">=</span> <span class="st">'1619'</span>;</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="kw">ROLLBACK</span>;</span></code></pre></div>
+<p>La <strong>coma</strong> separa las asignaciones. Antes de deshacer el cambio se leen 06:00 y 07:30. Después se recuperan 05:30 y 07:00.</p>
+</div>
+</details>
+</section>
+<section id="asientos-de-los-vuelos-de-granada" class="exercise-item">
+<h3>15. Asientos de los vuelos de Granada</h3>
+<p><strong>Enunciado.</strong> Obtén el código y la capacidad de cada vuelo con origen en Granada. ¿Por qué no se repite el código de un mismo vuelo aunque haya varios con el mismo modelo?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<div class="sourceCode" id="cb4"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> v.codigo_vuelo, f.asientos</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> vuelos <span class="kw">AS</span> v</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> flota <span class="kw">AS</span> f <span class="kw">ON</span> v.modelo <span class="op">=</span> f.modelo</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> v.origen <span class="op">=</span> <span class="st">'Granada'</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> v.codigo_vuelo;</span></code></pre></div>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Código</th>
+<th style="text-align: right;">0271</th>
+<th style="text-align: right;">1245</th>
+<th style="text-align: right;">1257</th>
+<th style="text-align: right;">8254</th>
+<th style="text-align: right;">9211</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Asientos</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">126</td>
+</tr>
+</tbody>
+</table>
+<p><code>flota.modelo</code> es clave primaria. Cada vuelo encuentra una única fila para su modelo, aunque otros vuelos encuentren esa misma fila.</p>
+</div>
+</details>
+</section>
+<section id="coincidir-en-tres-columnas" class="exercise-item">
+<h3>16. Coincidir en tres columnas</h3>
+<p><strong>Enunciado.</strong> Obtén los trayectos y modelos que aparecen tanto por la mañana como por la tarde. ¿Qué pasaría si incluyeras <code>codigo_vuelo</code> en las dos consultas?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<div class="sourceCode" id="cb5"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> origen, destino, modelo</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> vuelos_manana</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">INTERSECT</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> origen, destino, modelo</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> vuelos_tarde;</span></code></pre></div>
+<p>Coincide la terna <strong>Granada, Madrid, MD-88</strong>. Si incluimos el código, 0271 y 1245 son distintos y la intersección queda vacía.</p>
+</div>
+</details>
+</section>
+<section id="qué-fabrica-el-librero" class="exercise-item">
+<h3>17. ¿Qué fabrica el librero?</h3>
+<p><strong>Enunciado.</strong> Escribe una consulta que devuelva el producto del librero y su precio. Después elimina el filtro de fabricante y prueba <code>precio &gt; 2</code> y <code>precio &gt;= 2</code>. Explica la diferencia.</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<div class="sourceCode" id="cb6"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> p.nombre, p.precio</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> fabricante <span class="kw">AS</span> f</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> producto <span class="kw">AS</span> p</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ON</span> f.<span class="kw">id</span> <span class="op">=</span> p.id_fabricante</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> f.nombre <span class="op">=</span> <span class="st">'librero'</span>;</span></code></pre></div>
+<p>El resultado es <strong>libreta, 2</strong>. Al sustituir la última condición por <code>p.precio &gt; 2</code> solo aparece la pescadilla. Con <code>p.precio &gt;= 2</code> se incluyen también la libreta y la rosca.</p>
+</div>
+</details>
+</section>
+<section id="la-biblioteca-quién-ha-leído-el-faro" class="exercise-item">
+<h3>18. La biblioteca: ¿quién ha leído El faro?</h3>
+<p><strong>Enunciado.</strong> Recupera el nombre del lector, la fecha y su opinión sobre <em>El faro</em>. ¿Por qué hace falta consultar tres tablas?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<div class="sourceCode" id="cb7"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> l.nombre, e.fechaLectura, e.opinion</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> lector <span class="kw">AS</span> l</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> lee <span class="kw">AS</span> e <span class="kw">ON</span> l.idLector <span class="op">=</span> e.id_lector</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> libro <span class="kw">AS</span> b <span class="kw">ON</span> b.idLibro <span class="op">=</span> e.id_libro</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> b.titulo <span class="op">=</span> <span class="st">'El faro'</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> e.fechaLectura;</span></code></pre></div>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Lector</th>
+<th style="text-align: left;">Fecha</th>
+<th style="text-align: left;">Opinión</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Inés</td>
+<td style="text-align: left;">2025-03-01</td>
+<td style="text-align: left;">Me gustó el final</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Omar</td>
+<td style="text-align: left;">2025-04-22</td>
+<td style="text-align: left;">Lo recomendaría</td>
+</tr>
+</tbody>
+</table>
+<p>LECTOR aporta el nombre y LIBRO permite seleccionar el título. LEE enlaza ambos identificadores y contiene lo que corresponde a cada lectura: fecha y opinión.</p>
+</div>
+</details>
+</section>
+</section>
+<div class="running-foot">
+<p>Fundamentos de Informática</p>
+<p>Tema 4 · Ejercicios</p>
+</div>
+</div>
+<div class="lesson-nav">
+<p><a href="../../teoria/tema4/03-sql.html">← Anterior</a></p>
+<p><a href="../../teoria/tema4/tarjetas.html">Siguiente →</a></p>
+</div>
+
+
+<div class="book-navigation" data-book-navigation="">
+  <header class="book-toolbar" aria-label="Navegación principal del libro">
+    <button class="book-menu-button" type="button" data-nav-open="" aria-controls="book-drawer" aria-expanded="false">
+      <span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Índice</span>
+    </button>
+    <a class="book-brand" data-book-home="" href="#">Fundamentos de Informática</a>
+    <div class="book-location" aria-label="Ubicación actual">
+      <span data-nav-part="">Teoría</span><i aria-hidden="true">›</i><span data-nav-location="">Tema 1</span>
+    </div>
+    <button class="book-part-button" type="button" data-nav-part-button="" aria-controls="book-drawer" aria-expanded="false">
+      <span class="part-roman" data-nav-part-roman="">I</span>
+      <span data-nav-part-button-label="">Teoría</span>
+      <i aria-hidden="true">⌄</i>
+    </button>
+  </header>
+
+  <div class="book-nav-backdrop" data-nav-backdrop="" hidden=""></div>
+
+  <aside class="book-drawer" id="book-drawer" role="dialog" aria-modal="true" aria-label="Índice del libro" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <span class="drawer-kicker">FUNDAMENTOS DE INFORMÁTICA</span>
+        <strong>Índice del libro</strong>
+      </div>
+      <button class="drawer-close" type="button" data-nav-close="" aria-label="Cerrar índice">×</button>
+    </div>
+
+    <div class="drawer-parts" role="tablist" aria-label="Partes del libro">
+      <button type="button" role="tab" class="drawer-part is-active" data-part-tab="theory" aria-selected="true">
+        <span>I</span><strong>Teoría</strong>
+      </button>
+      <button type="button" role="tab" class="drawer-part" data-part-tab="practice" aria-selected="false">
+        <span>II</span><strong>Prácticas</strong>
+      </button>
+    </div>
+
+    <div class="drawer-scroll">
+      <section class="drawer-panel is-active" data-part-panel="theory" aria-label="Teoría">
+        <p class="drawer-part-label">PARTE I · TEORÍA</p>
+
+        <details class="nav-theme" open="" data-theme="tema1">
+          <summary><span><b>Tema 1</b><small>Introducción a los computadores</small></span><i aria-hidden="true"></i></summary>
+          <nav class="nav-sections" aria-label="Secciones del Tema 1">
+            <a data-book-path="teoria/tema1/01-que-es-computador.html"><span>1.1</span><strong>¿Qué es un computador?</strong></a>
+            <a data-book-path="teoria/tema1/02-representacion.html"><span>1.2</span><strong>¿Cómo representa la información?</strong></a>
+            <a data-book-path="teoria/tema1/03-componentes.html"><span>1.3</span><strong>¿Qué hay dentro de un computador?</strong></a>
+            <a data-book-path="teoria/tema1/04-comunicacion.html"><span>1.4</span><strong>¿Cómo se comunican sus componentes?</strong></a>
+            <a data-book-path="teoria/tema1/05-ejecucion.html"><span>1.5</span><strong>¿Cómo ejecuta un programa?</strong></a>
+            <a data-book-path="teoria/tema1/06-tipos.html"><span>1.6</span><strong>¿Todos los computadores son iguales?</strong></a>
+            <a data-book-path="teoria/tema1/07-software.html"><span>1.7</span><strong>¿Qué papel juega el software?</strong></a>
+            <a data-book-path="teoria/tema1/ejercicios.html"><span>•</span><strong>Ejercicios</strong></a>
+            <a class="nav-resource" data-book-path="teoria/tema1/tarjetas.html"><span>T</span><strong>Tarjetas de repaso</strong></a>
+            <a class="nav-resource" data-book-path="teoria/tema1/recursos.html"><span>+</span><strong>Material complementario</strong></a>
+          </nav>
+        </details>
+
+        <details class="nav-theme" data-theme="tema2">
+          <summary><span><b>Tema 2</b><small>Representación de la información</small></span><i aria-hidden="true"></i></summary>
+          <nav class="nav-sections" aria-label="Secciones del Tema 2">
+            <a data-book-path="teoria/tema2/00-sistemas-numeracion.html"><span>2.0</span><strong>¿Cómo contamos con dos cifras?</strong></a>
+            <a data-book-path="teoria/tema2/01-representacion.html"><span>2.1</span><strong>¿Qué significan estos bits?</strong></a>
+            <a data-book-path="teoria/tema2/02-textos.html"><span>2.2</span><strong>¿Cómo se guarda un texto?</strong></a>
+            <a data-book-path="teoria/tema2/03-sonidos.html"><span>2.3</span><strong>¿Cómo se digitaliza un sonido?</strong></a>
+            <a data-book-path="teoria/tema2/04-imagenes.html"><span>2.4</span><strong>¿Cómo se representa una imagen?</strong></a>
+            <a data-book-path="teoria/tema2/05-video.html"><span>2.5</span><strong>¿Cómo se guarda el movimiento?</strong></a>
+            <a data-book-path="teoria/tema2/06-enteros.html"><span>2.6</span><strong>¿Dónde se guarda el signo?</strong></a>
+            <a data-book-path="teoria/tema2/07-reales.html"><span>2.7</span><strong>¿Cómo se guardan los decimales?</strong></a>
+            <a data-book-path="teoria/tema2/ejercicios.html"><span>E</span><strong>Ejercicios</strong></a>
+            <a data-book-path="teoria/tema2/tarjetas.html"><span>T</span><strong>Tarjetas de repaso</strong></a>
+            <a data-book-path="teoria/tema2/recursos.html"><span>+</span><strong>Material complementario</strong></a>
+          </nav>
+        </details>
+        <details class="nav-theme" data-theme="tema3">
+          <summary><span><b>Tema 3</b><small>Estructura funcional de los ordenadores</small></span><i aria-hidden="true"></i></summary>
+          <nav class="nav-sections" aria-label="Secciones del Tema 3">
+            <a data-book-path="teoria/tema3/01-procesador.html"><span>3.1</span><strong>¿Qué hay dentro del procesador?</strong></a>
+            <a data-book-path="teoria/tema3/02-control.html"><span>3.2</span><strong>¿Quién coordina las operaciones?</strong></a>
+            <a data-book-path="teoria/tema3/03-lenguaje-maquina.html"><span>3.3</span><strong>¿Cómo se lee una instrucción de CODE2?</strong></a>
+            <a data-book-path="teoria/tema3/04-programacion.html"><span>3.4</span><strong>¿Cómo se programa un bucle en CODE2?</strong></a>
+            <a data-book-path="teoria/tema3/05-ejecucion.html"><span>3.5</span><strong>¿Qué ocurre en cada ciclo de reloj?</strong></a>
+            <a data-book-path="teoria/tema3/06-memoria.html"><span>3.6</span><strong>¿Por qué hay varios niveles de memoria?</strong></a>
+            <a data-book-path="teoria/tema3/ejercicios.html"><span>E</span><strong>Ejercicios</strong></a>
+            <a data-book-path="teoria/tema3/tarjetas.html"><span>T</span><strong>Tarjetas de repaso</strong></a>
+            <a data-book-path="teoria/tema3/recursos.html"><span>+</span><strong>Material complementario</strong></a>
+          </nav>
+        </details>
+        <details class="nav-theme" data-theme="tema4">
+          <summary><span><b>Tema 4</b><small>Bases de datos</small></span><i aria-hidden="true"></i></summary>
+          <nav class="nav-sections" aria-label="Secciones del Tema 4">
+            <a data-book-path="teoria/tema4/01-modelos.html"><span>4.1</span><strong>¿Para qué sirve una base de datos?</strong></a>
+            <a data-book-path="teoria/tema4/02-relacionales.html"><span>4.2</span><strong>¿Cómo se relacionan las tablas?</strong></a>
+            <a data-book-path="teoria/tema4/03-sql.html"><span>4.3</span><strong>¿Cómo se trabaja con SQL?</strong></a>
+            <a data-book-path="teoria/tema4/ejercicios.html"><span>E</span><strong>Ejercicios</strong></a>
+            <a data-book-path="teoria/tema4/tarjetas.html"><span>T</span><strong>Tarjetas de repaso</strong></a>
+            <a data-book-path="teoria/tema4/recursos.html"><span>+</span><strong>Material complementario</strong></a>
+          </nav>
+        </details>
+      </section>
+
+      <section class="drawer-panel" data-part-panel="practice" aria-label="Prácticas" hidden="">
+        <p class="drawer-part-label">PARTE II · PRÁCTICAS</p>
+        <a class="practice-entry" data-book-path="practicas/index.html"><span>II</span><strong>Portada de prácticas</strong><i aria-hidden="true">→</i></a>
+
+        <details class="nav-theme" open="">
+          <summary><span><b>Tema 1</b><small>Área de prácticas</small></span><i aria-hidden="true"></i></summary>
+          <div class="nav-placeholder">Las prácticas concretas se incorporarán aquí cuando abordemos su estructura pedagógica.</div>
+        </details>
+        <details class="nav-theme nav-theme-future"><summary><span><b>Tema 2</b><small>Estructura preparada</small></span><i aria-hidden="true"></i></summary><p>Preparado para prácticas y secciones internas.</p></details>
+        <details class="nav-theme nav-theme-future"><summary><span><b>Tema 3</b><small>Estructura preparada</small></span><i aria-hidden="true"></i></summary><p>Preparado para prácticas y secciones internas.</p></details>
+        <details class="nav-theme nav-theme-future"><summary><span><b>Tema 4</b><small>Estructura preparada</small></span><i aria-hidden="true"></i></summary><p>Preparado para prácticas y secciones internas.</p></details>
+      </section>
+    </div>
+
+    <div class="drawer-foot">
+      <a data-book-home="" href="#">Portada del libro</a>
+      <span>El menú organiza; la página sigue siendo el libro.</span>
+    </div>
+  </aside>
+
+  <nav class="page-turn-nav" aria-label="Navegación secuencial del libro">
+    <a class="page-turn-link page-turn-prev" data-page-prev="" href="#" hidden="">
+      <span class="page-turn-arrow" aria-hidden="true">←</span>
+      <span class="page-turn-copy"><small>Anterior</small><strong data-page-prev-title=""></strong></span>
+    </a>
+    <a class="page-turn-link page-turn-next" data-page-next="" href="#" hidden="">
+      <span class="page-turn-copy"><small>Siguiente</small><strong data-page-next-title=""></strong></span>
+      <span class="page-turn-arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
+
+  <script>
+  (() => {
+    const root = document.querySelector('[data-book-navigation]');
+    if (!root || root.dataset.navigationReady === 'true') return;
+    root.dataset.navigationReady = 'true';
+
+    const repoMarker = '/fundamentos-informatica/';
+    const path = window.location.pathname;
+    const markerIndex = path.indexOf(repoMarker);
+    const bookRoot = markerIndex >= 0 ? path.slice(0, markerIndex + repoMarker.length) : '/';
+    const relativePath = markerIndex >= 0
+      ? (path.slice(markerIndex + repoMarker.length) || 'index.html')
+      : (path.replace(/^\/+/, '') || 'index.html');
+    const urlFor = (rel = '') => `${bookRoot}${rel}`;
+
+    const pages = {
+      'index.html': { part: 'Inicio', roman: '•', location: 'Portada', title: 'Portada del libro' },
+      'teoria/tema1/01-que-es-computador.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.1', panel: 'theory', title: '1.1 · ¿Qué es un computador?' },
+      'teoria/tema1/02-representacion.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.2', panel: 'theory', title: '1.2 · ¿Cómo representa la información?' },
+      'teoria/tema1/03-componentes.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.3', panel: 'theory', title: '1.3 · ¿Qué hay dentro de un computador?' },
+      'teoria/tema1/04-comunicacion.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.4', panel: 'theory', title: '1.4 · ¿Cómo se comunican sus componentes?' },
+      'teoria/tema1/05-ejecucion.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.5', panel: 'theory', title: '1.5 · ¿Cómo ejecuta un programa?' },
+      'teoria/tema1/06-tipos.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.6', panel: 'theory', title: '1.6 · ¿Todos los computadores son iguales?' },
+      'teoria/tema1/07-software.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.7', panel: 'theory', title: '1.7 · ¿Qué papel juega el software?' },
+      'teoria/tema1/ejercicios.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · Ejercicios', panel: 'theory', title: 'Ejercicios' },
+      'teoria/tema1/tarjetas.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · Tarjetas', panel: 'theory', title: 'Tarjetas de repaso' },
+      'teoria/tema1/recursos.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · Recursos', panel: 'theory', title: 'Material complementario' },
+      'teoria/tema2/00-sistemas-numeracion.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.0", "panel": "theory", "title": "2.0 · ¿Cómo contamos con dos cifras?"},
+      'teoria/tema2/01-representacion.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.1", "panel": "theory", "title": "2.1 · ¿Qué significan estos bits?"},
+      'teoria/tema2/02-textos.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.2", "panel": "theory", "title": "2.2 · ¿Cómo se guarda un texto?"},
+      'teoria/tema2/03-sonidos.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.3", "panel": "theory", "title": "2.3 · ¿Cómo se digitaliza un sonido?"},
+      'teoria/tema2/04-imagenes.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.4", "panel": "theory", "title": "2.4 · ¿Cómo se representa una imagen?"},
+      'teoria/tema2/05-video.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.5", "panel": "theory", "title": "2.5 · ¿Cómo se guarda el movimiento?"},
+      'teoria/tema2/06-enteros.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.6", "panel": "theory", "title": "2.6 · ¿Dónde se guarda el signo?"},
+      'teoria/tema2/07-reales.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.7", "panel": "theory", "title": "2.7 · ¿Cómo se guardan los decimales?"},
+      'teoria/tema2/ejercicios.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · Ejercicios", "panel": "theory", "title": "Tema 2 · Ejercicios"},
+      'teoria/tema2/tarjetas.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · Tarjetas de repaso", "panel": "theory", "title": "Tema 2 · Tarjetas de repaso"},
+      'teoria/tema2/recursos.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · Material complementario", "panel": "theory", "title": "Tema 2 · Material complementario"},
+      'teoria/tema3/01-procesador.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.1", "panel": "theory", "title": "3.1 · ¿Qué hay dentro del procesador?"},
+      'teoria/tema3/02-control.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.2", "panel": "theory", "title": "3.2 · ¿Quién coordina las operaciones?"},
+      'teoria/tema3/03-lenguaje-maquina.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.3", "panel": "theory", "title": "3.3 · ¿Cómo se lee una instrucción de CODE2?"},
+      'teoria/tema3/04-programacion.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.4", "panel": "theory", "title": "3.4 · ¿Cómo se programa un bucle en CODE2?"},
+      'teoria/tema3/05-ejecucion.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.5", "panel": "theory", "title": "3.5 · ¿Qué ocurre en cada ciclo de reloj?"},
+      'teoria/tema3/06-memoria.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.6", "panel": "theory", "title": "3.6 · ¿Por qué hay varios niveles de memoria?"},
+      'teoria/tema3/ejercicios.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · Ejercicios", "panel": "theory", "title": "Tema 3 · Ejercicios"},
+      'teoria/tema3/tarjetas.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · Tarjetas de repaso", "panel": "theory", "title": "Tema 3 · Tarjetas de repaso"},
+      'teoria/tema3/recursos.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · Material complementario", "panel": "theory", "title": "Tema 3 · Material complementario"},
+      'teoria/tema4/01-modelos.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · 4.1", "panel": "theory", "title": "4.1 · ¿Para qué sirve una base de datos?"},
+      'teoria/tema4/02-relacionales.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · 4.2", "panel": "theory", "title": "4.2 · ¿Cómo se relacionan las tablas?"},
+      'teoria/tema4/03-sql.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · 4.3", "panel": "theory", "title": "4.3 · ¿Cómo se trabaja con SQL?"},
+      'teoria/tema4/ejercicios.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · Ejercicios", "panel": "theory", "title": "Tema 4 · Ejercicios"},
+      'teoria/tema4/tarjetas.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · Tarjetas de repaso", "panel": "theory", "title": "Tema 4 · Tarjetas de repaso"},
+      'teoria/tema4/recursos.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · Material complementario", "panel": "theory", "title": "Tema 4 · Material complementario"},
+      'practicas/index.html': { part: 'Prácticas', roman: 'II', location: 'Portada de prácticas', panel: 'practice', title: 'Parte II · Prácticas' }
+    };
+
+    const readingOrder = [
+      'index.html',
+      'teoria/tema1/01-que-es-computador.html',
+      'teoria/tema1/02-representacion.html',
+      'teoria/tema1/03-componentes.html',
+      'teoria/tema1/04-comunicacion.html',
+      'teoria/tema1/05-ejecucion.html',
+      'teoria/tema1/06-tipos.html',
+      'teoria/tema1/07-software.html',
+      'teoria/tema1/ejercicios.html',
+      'teoria/tema2/00-sistemas-numeracion.html',
+      'teoria/tema2/01-representacion.html',
+      'teoria/tema2/02-textos.html',
+      'teoria/tema2/03-sonidos.html',
+      'teoria/tema2/04-imagenes.html',
+      'teoria/tema2/05-video.html',
+      'teoria/tema2/06-enteros.html',
+      'teoria/tema2/07-reales.html',
+      'teoria/tema2/ejercicios.html',
+      'teoria/tema3/01-procesador.html',
+      'teoria/tema3/02-control.html',
+      'teoria/tema3/03-lenguaje-maquina.html',
+      'teoria/tema3/04-programacion.html',
+      'teoria/tema3/05-ejecucion.html',
+      'teoria/tema3/06-memoria.html',
+      'teoria/tema3/ejercicios.html',
+      'teoria/tema4/01-modelos.html',
+      'teoria/tema4/02-relacionales.html',
+      'teoria/tema4/03-sql.html',
+      'teoria/tema4/ejercicios.html',
+      'practicas/index.html'
+    ];
+
+    const current = pages[relativePath] || { part: 'Libro', roman: '•', location: 'Fundamentos de Informática', panel: 'theory', title: 'Fundamentos de Informática' };
+    const drawer = root.querySelector('#book-drawer');
+    const backdrop = root.querySelector('[data-nav-backdrop]');
+    const openButtons = root.querySelectorAll('[data-nav-open], [data-nav-part-button]');
+    const menuButton = root.querySelector('[data-nav-open]');
+    const partButton = root.querySelector('[data-nav-part-button]');
+    const closeButton = root.querySelector('[data-nav-close]');
+    const tabs = [...root.querySelectorAll('[data-part-tab]')];
+    const panels = [...root.querySelectorAll('[data-part-panel]')];
+    const prevLink = root.querySelector('[data-page-prev]');
+    const nextLink = root.querySelector('[data-page-next]');
+    let lastFocus = null;
+
+    if (!drawer || !backdrop || !menuButton || !partButton || !closeButton) return;
+
+    root.querySelectorAll('[data-book-home]').forEach((link) => { link.href = urlFor('index.html'); });
+    root.querySelectorAll('[data-book-path]').forEach((link) => {
+      const rel = link.getAttribute('data-book-path');
+      link.href = urlFor(rel);
+      if (rel === relativePath) {
+        link.classList.add('is-current');
+        link.setAttribute('aria-current', 'page');
+        const theme = link.closest('details');
+        if (theme) theme.open = true;
+      }
+    });
+
+    const currentIndex = readingOrder.indexOf(relativePath);
+    const wireTurnLink = (link, targetPath, label, titleTarget) => {
+      if (!link || !targetPath || !pages[targetPath]) {
+        if (link) link.hidden = true;
+        return;
+      }
+      const target = pages[targetPath];
+      link.href = urlFor(targetPath);
+      link.hidden = false;
+      link.setAttribute('aria-label', `${label}: ${target.title}`);
+      link.title = `${label}: ${target.title}`;
+      const titleNode = link.querySelector(titleTarget);
+      if (titleNode) titleNode.textContent = target.title;
+    };
+
+    if (currentIndex >= 0) {
+      wireTurnLink(prevLink, readingOrder[currentIndex - 1], 'Página anterior', '[data-page-prev-title]');
+      wireTurnLink(nextLink, readingOrder[currentIndex + 1], 'Página siguiente', '[data-page-next-title]');
+    }
+
+    const partText = root.querySelector('[data-nav-part]');
+    const locationText = root.querySelector('[data-nav-location]');
+    const partRoman = root.querySelector('[data-nav-part-roman]');
+    const partButtonLabel = root.querySelector('[data-nav-part-button-label]');
+    if (partText) partText.textContent = current.part;
+    if (locationText) locationText.textContent = current.location;
+    if (partRoman) partRoman.textContent = current.roman;
+    if (partButtonLabel) partButtonLabel.textContent = current.part === 'Inicio' ? 'Explorar' : current.part;
+
+    const activatePanel = (name) => {
+      tabs.forEach((tab) => {
+        const active = tab.dataset.partTab === name;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((panel) => {
+        const active = panel.dataset.partPanel === name;
+        panel.classList.toggle('is-active', active);
+        panel.hidden = !active;
+      });
+    };
+
+    activatePanel(current.panel || 'theory');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => activatePanel(tab.dataset.partTab));
+    });
+
+    const setExpanded = (expanded) => {
+      openButtons.forEach((button) => button.setAttribute('aria-expanded', String(expanded)));
+    };
+
+    const openDrawer = (preferredPanel) => {
+      lastFocus = document.activeElement;
+      if (preferredPanel) activatePanel(preferredPanel);
+      drawer.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      if ('inert' in drawer) drawer.inert = false;
+      backdrop.hidden = false;
+      requestAnimationFrame(() => backdrop.classList.add('is-visible'));
+      document.documentElement.classList.add('nav-open');
+      setExpanded(true);
+      closeButton.focus();
+    };
+
+    const closeDrawer = () => {
+      drawer.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      if ('inert' in drawer) drawer.inert = true;
+      backdrop.classList.remove('is-visible');
+      window.setTimeout(() => { backdrop.hidden = true; }, 180);
+      document.documentElement.classList.remove('nav-open');
+      setExpanded(false);
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    };
+
+    if ('inert' in drawer) drawer.inert = true;
+    menuButton.addEventListener('click', () => openDrawer(current.panel || 'theory'));
+    partButton.addEventListener('click', () => openDrawer(current.panel || 'theory'));
+    closeButton.addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    drawer.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return;
+      const focusable = [...drawer.querySelectorAll('a[href], button:not([disabled]), summary')].filter((el) => !el.closest('[hidden]'));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+    });
+  })();
+  </script>
+</div>
+<script src="../../assets/tema2.js"></script>
+
+
+
+
+</body></html>

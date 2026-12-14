@@ -38,6 +38,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../../styles/markdown-refactor.css">
 <link rel="stylesheet" href="../../styles/resources.css">
 <link rel="stylesheet" href="../../styles/tema2.css">
+<link rel="stylesheet" href="../../styles/tema4.css">
 </head>
 
 <body>
@@ -318,7 +319,17 @@ ul.task-list li input[type="checkbox"] {
             <a data-book-path="teoria/tema3/recursos.html"><span>+</span><strong>Material complementario</strong></a>
           </nav>
         </details>
-        <details class="nav-theme nav-theme-future"><summary><span><b>Tema 4</b><small>Estructura preparada</small></span><i aria-hidden="true"></i></summary><p>Las secciones se incorporarán aquí manteniendo esta misma jerarquía.</p></details>
+        <details class="nav-theme" data-theme="tema4">
+          <summary><span><b>Tema 4</b><small>Bases de datos</small></span><i aria-hidden="true"></i></summary>
+          <nav class="nav-sections" aria-label="Secciones del Tema 4">
+            <a data-book-path="teoria/tema4/01-modelos.html"><span>4.1</span><strong>¿Para qué sirve una base de datos?</strong></a>
+            <a data-book-path="teoria/tema4/02-relacionales.html"><span>4.2</span><strong>¿Cómo se relacionan las tablas?</strong></a>
+            <a data-book-path="teoria/tema4/03-sql.html"><span>4.3</span><strong>¿Cómo se trabaja con SQL?</strong></a>
+            <a data-book-path="teoria/tema4/ejercicios.html"><span>E</span><strong>Ejercicios</strong></a>
+            <a data-book-path="teoria/tema4/tarjetas.html"><span>T</span><strong>Tarjetas de repaso</strong></a>
+            <a data-book-path="teoria/tema4/recursos.html"><span>+</span><strong>Material complementario</strong></a>
+          </nav>
+        </details>
       </section>
 
       <section class="drawer-panel" data-part-panel="practice" aria-label="Prácticas" hidden="">
@@ -399,6 +410,12 @@ ul.task-list li input[type="checkbox"] {
       'teoria/tema3/ejercicios.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · Ejercicios", "panel": "theory", "title": "Tema 3 · Ejercicios"},
       'teoria/tema3/tarjetas.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · Tarjetas de repaso", "panel": "theory", "title": "Tema 3 · Tarjetas de repaso"},
       'teoria/tema3/recursos.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · Material complementario", "panel": "theory", "title": "Tema 3 · Material complementario"},
+      'teoria/tema4/01-modelos.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · 4.1", "panel": "theory", "title": "4.1 · ¿Para qué sirve una base de datos?"},
+      'teoria/tema4/02-relacionales.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · 4.2", "panel": "theory", "title": "4.2 · ¿Cómo se relacionan las tablas?"},
+      'teoria/tema4/03-sql.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · 4.3", "panel": "theory", "title": "4.3 · ¿Cómo se trabaja con SQL?"},
+      'teoria/tema4/ejercicios.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · Ejercicios", "panel": "theory", "title": "Tema 4 · Ejercicios"},
+      'teoria/tema4/tarjetas.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · Tarjetas de repaso", "panel": "theory", "title": "Tema 4 · Tarjetas de repaso"},
+      'teoria/tema4/recursos.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · Material complementario", "panel": "theory", "title": "Tema 4 · Material complementario"},
       'practicas/index.html': { part: 'Prácticas', roman: 'II', location: 'Portada de prácticas', panel: 'practice', title: 'Parte II · Prácticas' }
     };
 
@@ -428,6 +445,10 @@ ul.task-list li input[type="checkbox"] {
       'teoria/tema3/05-ejecucion.html',
       'teoria/tema3/06-memoria.html',
       'teoria/tema3/ejercicios.html',
+      'teoria/tema4/01-modelos.html',
+      'teoria/tema4/02-relacionales.html',
+      'teoria/tema4/03-sql.html',
+      'teoria/tema4/ejercicios.html',
       'practicas/index.html'
     ];
 

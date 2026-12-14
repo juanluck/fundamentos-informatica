@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4.2 · ¿Cómo se relacionan las tablas? – Fundamentos de Informática</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+
+
+<link rel="stylesheet" href="../../styles/book.css">
+<link rel="stylesheet" href="../../styles/tema1.css">
+<link rel="stylesheet" href="../../styles/exercises.css">
+<link rel="stylesheet" href="../../styles/navigation.css">
+<link rel="stylesheet" href="../../styles/markdown-refactor.css">
+<link rel="stylesheet" href="../../styles/resources.css">
+<link rel="stylesheet" href="../../styles/tema2.css">
+<link rel="stylesheet" href="../../styles/tema4.css">
+</head>
+
+<body>
+
+
+<header id="title-block-header">
+<h1 class="title"><span class="chapter-title">4.2 · ¿Cómo se relacionan las tablas?</span></h1>
+
+</header>
+
+
+<div class="sheet tema4-sheet">
+<div class="running-head">
+<p>Tema 4 · Bases de datos</p>
+<p>4.2</p>
+</div>
+<div class="opening">
+<div class="kicker">
+<p>LECCIÓN 4.2</p>
+</div>
+<h1 id="cómo-se-relacionan-las-tablas">¿Cómo se relacionan las tablas?</h1>
+<div class="deck">
+<p>El horario indica que el vuelo 1257 utiliza un MD-88. La ficha del MD-88 dice que dispone de 150 asientos. ¿Cómo obtenemos la capacidad del vuelo sin copiarla en cada fila del horario?</p>
+</div>
+<div class="short-rule">
+
+</div>
+</div>
+<section id="la-tabla-asignatura" class="lesson-section">
+<h2>1. La tabla ASIGNATURA</h2>
+<p>Una <strong>base de datos relacional</strong> organiza la información en tablas bidimensionales que pueden relacionarse entre sí. Para leer una tabla necesitamos saber qué representa cada fila. En ASIGNATURA, cada fila describe una asignatura.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Código</th>
+<th style="text-align: left;">Siglas</th>
+<th style="text-align: left;">Nombre</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">95000001</td>
+<td style="text-align: left;">ALGE</td>
+<td style="text-align: left;">Álgebra</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">95000002</td>
+<td style="text-align: left;">CALC</td>
+<td style="text-align: left;">Cálculo</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">95000003</td>
+<td style="text-align: left;">FIS1</td>
+<td style="text-align: left;">Física General 1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">95000004</td>
+<td style="text-align: left;">IING</td>
+<td style="text-align: left;">Introducción a la Ingeniería de Telecomunicación</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">95000005</td>
+<td style="text-align: left;">FTEL</td>
+<td style="text-align: left;">Fundamentos de los Sistemas Telemáticos</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>La <strong>relación</strong> se representa mediante la tabla. ASIGNATURA tiene tres columnas y, en este ejemplo, cinco filas.</li>
+<li>Una <strong>tupla</strong> es una fila. La segunda reúne los valores <code>95000002</code>, <code>CALC</code> y <code>Cálculo</code>.</li>
+<li>Un <strong>atributo</strong> es una propiedad representada por una columna, por ejemplo, <code>siglas</code>.</li>
+<li>El <strong>dominio</strong> de un atributo es el conjunto de valores que puede tomar. Para <code>codigo</code> se han elegido enteros y para <code>siglas</code> y <code>nombre</code>, textos.</li>
+</ul>
+<p>El dominio puede ser más restrictivo que el tipo de dato. Una capacidad de −20 asientos es un entero, pero queda fuera del dominio de capacidades admisibles.</p>
+<p>¿Qué sucede si mañana ordenamos la tabla por nombre? La asignatura que hoy ocupa la segunda fila podría cambiar de posición. Para identificarla sin depender del orden utilizaremos una <strong>clave primaria</strong>: un atributo o conjunto mínimo de atributos que identifica de manera única cada tupla y no admite valores nulos. En ASIGNATURA utilizamos <code>codigo</code>.</p>
+</section>
+<section id="vuelos" class="lesson-section">
+<h2>2. El horario y la flota</h2>
+<p>En la base de datos de una compañía aérea distinguimos tres cosas: un <strong>modelo</strong> de avión, un <strong>avión concreto</strong> identificado por su matrícula y un <strong>vuelo</strong> programado. Dos aviones pueden ser del mismo modelo y realizar vuelos distintos. En el ejemplo de clase basta identificar cada vuelo del horario por su código. Para distinguir salidas de varios días necesitaríamos también la fecha u otro identificador.</p>
+<p>La tabla FLOTA describe <strong>modelos</strong>. Estas cifras corresponden al supuesto de clase.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Modelo</th>
+<th style="text-align: right;">Asientos</th>
+<th style="text-align: right;">Autonomía (mi)</th>
+<th style="text-align: right;">Revisión (h de vuelo)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Airbus-319</td>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;">2 200</td>
+<td style="text-align: right;">2 000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MD-88</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">2 900</td>
+<td style="text-align: right;">750</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fokker-50</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">2 252</td>
+<td style="text-align: right;">750</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CRJ-200</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">3 045</td>
+<td style="text-align: right;">1 250</td>
+</tr>
+</tbody>
+</table>
+<p>La capacidad no identifica al modelo: dos filas tienen 50 asientos. El atributo <code>modelo</code>, en cambio, es la clave primaria de FLOTA. Veamos un extracto de VUELOS, con las horas en UTC:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Código</th>
+<th style="text-align: left;">Origen</th>
+<th style="text-align: left;">Destino</th>
+<th style="text-align: left;">Salida</th>
+<th style="text-align: left;">Llegada</th>
+<th style="text-align: left;">Modelo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1257</td>
+<td style="text-align: left;">Granada</td>
+<td style="text-align: left;">Barcelona</td>
+<td style="text-align: left;">11:15</td>
+<td style="text-align: left;">12:30</td>
+<td style="text-align: left;">MD-88</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0270</td>
+<td style="text-align: left;">Madrid</td>
+<td style="text-align: left;">Granada</td>
+<td style="text-align: left;">16:30</td>
+<td style="text-align: left;">17:35</td>
+<td style="text-align: left;">Airbus-319</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">8254</td>
+<td style="text-align: left;">Granada</td>
+<td style="text-align: left;">Melilla</td>
+<td style="text-align: left;">16:10</td>
+<td style="text-align: left;">17:00</td>
+<td style="text-align: left;">Fokker-50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1245</td>
+<td style="text-align: left;">Granada</td>
+<td style="text-align: left;">Madrid</td>
+<td style="text-align: left;">16:30</td>
+<td style="text-align: left;">17:35</td>
+<td style="text-align: left;">MD-88</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">0271</td>
+<td style="text-align: left;">Granada</td>
+<td style="text-align: left;">Madrid</td>
+<td style="text-align: left;">07:15</td>
+<td style="text-align: left;">08:10</td>
+<td style="text-align: left;">MD-88</td>
+</tr>
+</tbody>
+</table>
+<p>En VUELOS, <code>modelo</code> es una <strong>clave foránea</strong>: hace referencia a la clave de FLOTA. Se puede repetir porque varios vuelos emplean el mismo modelo. La <strong>integridad referencial</strong> exige que cada referencia no nula corresponda a una fila existente.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img src="../../assets/figures/tema4/vuelos.svg" alt="La clave foránea modelo del vuelo 1257 coincide con el modelo MD-88 de FLOTA. Allí se leen 150 asientos."></p>
+<figcaption>Para el vuelo 1257, el valor MD-88 permite llegar a la fila de FLOTA que contiene la capacidad.</figcaption>
+</figure>
+</div>
+<p>¿Hay 150 plazas libres en ese vuelo? Solo conocemos la <strong>capacidad</strong> prevista. Para contar las plazas disponibles harían falta datos sobre la ocupación.</p>
+</section>
+<section id="dos-condiciones-a-la-vez" class="lesson-section">
+<h2>3. Dos condiciones a la vez</h2>
+<p>Queremos viajar de Granada a Madrid. La fila <code>1257</code> cumple la condición sobre el origen, pero termina en Barcelona. La <code>0270</code> une las dos ciudades en el sentido contrario. Solo sirven las filas que cumplen <strong>simultáneamente</strong> las dos condiciones.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Código</th>
+<th style="text-align: left;">Origen</th>
+<th style="text-align: left;">Destino</th>
+<th style="text-align: left;">Salida UTC</th>
+<th style="text-align: left;">Llegada UTC</th>
+<th style="text-align: left;">Modelo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">0271</td>
+<td style="text-align: left;">Granada</td>
+<td style="text-align: left;">Madrid</td>
+<td style="text-align: left;">07:15</td>
+<td style="text-align: left;">08:10</td>
+<td style="text-align: left;">MD-88</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1245</td>
+<td style="text-align: left;">Granada</td>
+<td style="text-align: left;">Madrid</td>
+<td style="text-align: left;">16:30</td>
+<td style="text-align: left;">17:35</td>
+<td style="text-align: left;">MD-88</td>
+</tr>
+</tbody>
+</table>
+<p>Hemos seleccionado filas y las hemos ordenado por la hora de salida. Si solo quisiéramos ver el código y la hora elegiríamos además dos columnas. En <a href="../../teoria/tema4/03-sql.html#consultas">SQL</a> distinguiremos esas operaciones.</p>
+</section>
+<section id="universidad" class="lesson-section">
+<h2>4. Del enunciado al diagrama entidad–relación</h2>
+<p>Para diseñar la base de datos de una universidad empezamos por describir qué información interesa, sin elegir todavía tipos de SQL. El <strong>diagrama entidad–relación</strong> (E-R) recoge cuatro elementos:</p>
+<ol type="1">
+<li><strong>Entidades.</strong> Objetos, personas o conceptos de los que queremos guardar información: alumno, asignatura, centro o carrera.</li>
+<li><strong>Atributos.</strong> Propiedades de cada entidad. Una asignatura tiene código, siglas, nombre y semestre; un alumno tiene un identificador y un nombre.</li>
+<li><strong>Relaciones.</strong> Asociaciones entre entidades. Un alumno <em>cursa</em> una asignatura y un centro <em>imparte</em> una carrera.</li>
+<li><strong>Cardinalidad.</strong> Cuántas instancias de una entidad se pueden asociar con una instancia de otra. Hay que leer cada vínculo en los dos sentidos.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img src="../../assets/figures/tema4/universidad.svg" alt="Una universidad tiene varios centros y un rector. Un centro imparte varias carreras y cada carrera incluye varias asignaturas. Un alumno cursa varias asignaturas y cada asignatura admite varios alumnos."></p>
+<figcaption>Diseño conceptual de la universidad. Los rectángulos representan entidades y los rombos, relaciones. Se indican las cardinalidades máximas del ejemplo.</figcaption>
+</figure>
+</div>
+<p>En el diagrama E-R, la palabra <em>relación</em> describe un vínculo como <em>cursa</em>. En el modelo relacional la misma palabra designa la estructura que representamos mediante una tabla. ¿Cuándo hace falta una tabla adicional para representar un vínculo?</p>
+</section>
+<section id="claves" class="lesson-section">
+<h2>5. De la cardinalidad a las claves</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Cardinalidad</th>
+<th style="text-align: left;">Ejemplo</th>
+<th style="text-align: left;">Transformación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1:1</td>
+<td style="text-align: left;">Una universidad y su rector en un momento dado</td>
+<td style="text-align: left;">Si mantenemos dos tablas, podemos incluir en UNIVERSIDAD una referencia a PERSONA con restricción <code>UNIQUE</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1:N</td>
+<td style="text-align: left;">Un estudio produce varias películas y cada película pertenece a un estudio en este modelo.</td>
+<td style="text-align: left;">La clave del estudio pasa a PELÍCULA como clave foránea.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">N:M</td>
+<td style="text-align: left;">Un alumno cursa varias asignaturas y una asignatura tiene varios alumnos.</td>
+<td style="text-align: left;">Se crea CURSA con una referencia a cada una de las dos tablas.</td>
+</tr>
+</tbody>
+</table>
+<p>Una clave foránea por sí sola permite repetir referencias. Por eso en el caso 1:1 añadimos <code>UNIQUE</code>. Además, si toda universidad debe tener rector, la referencia debe ser obligatoria (<code>NOT NULL</code>). La obligatoriedad y el máximo de asociaciones son condiciones distintas.</p>
+<p>Veamos cómo queda CURSA. Para poder seguir las matrículas usamos identificadores ficticios en lugar de números de documento.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Código de asignatura</th>
+<th style="text-align: left;">DNI del alumno</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">95000001</td>
+<td style="text-align: left;">A01</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">95000001</td>
+<td style="text-align: left;">A02</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">95000001</td>
+<td style="text-align: left;">A03</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">95000002</td>
+<td style="text-align: left;">A01</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">95000002</td>
+<td style="text-align: left;">A02</td>
+</tr>
+</tbody>
+</table>
+<p>¿Qué asignaturas cursa <code>A01</code>? Hay dos filas con ese identificador. Sus códigos nos llevan a <strong>Álgebra</strong> y <strong>Cálculo</strong>. ¿Quién cursa Álgebra? Si buscamos <code>95000001</code> encontramos a <code>A01</code>, <code>A02</code> y <code>A03</code>.</p>
+<div class="rule-band">
+<p>En CURSA se repiten códigos y se repiten alumnos. Lo que no se repite es la <strong>pareja</strong> <code>(codigo, dni)</code>. Ambas columnas forman una sola clave primaria compuesta.</p>
+</div>
+<p>Este diseño recoge las matrículas de un curso académico. Si un alumno pudiera repetir asignatura en cursos sucesivos, necesitaríamos distinguir también el curso de cada matrícula.</p>
+</section>
+<section id="cine" class="lesson-section">
+<h2>6. Diseñar una base de datos de cine</h2>
+<p>Queremos saber qué estudio produce cada película y quién actúa en ella. Seguiremos el mismo procedimiento desde el enunciado hasta las tablas.</p>
+<p><strong>Paso 1. Identificar entidades y atributos.</strong> De una película interesan título y año; del estudio y de cada actor, su nombre. Asignamos identificadores para poder distinguir, por ejemplo, dos películas con el mismo título.</p>
+<p><strong>Paso 2. Establecer los vínculos.</strong> Para este ejercicio asignamos a cada película un único estudio. Un estudio puede producir muchas películas: 1:N. En cambio, un actor puede participar en varias películas y cada película tiene varios intérpretes: N:M.</p>
+<p><strong>Paso 3. Construir las tablas de entidades.</strong> Guardamos el identificador de estudio en la película. En este extracto, el estudio 3 representa a Century Fox y el 1 a Paramount. Se trata de una simplificación para estudiar las claves, sin representar coproducciones.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;">id_peli</th>
+<th style="text-align: left;">Título</th>
+<th style="text-align: right;">Año</th>
+<th style="text-align: right;">id_estudio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Avatar</td>
+<td style="text-align: right;">2009</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Titanic</td>
+<td style="text-align: right;">1997</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Paso 4. Construir la tabla de la relación.</strong> Para registrar el reparto, cada fila de ACTÚA combina un identificador de actor con uno de película. A la derecha se muestra la interpretación de la pareja, que obtenemos consultando las otras tablas.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;">id_actor</th>
+<th style="text-align: right;">id_peli</th>
+<th style="text-align: left;">Lectura de la pareja</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Leonardo DiCaprio actúa en Titanic.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Kate Winslet actúa en Titanic.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Zoe Saldaña actúa en Avatar.</td>
+</tr>
+</tbody>
+</table>
+<p>Las dos primeras columnas bastan para almacenar la asociación. Si quisiéramos registrar el personaje interpretado, ¿lo guardaríamos en ACTOR, en PELÍCULA o en ACTÚA? El personaje depende de <strong>quién actúa y en qué película</strong>. Suponiendo un papel por intérprete y película, es un atributo de ACTÚA.</p>
+<p><a href="../../teoria/tema4/ejercicios.html#relacionales">Practica el diseño relacional</a> o continúa con <a href="../../teoria/tema4/03-sql.html">la creación de tablas en SQL</a>.</p>
+</section>
+<div class="running-foot">
+<p>Fundamentos de Informática</p>
+<p>Tema 4 · 4.2</p>
+</div>
+</div>
+<div class="lesson-nav">
+<p><a href="../../teoria/tema4/01-modelos.html">← Anterior</a></p>
+<p><a href="../../teoria/tema4/03-sql.html">Siguiente →</a></p>
+</div>
+
+
+<div class="book-navigation" data-book-navigation="">
+  <header class="book-toolbar" aria-label="Navegación principal del libro">
+    <button class="book-menu-button" type="button" data-nav-open="" aria-controls="book-drawer" aria-expanded="false">
+      <span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Índice</span>
+    </button>
+    <a class="book-brand" data-book-home="" href="#">Fundamentos de Informática</a>
+    <div class="book-location" aria-label="Ubicación actual">
+      <span data-nav-part="">Teoría</span><i aria-hidden="true">›</i><span data-nav-location="">Tema 1</span>
+    </div>
+    <button class="book-part-button" type="button" data-nav-part-button="" aria-controls="book-drawer" aria-expanded="false">
+      <span class="part-roman" data-nav-part-roman="">I</span>
+      <span data-nav-part-button-label="">Teoría</span>
+      <i aria-hidden="true">⌄</i>
+    </button>
+  </header>
+
+  <div class="book-nav-backdrop" data-nav-backdrop="" hidden=""></div>
+
+  <aside class="book-drawer" id="book-drawer" role="dialog" aria-modal="true" aria-label="Índice del libro" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <span class="drawer-kicker">FUNDAMENTOS DE INFORMÁTICA</span>
+        <strong>Índice del libro</strong>
+      </div>
+      <button class="drawer-close" type="button" data-nav-close="" aria-label="Cerrar índice">×</button>
+    </div>
+
+    <div class="drawer-parts" role="tablist" aria-label="Partes del libro">
+      <button type="button" role="tab" class="drawer-part is-active" data-part-tab="theory" aria-selected="true">
+        <span>I</span><strong>Teoría</strong>
+      </button>
+      <button type="button" role="tab" class="drawer-part" data-part-tab="practice" aria-selected="false">
+        <span>II</span><strong>Prácticas</strong>
+      </button>
+    </div>
+
+    <div class="drawer-scroll">
+      <section class="drawer-panel is-active" data-part-panel="theory" aria-label="Teoría">
+        <p class="drawer-part-label">PARTE I · TEORÍA</p>
+
+        <details class="nav-theme" open="" data-theme="tema1">
+          <summary><span><b>Tema 1</b><small>Introducción a los computadores</small></span><i aria-hidden="true"></i></summary>
+          <nav class="nav-sections" aria-label="Secciones del Tema 1">
+            <a data-book-path="teoria/tema1/01-que-es-computador.html"><span>1.1</span><strong>¿Qué es un computador?</strong></a>
+            <a data-book-path="teoria/tema1/02-representacion.html"><span>1.2</span><strong>¿Cómo representa la información?</strong></a>
+            <a data-book-path="teoria/tema1/03-componentes.html"><span>1.3</span><strong>¿Qué hay dentro de un computador?</strong></a>
+            <a data-book-path="teoria/tema1/04-comunicacion.html"><span>1.4</span><strong>¿Cómo se comunican sus componentes?</strong></a>
+            <a data-book-path="teoria/tema1/05-ejecucion.html"><span>1.5</span><strong>¿Cómo ejecuta un programa?</strong></a>
+            <a data-book-path="teoria/tema1/06-tipos.html"><span>1.6</span><strong>¿Todos los computadores son iguales?</strong></a>
+            <a data-book-path="teoria/tema1/07-software.html"><span>1.7</span><strong>¿Qué papel juega el software?</strong></a>
+            <a data-book-path="teoria/tema1/ejercicios.html"><span>•</span><strong>Ejercicios</strong></a>
+            <a class="nav-resource" data-book-path="teoria/tema1/tarjetas.html"><span>T</span><strong>Tarjetas de repaso</strong></a>
+            <a class="nav-resource" data-book-path="teoria/tema1/recursos.html"><span>+</span><strong>Material complementario</strong></a>
+          </nav>
+        </details>
+
+        <details class="nav-theme" data-theme="tema2">
+          <summary><span><b>Tema 2</b><small>Representación de la información</small></span><i aria-hidden="true"></i></summary>
+          <nav class="nav-sections" aria-label="Secciones del Tema 2">
+            <a data-book-path="teoria/tema2/00-sistemas-numeracion.html"><span>2.0</span><strong>¿Cómo contamos con dos cifras?</strong></a>
+            <a data-book-path="teoria/tema2/01-representacion.html"><span>2.1</span><strong>¿Qué significan estos bits?</strong></a>
+            <a data-book-path="teoria/tema2/02-textos.html"><span>2.2</span><strong>¿Cómo se guarda un texto?</strong></a>
+            <a data-book-path="teoria/tema2/03-sonidos.html"><span>2.3</span><strong>¿Cómo se digitaliza un sonido?</strong></a>
+            <a data-book-path="teoria/tema2/04-imagenes.html"><span>2.4</span><strong>¿Cómo se representa una imagen?</strong></a>
+            <a data-book-path="teoria/tema2/05-video.html"><span>2.5</span><strong>¿Cómo se guarda el movimiento?</strong></a>
+            <a data-book-path="teoria/tema2/06-enteros.html"><span>2.6</span><strong>¿Dónde se guarda el signo?</strong></a>
+            <a data-book-path="teoria/tema2/07-reales.html"><span>2.7</span><strong>¿Cómo se guardan los decimales?</strong></a>
+            <a data-book-path="teoria/tema2/ejercicios.html"><span>E</span><strong>Ejercicios</strong></a>
+            <a data-book-path="teoria/tema2/tarjetas.html"><span>T</span><strong>Tarjetas de repaso</strong></a>
+            <a data-book-path="teoria/tema2/recursos.html"><span>+</span><strong>Material complementario</strong></a>
+          </nav>
+        </details>
+        <details class="nav-theme" data-theme="tema3">
+          <summary><span><b>Tema 3</b><small>Estructura funcional de los ordenadores</small></span><i aria-hidden="true"></i></summary>
+          <nav class="nav-sections" aria-label="Secciones del Tema 3">
+            <a data-book-path="teoria/tema3/01-procesador.html"><span>3.1</span><strong>¿Qué hay dentro del procesador?</strong></a>
+            <a data-book-path="teoria/tema3/02-control.html"><span>3.2</span><strong>¿Quién coordina las operaciones?</strong></a>
+            <a data-book-path="teoria/tema3/03-lenguaje-maquina.html"><span>3.3</span><strong>¿Cómo se lee una instrucción de CODE2?</strong></a>
+            <a data-book-path="teoria/tema3/04-programacion.html"><span>3.4</span><strong>¿Cómo se programa un bucle en CODE2?</strong></a>
+            <a data-book-path="teoria/tema3/05-ejecucion.html"><span>3.5</span><strong>¿Qué ocurre en cada ciclo de reloj?</strong></a>
+            <a data-book-path="teoria/tema3/06-memoria.html"><span>3.6</span><strong>¿Por qué hay varios niveles de memoria?</strong></a>
+            <a data-book-path="teoria/tema3/ejercicios.html"><span>E</span><strong>Ejercicios</strong></a>
+            <a data-book-path="teoria/tema3/tarjetas.html"><span>T</span><strong>Tarjetas de repaso</strong></a>
+            <a data-book-path="teoria/tema3/recursos.html"><span>+</span><strong>Material complementario</strong></a>
+          </nav>
+        </details>
+        <details class="nav-theme" data-theme="tema4">
+          <summary><span><b>Tema 4</b><small>Bases de datos</small></span><i aria-hidden="true"></i></summary>
+          <nav class="nav-sections" aria-label="Secciones del Tema 4">
+            <a data-book-path="teoria/tema4/01-modelos.html"><span>4.1</span><strong>¿Para qué sirve una base de datos?</strong></a>
+            <a data-book-path="teoria/tema4/02-relacionales.html"><span>4.2</span><strong>¿Cómo se relacionan las tablas?</strong></a>
+            <a data-book-path="teoria/tema4/03-sql.html"><span>4.3</span><strong>¿Cómo se trabaja con SQL?</strong></a>
+            <a data-book-path="teoria/tema4/ejercicios.html"><span>E</span><strong>Ejercicios</strong></a>
+            <a data-book-path="teoria/tema4/tarjetas.html"><span>T</span><strong>Tarjetas de repaso</strong></a>
+            <a data-book-path="teoria/tema4/recursos.html"><span>+</span><strong>Material complementario</strong></a>
+          </nav>
+        </details>
+      </section>
+
+      <section class="drawer-panel" data-part-panel="practice" aria-label="Prácticas" hidden="">
+        <p class="drawer-part-label">PARTE II · PRÁCTICAS</p>
+        <a class="practice-entry" data-book-path="practicas/index.html"><span>II</span><strong>Portada de prácticas</strong><i aria-hidden="true">→</i></a>
+
+        <details class="nav-theme" open="">
+          <summary><span><b>Tema 1</b><small>Área de prácticas</small></span><i aria-hidden="true"></i></summary>
+          <div class="nav-placeholder">Las prácticas concretas se incorporarán aquí cuando abordemos su estructura pedagógica.</div>
+        </details>
+        <details class="nav-theme nav-theme-future"><summary><span><b>Tema 2</b><small>Estructura preparada</small></span><i aria-hidden="true"></i></summary><p>Preparado para prácticas y secciones internas.</p></details>
+        <details class="nav-theme nav-theme-future"><summary><span><b>Tema 3</b><small>Estructura preparada</small></span><i aria-hidden="true"></i></summary><p>Preparado para prácticas y secciones internas.</p></details>
+        <details class="nav-theme nav-theme-future"><summary><span><b>Tema 4</b><small>Estructura preparada</small></span><i aria-hidden="true"></i></summary><p>Preparado para prácticas y secciones internas.</p></details>
+      </section>
+    </div>
+
+    <div class="drawer-foot">
+      <a data-book-home="" href="#">Portada del libro</a>
+      <span>El menú organiza; la página sigue siendo el libro.</span>
+    </div>
+  </aside>
+
+  <nav class="page-turn-nav" aria-label="Navegación secuencial del libro">
+    <a class="page-turn-link page-turn-prev" data-page-prev="" href="#" hidden="">
+      <span class="page-turn-arrow" aria-hidden="true">←</span>
+      <span class="page-turn-copy"><small>Anterior</small><strong data-page-prev-title=""></strong></span>
+    </a>
+    <a class="page-turn-link page-turn-next" data-page-next="" href="#" hidden="">
+      <span class="page-turn-copy"><small>Siguiente</small><strong data-page-next-title=""></strong></span>
+      <span class="page-turn-arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
+
+  <script>
+  (() => {
+    const root = document.querySelector('[data-book-navigation]');
+    if (!root || root.dataset.navigationReady === 'true') return;
+    root.dataset.navigationReady = 'true';
+
+    const repoMarker = '/fundamentos-informatica/';
+    const path = window.location.pathname;
+    const markerIndex = path.indexOf(repoMarker);
+    const bookRoot = markerIndex >= 0 ? path.slice(0, markerIndex + repoMarker.length) : '/';
+    const relativePath = markerIndex >= 0
+      ? (path.slice(markerIndex + repoMarker.length) || 'index.html')
+      : (path.replace(/^\/+/, '') || 'index.html');
+    const urlFor = (rel = '') => `${bookRoot}${rel}`;
+
+    const pages = {
+      'index.html': { part: 'Inicio', roman: '•', location: 'Portada', title: 'Portada del libro' },
+      'teoria/tema1/01-que-es-computador.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.1', panel: 'theory', title: '1.1 · ¿Qué es un computador?' },
+      'teoria/tema1/02-representacion.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.2', panel: 'theory', title: '1.2 · ¿Cómo representa la información?' },
+      'teoria/tema1/03-componentes.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.3', panel: 'theory', title: '1.3 · ¿Qué hay dentro de un computador?' },
+      'teoria/tema1/04-comunicacion.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.4', panel: 'theory', title: '1.4 · ¿Cómo se comunican sus componentes?' },
+      'teoria/tema1/05-ejecucion.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.5', panel: 'theory', title: '1.5 · ¿Cómo ejecuta un programa?' },
+      'teoria/tema1/06-tipos.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.6', panel: 'theory', title: '1.6 · ¿Todos los computadores son iguales?' },
+      'teoria/tema1/07-software.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.7', panel: 'theory', title: '1.7 · ¿Qué papel juega el software?' },
+      'teoria/tema1/ejercicios.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · Ejercicios', panel: 'theory', title: 'Ejercicios' },
+      'teoria/tema1/tarjetas.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · Tarjetas', panel: 'theory', title: 'Tarjetas de repaso' },
+      'teoria/tema1/recursos.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · Recursos', panel: 'theory', title: 'Material complementario' },
+      'teoria/tema2/00-sistemas-numeracion.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.0", "panel": "theory", "title": "2.0 · ¿Cómo contamos con dos cifras?"},
+      'teoria/tema2/01-representacion.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.1", "panel": "theory", "title": "2.1 · ¿Qué significan estos bits?"},
+      'teoria/tema2/02-textos.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.2", "panel": "theory", "title": "2.2 · ¿Cómo se guarda un texto?"},
+      'teoria/tema2/03-sonidos.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.3", "panel": "theory", "title": "2.3 · ¿Cómo se digitaliza un sonido?"},
+      'teoria/tema2/04-imagenes.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.4", "panel": "theory", "title": "2.4 · ¿Cómo se representa una imagen?"},
+      'teoria/tema2/05-video.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.5", "panel": "theory", "title": "2.5 · ¿Cómo se guarda el movimiento?"},
+      'teoria/tema2/06-enteros.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.6", "panel": "theory", "title": "2.6 · ¿Dónde se guarda el signo?"},
+      'teoria/tema2/07-reales.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.7", "panel": "theory", "title": "2.7 · ¿Cómo se guardan los decimales?"},
+      'teoria/tema2/ejercicios.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · Ejercicios", "panel": "theory", "title": "Tema 2 · Ejercicios"},
+      'teoria/tema2/tarjetas.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · Tarjetas de repaso", "panel": "theory", "title": "Tema 2 · Tarjetas de repaso"},
+      'teoria/tema2/recursos.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · Material complementario", "panel": "theory", "title": "Tema 2 · Material complementario"},
+      'teoria/tema3/01-procesador.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.1", "panel": "theory", "title": "3.1 · ¿Qué hay dentro del procesador?"},
+      'teoria/tema3/02-control.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.2", "panel": "theory", "title": "3.2 · ¿Quién coordina las operaciones?"},
+      'teoria/tema3/03-lenguaje-maquina.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.3", "panel": "theory", "title": "3.3 · ¿Cómo se lee una instrucción de CODE2?"},
+      'teoria/tema3/04-programacion.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.4", "panel": "theory", "title": "3.4 · ¿Cómo se programa un bucle en CODE2?"},
+      'teoria/tema3/05-ejecucion.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.5", "panel": "theory", "title": "3.5 · ¿Qué ocurre en cada ciclo de reloj?"},
+      'teoria/tema3/06-memoria.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.6", "panel": "theory", "title": "3.6 · ¿Por qué hay varios niveles de memoria?"},
+      'teoria/tema3/ejercicios.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · Ejercicios", "panel": "theory", "title": "Tema 3 · Ejercicios"},
+      'teoria/tema3/tarjetas.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · Tarjetas de repaso", "panel": "theory", "title": "Tema 3 · Tarjetas de repaso"},
+      'teoria/tema3/recursos.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · Material complementario", "panel": "theory", "title": "Tema 3 · Material complementario"},
+      'teoria/tema4/01-modelos.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · 4.1", "panel": "theory", "title": "4.1 · ¿Para qué sirve una base de datos?"},
+      'teoria/tema4/02-relacionales.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · 4.2", "panel": "theory", "title": "4.2 · ¿Cómo se relacionan las tablas?"},
+      'teoria/tema4/03-sql.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · 4.3", "panel": "theory", "title": "4.3 · ¿Cómo se trabaja con SQL?"},
+      'teoria/tema4/ejercicios.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · Ejercicios", "panel": "theory", "title": "Tema 4 · Ejercicios"},
+      'teoria/tema4/tarjetas.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · Tarjetas de repaso", "panel": "theory", "title": "Tema 4 · Tarjetas de repaso"},
+      'teoria/tema4/recursos.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · Material complementario", "panel": "theory", "title": "Tema 4 · Material complementario"},
+      'practicas/index.html': { part: 'Prácticas', roman: 'II', location: 'Portada de prácticas', panel: 'practice', title: 'Parte II · Prácticas' }
+    };
+
+    const readingOrder = [
+      'index.html',
+      'teoria/tema1/01-que-es-computador.html',
+      'teoria/tema1/02-representacion.html',
+      'teoria/tema1/03-componentes.html',
+      'teoria/tema1/04-comunicacion.html',
+      'teoria/tema1/05-ejecucion.html',
+      'teoria/tema1/06-tipos.html',
+      'teoria/tema1/07-software.html',
+      'teoria/tema1/ejercicios.html',
+      'teoria/tema2/00-sistemas-numeracion.html',
+      'teoria/tema2/01-representacion.html',
+      'teoria/tema2/02-textos.html',
+      'teoria/tema2/03-sonidos.html',
+      'teoria/tema2/04-imagenes.html',
+      'teoria/tema2/05-video.html',
+      'teoria/tema2/06-enteros.html',
+      'teoria/tema2/07-reales.html',
+      'teoria/tema2/ejercicios.html',
+      'teoria/tema3/01-procesador.html',
+      'teoria/tema3/02-control.html',
+      'teoria/tema3/03-lenguaje-maquina.html',
+      'teoria/tema3/04-programacion.html',
+      'teoria/tema3/05-ejecucion.html',
+      'teoria/tema3/06-memoria.html',
+      'teoria/tema3/ejercicios.html',
+      'teoria/tema4/01-modelos.html',
+      'teoria/tema4/02-relacionales.html',
+      'teoria/tema4/03-sql.html',
+      'teoria/tema4/ejercicios.html',
+      'practicas/index.html'
+    ];
+
+    const current = pages[relativePath] || { part: 'Libro', roman: '•', location: 'Fundamentos de Informática', panel: 'theory', title: 'Fundamentos de Informática' };
+    const drawer = root.querySelector('#book-drawer');
+    const backdrop = root.querySelector('[data-nav-backdrop]');
+    const openButtons = root.querySelectorAll('[data-nav-open], [data-nav-part-button]');
+    const menuButton = root.querySelector('[data-nav-open]');
+    const partButton = root.querySelector('[data-nav-part-button]');
+    const closeButton = root.querySelector('[data-nav-close]');
+    const tabs = [...root.querySelectorAll('[data-part-tab]')];
+    const panels = [...root.querySelectorAll('[data-part-panel]')];
+    const prevLink = root.querySelector('[data-page-prev]');
+    const nextLink = root.querySelector('[data-page-next]');
+    let lastFocus = null;
+
+    if (!drawer || !backdrop || !menuButton || !partButton || !closeButton) return;
+
+    root.querySelectorAll('[data-book-home]').forEach((link) => { link.href = urlFor('index.html'); });
+    root.querySelectorAll('[data-book-path]').forEach((link) => {
+      const rel = link.getAttribute('data-book-path');
+      link.href = urlFor(rel);
+      if (rel === relativePath) {
+        link.classList.add('is-current');
+        link.setAttribute('aria-current', 'page');
+        const theme = link.closest('details');
+        if (theme) theme.open = true;
+      }
+    });
+
+    const currentIndex = readingOrder.indexOf(relativePath);
+    const wireTurnLink = (link, targetPath, label, titleTarget) => {
+      if (!link || !targetPath || !pages[targetPath]) {
+        if (link) link.hidden = true;
+        return;
+      }
+      const target = pages[targetPath];
+      link.href = urlFor(targetPath);
+      link.hidden = false;
+      link.setAttribute('aria-label', `${label}: ${target.title}`);
+      link.title = `${label}: ${target.title}`;
+      const titleNode = link.querySelector(titleTarget);
+      if (titleNode) titleNode.textContent = target.title;
+    };
+
+    if (currentIndex >= 0) {
+      wireTurnLink(prevLink, readingOrder[currentIndex - 1], 'Página anterior', '[data-page-prev-title]');
+      wireTurnLink(nextLink, readingOrder[currentIndex + 1], 'Página siguiente', '[data-page-next-title]');
+    }
+
+    const partText = root.querySelector('[data-nav-part]');
+    const locationText = root.querySelector('[data-nav-location]');
+    const partRoman = root.querySelector('[data-nav-part-roman]');
+    const partButtonLabel = root.querySelector('[data-nav-part-button-label]');
+    if (partText) partText.textContent = current.part;
+    if (locationText) locationText.textContent = current.location;
+    if (partRoman) partRoman.textContent = current.roman;
+    if (partButtonLabel) partButtonLabel.textContent = current.part === 'Inicio' ? 'Explorar' : current.part;
+
+    const activatePanel = (name) => {
+      tabs.forEach((tab) => {
+        const active = tab.dataset.partTab === name;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((panel) => {
+        const active = panel.dataset.partPanel === name;
+        panel.classList.toggle('is-active', active);
+        panel.hidden = !active;
+      });
+    };
+
+    activatePanel(current.panel || 'theory');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => activatePanel(tab.dataset.partTab));
+    });
+
+    const setExpanded = (expanded) => {
+      openButtons.forEach((button) => button.setAttribute('aria-expanded', String(expanded)));
+    };
+
+    const openDrawer = (preferredPanel) => {
+      lastFocus = document.activeElement;
+      if (preferredPanel) activatePanel(preferredPanel);
+      drawer.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      if ('inert' in drawer) drawer.inert = false;
+      backdrop.hidden = false;
+      requestAnimationFrame(() => backdrop.classList.add('is-visible'));
+      document.documentElement.classList.add('nav-open');
+      setExpanded(true);
+      closeButton.focus();
+    };
+
+    const closeDrawer = () => {
+      drawer.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      if ('inert' in drawer) drawer.inert = true;
+      backdrop.classList.remove('is-visible');
+      window.setTimeout(() => { backdrop.hidden = true; }, 180);
+      document.documentElement.classList.remove('nav-open');
+      setExpanded(false);
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    };
+
+    if ('inert' in drawer) drawer.inert = true;
+    menuButton.addEventListener('click', () => openDrawer(current.panel || 'theory'));
+    partButton.addEventListener('click', () => openDrawer(current.panel || 'theory'));
+    closeButton.addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    drawer.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return;
+      const focusable = [...drawer.querySelectorAll('a[href], button:not([disabled]), summary')].filter((el) => !el.closest('[hidden]'));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+    });
+  })();
+  </script>
+</div>
+<script src="../../assets/tema2.js"></script>
+
+
+
+
+</body></html>
