@@ -1,0 +1,90 @@
+---
+title: "Recursos · Para volver al material"
+sidebar: false
+page-navigation: false
+toc: false
+---
+
+::::::: {.sheet .tema4-sheet}
+
+:::::: {.running-head}
+Tema 4 · Bases de datos
+
+Recursos
+::::::
+
+:::::: {.opening}
+::::: {.kicker}
+TEMA 4 · MATERIAL COMPLEMENTARIO
+:::::
+
+# Para volver al material
+
+::::: {.deck}
+Puedes abrir la base del tema directamente en SQLite o construirla a partir de las sentencias SQL. Los dos recorridos utilizan los mismos datos.
+:::::
+
+::::: {.short-rule}
+:::::
+::::::
+
+:::::: {.lesson-section}
+## Material de clase {#descargas}
+
+- [Diapositivas con notas · 66 páginas](../../assets/media/tema4/tema4-resumen-ejercicios-con-notas.pdf).
+- [Base de datos preparada · tema4.sqlite](../../assets/media/tema4/tema4.sqlite){download="tema4.sqlite"}.
+- [Estructura y datos de partida · tema4.sql](../../assets/media/tema4/tema4.sql){download="tema4.sql"}.
+- [Consultas de ejemplo · consultas.sql](../../assets/media/tema4/consultas.sql){download="consultas.sql"}.
+
+| Páginas | Contenido | Ejemplo |
+|:--|:--|:--|
+| [6–12](../../assets/media/tema4/tema4-resumen-ejercicios-con-notas.pdf#page=6) | [4.1 · Nociones y modelos](01-modelos.qmd) | Archivo de vehículos y aplicación de reservas. |
+| [14–38](../../assets/media/tema4/tema4-resumen-ejercicios-con-notas.pdf#page=14) | [4.2 · Bases de datos relacionales](02-relacionales.qmd) | Universidad, aerolínea y cine. |
+| [40–54](../../assets/media/tema4/tema4-resumen-ejercicios-con-notas.pdf#page=40) | [4.3 · SGBD y SQL](03-sql.qmd) | Vuelos, flotas y consultas de conjuntos. |
+| [55–65](../../assets/media/tema4/tema4-resumen-ejercicios-con-notas.pdf#page=55) | [Práctica guiada](03-sql.qmd#productos) | Fabricantes, productos y biblioteca. |
+::::::
+
+:::::: {.lesson-section}
+## Trabajar con los ejemplos
+
+1. Abre [DB Browser for SQLite](https://sqlitebrowser.org/) y elige **Abrir base de datos**. Selecciona `tema4.sqlite`.
+2. En **Examinar datos**, selecciona `vuelos`. Comprueba que hay doce filas y que el código `0271` conserva el cero inicial.
+3. En **Ejecutar SQL**, abre `consultas.sql` o copia una consulta del libro. Selecciona una sentencia completa, hasta el punto y coma, y ejecútala. Compara las columnas y las filas con las de la lección.
+4. Si quieres reconstruir la base, crea otra vacía y ejecuta `tema4.sql` una sola vez. No necesitas importar ese fichero si has abierto la base preparada.
+
+Las horas de los vuelos están en UTC. Los identificadores de los alumnos son ficticios. El reparto de cine se ha ajustado para que todas las referencias existan. Los datos de la biblioteca se han creado para practicar con el esquema del material de clase.
+::::::
+
+:::::: {.lesson-section}
+## La biblioteca {#biblioteca}
+
+El esquema de la página 65 contiene tres tablas de entidades y dos tablas de relaciones. Una misma obra puede tener varios escritores y varios lectores.
+
+![Las tablas ESCRIBE y LEE enlazan a escritores y lectores con los libros. Cada flecha apunta a la clave que se referencia.](../../assets/figures/tema4/biblioteca.svg){fig-alt="ESCRIBE contiene las referencias a ESCRITOR y LIBRO. LEE contiene las referencias a LECTOR y LIBRO. Ambas tienen clave compuesta."}
+
+| Tabla | ¿Qué describe cada fila? |
+|:--|:--|
+| `escritor` | Una persona identificada por `idEscritor`, con nombre, fecha de nacimiento y nacionalidad. |
+| `libro` | Una obra con `idLibro`, título, argumento, editorial, fecha de edición, páginas y tipo. |
+| `lector` | Un lector con `idLector`, nombre y fecha de nacimiento. |
+| `escribe` | La participación de un escritor en un libro y la fecha de escritura. |
+| `lee` | La lectura de un libro por un lector, con su fecha y opinión. |
+
+¿Por qué la opinión se guarda en LEE? Inés y Omar pueden leer *El faro* y valorarlo de manera distinta. Y la opinión de Inés sobre *La isla* tampoco tiene por qué coincidir con la que dio sobre *El faro*. La opinión depende de la pareja lector–libro.
+
+[Resuelve los 18 ejercicios](ejercicios.qmd) o [repasa las 18 tarjetas](tarjetas.qmd).
+::::::
+
+:::::: {.running-foot}
+Fundamentos de Informática
+
+Tema 4 · Recursos
+::::::
+
+:::::::
+
+::: {.lesson-nav}
+[← Anterior](tarjetas.qmd)
+
+[Siguiente →](../../index.qmd)
+:::

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 383" width="560" height="383" role="img">
+<title>Relaciones de la biblioteca</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#132A3A"/></marker></defs>
+<g font-family="Verdana, sans-serif" fill="#132A3A" text-anchor="middle" font-size="17">
+<rect x="5" y="10" width="212" height="71" rx="5" fill="#E1EBEC" stroke="#132A3A"/>
+<text x="111.0" y="36" font-size="17" font-weight="700" fill="#132A3A">ESCRITOR</text>
+<text x="111.0" y="64" font-size="17" font-weight="400" fill="#132A3A">idEscritor</text>
+<rect x="343" y="10" width="212" height="71" rx="5" fill="#E1EBEC" stroke="#132A3A"/>
+<text x="449.0" y="36" font-size="17" font-weight="700" fill="#132A3A">LECTOR</text>
+<text x="449.0" y="64" font-size="17" font-weight="400" fill="#132A3A">idLector</text>
+<rect x="5" y="123" width="212" height="129" rx="5" fill="#F5E5D3" stroke="#132A3A"/>
+<text x="111.0" y="149" font-size="17" font-weight="700" fill="#132A3A">ESCRIBE</text>
+<text x="111.0" y="177" font-size="17" font-weight="400" fill="#132A3A">id_escritor</text>
+<text x="111.0" y="206" font-size="17" font-weight="400" fill="#132A3A">id_libro</text>
+<text x="111.0" y="235" font-size="17" font-weight="400" fill="#132A3A">fechaEscritura</text>
+<rect x="343" y="123" width="212" height="129" rx="5" fill="#F5E5D3" stroke="#132A3A"/>
+<text x="449.0" y="149" font-size="17" font-weight="700" fill="#132A3A">LEE</text>
+<text x="449.0" y="177" font-size="17" font-weight="400" fill="#132A3A">id_lector</text>
+<text x="449.0" y="206" font-size="17" font-weight="400" fill="#132A3A">id_libro</text>
+<text x="449.0" y="235" font-size="17" font-weight="400" fill="#132A3A">fechaLectura · opinión</text>
+<rect x="163" y="304" width="234" height="71" rx="5" fill="#E1EBEC" stroke="#132A3A"/>
+<text x="280.0" y="330" font-size="17" font-weight="700" fill="#132A3A">LIBRO</text>
+<text x="280.0" y="358" font-size="17" font-weight="400" fill="#132A3A">idLibro</text>
+<path d="M111 123 V81" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<path d="M449 123 V81" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<path d="M111 252 V278 H224 V304" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<path d="M449 252 V278 H336 V304" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+</g></svg>

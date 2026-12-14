@@ -1,0 +1,320 @@
+---
+title: "4.3 · ¿Cómo se trabaja con SQL?"
+sidebar: false
+page-navigation: false
+toc: false
+---
+
+::::::: {.sheet .tema4-sheet}
+
+:::::: {.running-head}
+Tema 4 · Bases de datos
+
+4.3
+::::::
+
+:::::: {.opening}
+::::: {.kicker}
+LECCIÓN 4.3
+:::::
+
+# ¿Cómo se trabaja con SQL?
+
+::::: {.deck}
+Ya sabemos encontrar a mano los vuelos de Granada a Madrid. Ahora vamos a expresar esa petición de forma que el gestor pueda resolverla aunque cambien los horarios o se incorporen nuevos vuelos.
+:::::
+
+::::: {.short-rule}
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 1. Los datos, el gestor y el lenguaje
+
+La **base de datos** contiene los vuelos, los horarios y las características de los modelos. El **SGBD** (*Database Management System*, DBMS) almacena los datos y atiende las peticiones de los usuarios. **SQL** (*Structured Query Language*) es el lenguaje que utilizaremos para expresar esas peticiones.
+
+MySQL y Oracle Database son ejemplos de gestores. Para practicar utilizaremos **SQLite** y la aplicación gráfica **DB Browser for SQLite**. Descarga [la base de ejemplos](../../assets/media/tema4/tema4.sqlite){download="tema4.sqlite"}, abre el archivo y ve a la pestaña **Ejecutar SQL**. Puedes empezar directamente por [las consultas](#consultas): las tablas ya están creadas y contienen los datos.
+
+En una consulta SQL indicamos **qué resultado buscamos**. El gestor decide cómo obtenerlo. Por eso decimos que SQL es declarativo.
+
+| Grupo | Finalidad | Sentencias |
+|:--|:--|:--|
+| DDL · *Data Definition Language* | Definir o modificar estructuras. | `CREATE`, `ALTER`, `DROP`, `TRUNCATE` |
+| DML · *Data Manipulation Language* | Consultar o cambiar filas. | `SELECT`, `INSERT`, `UPDATE`, `DELETE` |
+| DCL · *Data Control Language* | Conceder o retirar permisos. | `GRANT`, `REVOKE` |
+| Control de transacciones | Confirmar o deshacer cambios. | `COMMIT`, `ROLLBACK` |
+
+Esta clasificación reúne operaciones de distintos gestores. En SQLite no se usan `GRANT`, `REVOKE` ni `TRUNCATE`. Para vaciar una tabla conservando su estructura podemos utilizar `DELETE FROM` sin condición.
+::::::
+
+:::::: {.lesson-section}
+## 2. Crear una tabla y añadir una fila {#crear}
+
+Para probar este apartado utiliza **una base vacía**. Vamos a crear la versión inicial de VUELOS. En SQLite guardaremos las horas UTC como texto de longitud fija en formato `HH:MM`.
+
+```sql
+CREATE TABLE vuelos (
+    codigo_vuelo TEXT PRIMARY KEY NOT NULL
+        CHECK (length(codigo_vuelo) = 4),
+    origen TEXT NOT NULL,
+    destino TEXT NOT NULL,
+    salida TEXT NOT NULL,
+    llegada TEXT NOT NULL,
+    modelo TEXT NOT NULL
+);
+```
+
+`CREATE TABLE` deja definida una tabla con **seis columnas y ninguna fila**. La clave primaria impide repetir el código y `CHECK` comprueba su longitud. Hemos elegido texto para conservar el cero inicial de `0271`. En la base descargable ya existe FLOTA, por lo que allí la definición de `modelo` añade `REFERENCES flota(modelo)`.
+
+```sql
+INSERT INTO vuelos
+    (codigo_vuelo, origen, destino,
+     salida, llegada, modelo)
+VALUES
+    ('0271', 'Granada', 'Madrid',
+     '07:15', '08:10', 'MD-88');
+```
+
+Los valores se corresponden, en orden, con la lista de columnas. Ahora la tabla tiene una fila. Si repites la inserción, el gestor rechazará el segundo `0271`. Cambiar solo el horario de esa segunda fila no resolvería la duplicación de la clave.
+::::::
+
+:::::: {.lesson-section}
+## 3. Modificar y borrar {#cambios}
+
+Volvamos a la **base descargable**. El vuelo 1619 cambia de horario. Antes de modificarlo, comprueba con un `SELECT` qué fila satisface la condición. La siguiente secuencia permite ensayar el cambio y deshacerlo. Ejecútala por pasos en la misma conexión, sin otra transacción abierta.
+
+```sql
+BEGIN;
+SELECT codigo_vuelo, salida, llegada
+FROM vuelos WHERE codigo_vuelo = '1619';
+
+UPDATE vuelos
+SET salida = '06:00', llegada = '07:30'
+WHERE codigo_vuelo = '1619';
+
+SELECT codigo_vuelo, salida, llegada
+FROM vuelos WHERE codigo_vuelo = '1619';
+ROLLBACK;
+```
+
+| Momento | Vuelo | Salida | Llegada |
+|:--|:--|:--|:--|
+| Antes del cambio | 1619 | 05:30 | 07:00 |
+| Después de `UPDATE` | 1619 | 06:00 | 07:30 |
+| Tras `ROLLBACK` | 1619 | 05:30 | 07:00 |
+
+La coma de `SET` separa las dos asignaciones. Si quisiéramos conservar el cambio utilizaríamos `COMMIT` en lugar de `ROLLBACK`.
+
+Ahora retiramos de AVIONES el aparato con matrícula `EC-FIN`. En la tabla hay dos aparatos del modelo Fokker-50. ¿Por qué no utilizar el modelo como condición de borrado?
+
+```sql
+BEGIN;
+DELETE FROM aviones
+WHERE matricula = 'EC-FIN';
+
+SELECT matricula, modelo FROM aviones
+WHERE modelo = 'Fokker-50';
+ROLLBACK;
+```
+
+Durante la prueba queda el aparato `EC-HZJ`. Filtrar solo por modelo habría eliminado ambos. La fila que describe el Fokker-50 en FLOTA permanece intacta: retirar un aparato no equivale a eliminar un modelo.
+
+::: {.rule-band}
+Antes de ejecutar `UPDATE` o `DELETE`, prueba el mismo `WHERE` con `SELECT`. Sin `WHERE`, la operación afecta a todas las filas de la tabla.
+:::
+::::::
+
+:::::: {.lesson-section}
+## 4. Seleccionar filas y proyectar columnas {#consultas}
+
+La **selección** conserva las filas que cumplen una condición. La **proyección** elige las columnas que queremos ver. Podemos combinar ambas operaciones en una misma consulta.
+
+```sql
+SELECT codigo_vuelo, salida, llegada
+FROM vuelos
+WHERE origen = 'Granada'
+  AND destino = 'Madrid'
+ORDER BY salida;
+```
+
+| codigo_vuelo | salida | llegada |
+|:--|:--|:--|
+| 0271 | 07:15 | 08:10 |
+| 1245 | 16:30 | 17:35 |
+
+`FROM` identifica la tabla de partida. `WHERE` exige que se cumplan las dos comparaciones, y la lista que sigue a `SELECT` limita el resultado a tres columnas. `ORDER BY` pide un orden de presentación. Sin esa cláusula no debemos suponer que la primera fila será la del vuelo más temprano.
+
+Si escribimos `SELECT *` veremos todas las columnas. Si queremos consultar solo los nombres y direcciones de los pilotos, no necesitamos ninguna condición:
+
+```sql
+SELECT nombre, direccion
+FROM pilotos;
+```
+
+El resultado tiene tres filas y dos columnas. No hemos creado otra tabla permanente ni hemos borrado el identificador de los pilotos. SQL conserva por defecto las repeticiones: `SELECT modelo FROM vuelos` devuelve doce filas; `SELECT DISTINCT modelo FROM vuelos` devuelve los cuatro modelos distintos que se utilizan.
+
+### Comparar y combinar condiciones
+
+```sql
+SELECT titulo FROM pelicula
+WHERE anio > 2000;
+
+SELECT dni FROM alumno
+WHERE grupo IN ('G-11', 'G-12');
+```
+
+La primera consulta devuelve *Avatar*. En la segunda, `IN` admite cualquiera de los dos grupos. Es equivalente a escribir `grupo = 'G-11' OR grupo = 'G-12'`. Usar `AND` exigiría que el mismo campo de la misma fila tuviera dos valores diferentes a la vez.
+::::::
+
+:::::: {.lesson-section}
+## 5. Enlazar tablas con JOIN {#join}
+
+Recuperemos la pregunta sobre el vuelo 1257. El trayecto está en VUELOS y la capacidad en FLOTA. Las dos tablas tienen un atributo `modelo`. Para distinguir las columnas de cada una asignamos los alias `v` y `f`.
+
+```sql
+SELECT v.codigo_vuelo, v.origen,
+       v.destino, f.asientos
+FROM vuelos AS v
+JOIN flota AS f ON v.modelo = f.modelo
+WHERE v.codigo_vuelo = '1257';
+```
+
+| codigo_vuelo | origen | destino | asientos |
+|:--|:--|:--|--:|
+| 1257 | Granada | Barcelona | 150 |
+
+`ON` indica qué filas se corresponden. La fila del vuelo 1257 lleva el modelo `MD-88` y solo una fila de FLOTA tiene esa clave. De ella obtenemos los 150 asientos. Si suprimimos el `WHERE`, cada vuelo que tenga un modelo coincidente aparecerá con su capacidad.
+::::::
+
+:::::: {.lesson-section}
+## 6. Operaciones de conjuntos {#conjuntos}
+
+`JOIN` permite reunir columnas de filas relacionadas. Si lo que queremos es **combinar las filas de dos resultados**, podemos usar operaciones de conjuntos. Las dos consultas deben devolver el mismo número de columnas y valores compatibles en cada posición.
+
+### UNION: aparecer en al menos una flota
+
+```sql
+SELECT modelo FROM aviones_iberia
+UNION
+SELECT modelo FROM aviones_aireuropa;
+```
+
+En los catálogos del ejemplo hay siete y seis modelos. El Boeing-747 aparece en ambos. `UNION` elimina filas repetidas: obtenemos $7+6-1=12$ modelos. Con `UNION ALL` obtendríamos trece filas.
+
+### INTERSECT: aparecer por la mañana y por la tarde
+
+En la base de ejemplos, `vuelos_manana` y `vuelos_tarde` son **vistas**: consultas guardadas que podemos utilizar en `FROM`. La primera toma las salidas anteriores a las 12:00 UTC y la segunda las restantes.
+
+```sql
+SELECT origen, destino, modelo
+FROM vuelos_manana
+INTERSECT
+SELECT origen, destino, modelo
+FROM vuelos_tarde;
+```
+
+Solo coincide **Granada → Madrid en MD-88**. El vuelo 0271 sale por la mañana y el 1245 por la tarde. Si añadiésemos el código de vuelo a las dos listas, las filas dejarían de coincidir.
+
+### EXCEPT: aparecer solo por la tarde
+
+```sql
+SELECT origen, destino, modelo
+FROM vuelos_tarde
+EXCEPT
+SELECT origen, destino, modelo
+FROM vuelos_manana
+ORDER BY origen;
+```
+
+| Origen | Destino | Modelo |
+|:--|:--|:--|
+| Barcelona | Vigo | MD-88 |
+| Granada | Melilla | Fokker-50 |
+| Madrid | Granada | Airbus-319 |
+| Vigo | Madrid | Airbus-319 |
+
+La dirección de la diferencia importa. Madrid → Granada sí aparece, aunque Granada → Madrid haya desaparecido. Intercambiar el origen y el destino cambia la fila. Intercambiar las dos consultas nos daría las combinaciones exclusivas de la mañana.
+::::::
+
+:::::: {.lesson-section}
+## 7. En prácticas: fabricantes y productos {#productos}
+
+Un fabricante puede elaborar varios productos y cada producto tiene un único fabricante. Es una relación **1:N**. En la tabla del lado N, PRODUCTO, guardamos el identificador de su fabricante. Para construir el ejemplo desde cero utiliza una base vacía. Si has abierto la base del tema, las dos tablas ya están preparadas.
+
+```sql
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE fabricante (
+    id INTEGER PRIMARY KEY,
+    nombre TEXT NOT NULL
+);
+
+CREATE TABLE producto (
+    id INTEGER PRIMARY KEY,
+    nombre TEXT NOT NULL,
+    precio INTEGER NOT NULL CHECK (precio >= 0),
+    id_fabricante INTEGER NOT NULL
+        REFERENCES fabricante(id)
+);
+```
+
+Activamos la comprobación de claves foráneas en la conexión antes de iniciar una transacción. `REFERENCES` indica qué columna debe contener el valor citado y `NOT NULL` obliga a proporcionar un fabricante. Insertamos primero las filas a las que vamos a hacer referencia.
+
+```sql
+INSERT INTO fabricante (id, nombre) VALUES
+    (1, 'panadero'),
+    (2, 'librero'),
+    (3, 'pescadero');
+
+INSERT INTO producto
+    (id, nombre, precio, id_fabricante)
+VALUES
+    (1, 'rosca', 2, 1),
+    (3, 'libreta', 2, 2),
+    (2, 'pescadilla', 5, 3);
+```
+
+Con `SELECT * FROM producto WHERE precio > 3;` obtenemos la pescadilla. Su identificador de producto es **2**, pero su fabricante es **3**. Si uniésemos las dos tablas por `id`, acabaríamos atribuyendo la pescadilla al librero.
+
+### De nueve parejas a una
+
+```sql
+SELECT fabricante.nombre, producto.nombre
+FROM fabricante, producto
+WHERE fabricante.id = producto.id_fabricante
+  AND producto.precio > 3;
+```
+
+Razona primero sobre el **producto cartesiano**. Con tres fabricantes y tres productos hay $3\times3=9$ parejas posibles. La igualdad entre las claves deja tres parejas y el filtro de precio deja una. Es una forma de entender el resultado; el gestor puede obtenerlo sin construir físicamente las nueve parejas.
+
+{{< include ../../components/tema4/_parejas.qmd >}}
+
+Con `JOIN` podemos expresar por separado el vínculo entre las filas y la condición sobre el precio:
+
+```sql
+SELECT f.nombre AS fabricante,
+       p.nombre AS producto
+FROM fabricante AS f
+JOIN producto AS p
+  ON f.id = p.id_fabricante
+WHERE p.precio > 3;
+```
+
+Las dos consultas devuelven **pescadero | pescadilla**. En esta unión interna ambas expresiones son equivalentes. La segunda deja a la vista qué columnas enlazamos. El rendimiento depende del plan que elija el gestor.
+
+Para seguir practicando, [resuelve las consultas](ejercicios.qmd#sql) y aplica el mismo procedimiento a las [cinco tablas de la biblioteca](recursos.qmd#biblioteca).
+::::::
+
+:::::: {.running-foot}
+Fundamentos de Informática
+
+Tema 4 · 4.3
+::::::
+
+:::::::
+
+::: {.lesson-nav}
+[← Anterior](02-relacionales.qmd)
+
+[Siguiente →](ejercicios.qmd)
+:::

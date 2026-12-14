@@ -47,6 +47,12 @@ book:
         - teoria/tema3/ejercicios.qmd
         - teoria/tema3/tarjetas.qmd
         - teoria/tema3/recursos.qmd
+        - teoria/tema4/01-modelos.qmd
+        - teoria/tema4/02-relacionales.qmd
+        - teoria/tema4/03-sql.qmd
+        - teoria/tema4/ejercicios.qmd
+        - teoria/tema4/tarjetas.qmd
+        - teoria/tema4/recursos.qmd
     - part: "PARTE II · PRÁCTICAS"
       chapters:
         - practicas/index.qmd
@@ -65,6 +71,7 @@ format:
       - styles/markdown-refactor.css
       - styles/resources.css
       - styles/tema2.css
+      - styles/tema4.css
     include-after-body:
       - assets/navigation.html
     toc: false
