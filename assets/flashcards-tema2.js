@@ -2,18 +2,11 @@
   const app = document.querySelector('[data-flashcard-app]');
   if (!app) return;
 
-  const source = '../../assets/data/flashcards-tema2.csv';
-  const sectionRanges = [
-    [1,6,"Numeración"],
-    [7,12,"Códigos"],
-    [13,18,"Textos"],
-    [19,24,"Sonidos"],
-    [25,30,"Imágenes"],
-    [31,36,"Vídeo"],
-    [37,42,"Enteros"],
-    [43,48,"Reales"]
-  ];
-  const extensions = new Set();
+  const source = app.dataset.source || '../../assets/data/flashcards-tema2.csv';
+  const theme = app.dataset.theme || 'Tema 2';
+  // Los temas 2 y 3 agrupan seis tarjetas por lección, en el orden del selector.
+  const sections = [...app.querySelectorAll('[data-card-section] option')].slice(1);
+  const sectionFor = id => sections[Math.floor((id - 1) / 6)]?.textContent || theme;
 
   const parseCsv = (text) => {
     const rows=[]; let row=[], cell='', quoted=false;
@@ -42,8 +35,6 @@
     .replace(/\\times/g,'×').replace(/\\mu/g,'μ')
     .replace(/\^\{([0-9]+)\}/g,'^$1')
     .replace(/_\{([0-9]+)\}/g,'_$1');
-
-  const sectionFor = (id) => sectionRanges.find(([a,b])=>id>=a&&id<=b)?.[2] || 'Tema 2';
 
   const q = app.querySelector('[data-card-question]');
   const aBox = app.querySelector('[data-card-answer]');
@@ -120,7 +111,7 @@
         q:(row[0]||'').trim(),
         a:(row.slice(1).join(',')||'').trim(),
         section:sectionFor(i+1),
-        kind:extensions.has(i+1) ? 'Ampliación' : 'Tema 2'
+        kind:theme
       })).filter(c=>c.q&&c.a);
       cards=[...all];
       render();

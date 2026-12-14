@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Ejercicios · Ponte a prueba – Fundamentos de Informática</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+
+
+<link rel="stylesheet" href="../../styles/book.css">
+<link rel="stylesheet" href="../../styles/tema1.css">
+<link rel="stylesheet" href="../../styles/exercises.css">
+<link rel="stylesheet" href="../../styles/navigation.css">
+<link rel="stylesheet" href="../../styles/markdown-refactor.css">
+<link rel="stylesheet" href="../../styles/resources.css">
+<link rel="stylesheet" href="../../styles/tema2.css">
+</head>
+
+<body>
+
+
+<header id="title-block-header">
+<h1 class="title"><span class="chapter-title">Ejercicios · Ponte a prueba</span></h1>
+
+</header>
+
+
+<div class="sheet tema3-sheet">
+<div class="running-head">
+<p>Tema 3 · Estructura funcional de los ordenadores</p>
+<p>Ejercicios</p>
+</div>
+<div class="opening">
+<div class="kicker">
+<p>TEMA 3 · EJERCICIOS</p>
+</div>
+<h1 id="ponte-a-prueba">Ponte a prueba</h1>
+<div class="deck">
+<p>24 ejercicios organizados por lección. Antes de abrir cada resolución, anota los valores de partida y distingue direcciones, contenidos y unidades. En los listados de CODE2 las palabras se expresan en hexadecimal.</p>
+</div>
+<div class="short-rule">
+
+</div>
+</div>
+<section id="procesador" class="lesson-section">
+<h2>3.1 · Componentes del procesador</h2>
+<section id="qué-permanece-en-el-registro" class="exercise-item">
+<h3>1. ¿Qué permanece en el registro?</h3>
+<p><strong>Enunciado.</strong> Un registro de ocho bits contiene <code>01001110</code>. En su entrada hay <code>10100101</code>. Se desactiva la carga durante un pulso y se activa durante el siguiente. ¿Cuánto vale la salida después de cada pulso? ¿Qué ocurriría si después la entrada pasara a cero con la carga desactivada?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>El primer pulso conserva <code>01001110</code>. El segundo copia los ocho bits a la vez: <code>10100101</code>. Aunque la entrada pase a cero, la salida seguirá siendo <code>10100101</code> hasta que se ordene otra carga.</p>
+</div>
+</details>
+</section>
+<section id="incrementar-o-cargar" class="exercise-item">
+<h3>2. Incrementar o cargar</h3>
+<p><strong>Enunciado.</strong> Un contador de ocho bits contiene <code>FE</code>. Recibe dos órdenes de incremento y después una de carga con entrada <code>A5</code>. ¿Qué tres valores aparecen a la salida?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p><code>FE</code> equivale a 254. El primer incremento produce <code>FF</code>, es decir, 255. En el siguiente se necesitan nueve bits para representar 256 y solo se conservan los ocho bajos: <code>00</code>. La carga sustituye la cuenta por <code>A5</code>.</p>
+</div>
+</details>
+</section>
+<section id="buses-memoria-y-registros" class="exercise-item">
+<h3>3. Buses, memoria y registros</h3>
+<p><strong>Enunciado.</strong> En un procesador con buses paralelos, <code>AR</code> tiene 16 bits y <code>DR</code> tiene 8. Se transfiere un byte por operación, cada dirección identifica un byte y tanto <code>PC</code> como <code>SP</code> pueden recorrer todo el espacio. Determina la anchura de ambos buses, la capacidad máxima en bytes y el tamaño mínimo de <code>PC</code> y <code>SP</code>.</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<ol type="1">
+<li><code>AR</code> presenta la dirección en <strong>16 líneas</strong>. <code>DR</code> recibe o entrega un byte en <strong>8 líneas</strong>.</li>
+<li>Hay <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>16</mn></msup><mo>=</mo><mn>65</mn><mspace width="0.167em"></mspace><mn>536</mn></mrow><annotation encoding="application/x-tex">2^{16}=65\,536</annotation></semantics></math> direcciones. Con un byte por posición obtenemos <strong>65 536 B = 64 KiB</strong>.</li>
+<li><code>PC</code> y <code>SP</code> guardan direcciones entre <code>0000</code> y <code>FFFF</code>. Ambos necesitan <strong>16 bits</strong>. El tamaño de <code>DR</code> no limita la amplitud de estas direcciones.</li>
+</ol>
+</div>
+</details>
+</section>
+<section id="cuántas-posiciones" class="exercise-item">
+<h3>4. ¿Cuántas posiciones?</h3>
+<p><strong>Enunciado.</strong> Otra memoria tiene 12 líneas de dirección y almacena una palabra de 16 bits en cada posición. ¿Cuál es la última dirección? ¿Cuántos bytes caben?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>Hay <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>12</mn></msup><mo>=</mo><mn>4096</mn></mrow><annotation encoding="application/x-tex">2^{12}=4096</annotation></semantics></math> posiciones. La primera es 0 y la última es 4095, es decir, <code>FFF</code>. Cada palabra contiene dos bytes: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4096</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>8192</mn></mrow><annotation encoding="application/x-tex">4096\times2=8192</annotation></semantics></math> B, equivalentes a 8 KiB.</p>
+</div>
+</details>
+</section>
+</section>
+<section id="control" class="lesson-section">
+<h2>3.2 · Unidad de control</h2>
+<section id="seguir-los-operandos" class="exercise-item">
+<h3>5. Seguir los operandos</h3>
+<p><strong>Enunciado.</strong> Se pide <code>r0 ← r1 + r2</code> con <code>r1 = 0008</code> y <code>r2 = 0005</code>. Tras la operación, <code>r0</code> conserva su valor anterior y <code>r2</code> contiene <code>000D</code>. Si la ALU ha recibido los operandos previstos, ¿qué decisión de control revisarías?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">8+5=13</annotation></semantics></math>, que se escribe <code>000D</code>. El cálculo concuerda con la suma. El valor se ha escrito en <code>r2</code>, así que hay que revisar la selección del destino y la habilitación de escritura: debía cargarse <code>r0</code>.</p>
+</div>
+</details>
+</section>
+<section id="dos-pasos-con-los-mismos-indicadores" class="exercise-item">
+<h3>6. Dos pasos con los mismos indicadores</h3>
+<p><strong>Enunciado.</strong> Durante la captación hay que copiar primero <code>PC</code> en <code>AR</code> y después leer la posición seleccionada. ¿Cómo sabe la unidad de control cuál de las dos operaciones corresponde si los indicadores de la ALU no han cambiado?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>El secuenciador conserva el paso alcanzado y avanza con el reloj. Los indicadores describen un resultado, no la posición en la secuencia. Tras preparar <code>AR</code>, corresponde solicitar la lectura y recibir su resultado en <code>DR</code>.</p>
+</div>
+</details>
+</section>
+<section id="cuándo-se-activa-z" class="exercise-item">
+<h3>7. ¿Cuándo se activa Z?</h3>
+<p><strong>Enunciado.</strong> Se resta diez a un índice de 16 bits. Compara los casos <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">i=9</annotation></semantics></math> e <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">i=10</annotation></semantics></math>. ¿Qué decisión tomará un salto si cero en cada caso?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>Para 9 obtenemos <code>FFFF</code>, que representa <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>: <code>Z = 0</code> y se sigue en orden. Para 10 obtenemos <code>0000</code>: <code>Z = 1</code> y se carga <code>PC</code> con el destino preparado en <code>rD</code>.</p>
+</div>
+</details>
+</section>
+</section>
+<section id="lenguaje" class="lesson-section">
+<h2>3.3 · Lenguaje máquina</h2>
+<section id="de-hexadecimal-a-ensamblador" class="exercise-item">
+<h3>8. De hexadecimal a ensamblador</h3>
+<p><strong>Enunciado.</strong> Decodifica <code>2102</code>, <code>6012</code>, <code>C200</code> y <code>F000</code>. ¿Qué representa la segunda cifra en cada caso?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<ul>
+<li><code>2102</code>: F3, <code>LLI r1, H'02</code>. El 1 selecciona <code>r1</code>.</li>
+<li><code>6012</code>: F4, <code>ADDS r0, r1, r2</code>. El 0 selecciona el destino <code>r0</code>.</li>
+<li><code>C200</code>: F2, <code>BS</code>. El 2 selecciona la condición <code>S = 1</code>.</li>
+<li><code>F000</code>: F0, <code>HALT</code>. La segunda cifra no selecciona ningún operando.</li>
+</ul>
+</div>
+</details>
+</section>
+<section id="dos-mitades-de-una-palabra" class="exercise-item">
+<h3>9. Dos mitades de una palabra</h3>
+<p><strong>Enunciado.</strong> Escribe las instrucciones para obtener <code>EFAF</code> en <code>r2</code>, sea cual sea el valor inicial. Codifícalas y explica qué ocurre en orden inverso.</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p><code>LLI r2, H'AF</code> se codifica como <code>22AF</code> y deja <code>00AF</code>. <code>LHI r2, H'EF</code> se codifica como <code>32EF</code> y deja <code>EFAF</code>. En orden inverso, la última carga es <code>LLI</code> y borra el byte <code>EF</code>. El resultado sería <code>00AF</code>.</p>
+</div>
+</details>
+</section>
+<section id="de-una-posición-a-otra" class="exercise-item">
+<h3>10. De una posición a otra</h3>
+<p><strong>Enunciado.</strong> Con <code>rD = 0003</code>, <code>M(0006) = 0026</code> y <code>M(0005) = FFFF</code>, ejecuta <code>0103</code> y después <code>1102</code>. Determina el contenido final de <code>r1</code> y de las dos posiciones.</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p><code>0103</code> carga en <code>r1</code> la palabra de <code>0003 + 0003 = 0006</code>. <code>1102</code> almacena ese valor en <code>0003 + 0002 = 0005</code>. Las dos posiciones y <code>r1</code> contienen <strong><code>0026</code></strong>. Leer la posición de origen no la borra.</p>
+</div>
+</details>
+</section>
+<section id="el-bit-que-sale" class="exercise-item">
+<h3>11. El bit que sale</h3>
+<p><strong>Enunciado.</strong> Aplica por separado <code>SHL</code>, <code>SHR</code> y <code>SHRA</code> a <code>8003</code>. En cada caso indica el resultado y <code>C</code>.</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>La entrada es <code>1000 0000 0000 0011</code>. Por la izquierda sale un 1 y por la derecha también.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Operación</th>
+<th style="text-align: left;">Resultado</th>
+<th style="text-align: left;"><code>C</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>SHL</code></td>
+<td style="text-align: left;"><code>0006</code></td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>SHR</code></td>
+<td style="text-align: left;"><code>4001</code></td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>SHRA</code></td>
+<td style="text-align: left;"><code>C001</code></td>
+<td style="text-align: left;">1</td>
+</tr>
+</tbody>
+</table>
+<p>La diferencia entre las dos últimas filas está en el bit que entra: cero en <code>SHR</code> y el signo original en <code>SHRA</code>.</p>
+</div>
+</details>
+</section>
+<section id="qué-sale-por-op03" class="exercise-item">
+<h3>12. ¿Qué sale por OP03?</h3>
+<p><strong>Enunciado.</strong> Se ejecutan <code>SUBS r0, r1, r2</code> y <code>BS</code>. La rama secuencial envía <code>CAFE</code>; la dirección de <code>rD</code> lleva a la salida de <code>C0DE</code>. ¿Qué se envía si <code>r1 = 0010</code> y <code>r2 = 0012</code>? ¿Y si ambos valen <code>0010</code>?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>En el primer caso, <code>0010 − 0012 = FFFE</code>. <code>S = 1</code>, se toma el salto y sale <strong><code>C0DE</code></strong>. En el segundo, el resultado es cero: <code>Z = 1</code> pero <code>S = 0</code>. <code>BS</code> consulta el signo y no salta. Sale <strong><code>CAFE</code></strong>.</p>
+</div>
+</details>
+</section>
+<section id="dos-llamadas-anidadas" class="exercise-item">
+<h3>13. Dos llamadas anidadas</h3>
+<p><strong>Enunciado.</strong> Partimos de <code>rE = 0100</code>. Una llamada en <code>0020</code> lleva a <code>0080</code>. Dentro de esa subrutina hay otra llamada en <code>0084</code>. Suponiendo que se han preparado los destinos y que la pila no se usa para otra cosa, ¿qué se guarda y en qué orden vuelven los dos <code>RET</code>?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>La primera llamada decrementa <code>rE</code> a <code>00FF</code> y guarda <code>0021</code>. La segunda lo decrementa a <code>00FE</code> y guarda <code>0085</code>. El primer <code>RET</code> recupera <code>0085</code> y deja <code>rE = 00FF</code>. El segundo recupera <code>0021</code> y restaura <code>rE = 0100</code>. Se vuelve siempre a la instrucción posterior a la llamada correspondiente.</p>
+</div>
+</details>
+</section>
+</section>
+<section id="programacion" class="lesson-section">
+<h2>3.4 · Programación de CODE2</h2>
+<section id="ejercicio-6-de-clase-tabla.asm" class="exercise-item">
+<h3>14. Ejercicio 6 de clase: tabla.asm</h3>
+<p><strong>Enunciado.</strong> Desde <code>0015</code> hay diez enteros. Escribe un programa en <code>0030</code> que los envíe en orden a <code>OP02</code>. Traza el organigrama, asigna registros, escribe el código y comprueba la primera y la última iteración. Con un reloj de 3,5 MHz, ¿cuánto tarda?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<ol type="1">
+<li>Inicializa <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">i=0</annotation></semantics></math>. Lee <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false" form="prefix">(</mo><msub><mn>0015</mn><mn>16</mn></msub><mo>+</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">M(0015_{16}+i)</annotation></semantics></math>, envía el dato e incrementa <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. Repite mientras <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>≠</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">i\ne10</annotation></semantics></math>.</li>
+<li>Usa <code>r0</code> para el dato, <code>r1</code> para el incremento, <code>r2</code> para el límite, <code>r3</code> para el índice, <code>r4</code> para la base, <code>r5</code> para la diferencia y <code>rD</code> para las direcciones.</li>
+<li>En el <a href="../../teoria/tema3/04-programacion.html#listado">listado completo</a>, <code>0035</code> inicia el cuerpo y <code>003E</code> contiene la parada. <code>SUBS r5, r3, r2</code> prepara la decisión de <code>BZ</code>.</li>
+<li>Comprueba que se leen <code>0015</code> y <code>001E</code> en las vueltas 1 y 10. Solo hay nueve saltos de vuelta.</li>
+<li>Con los <a href="../../teoria/tema3/05-ejecucion.html#tiempo-tabla">ciclos de CODE2</a>, el total es <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mo>+</mo><mn>10</mn><mo>×</mo><mn>50</mn><mo>+</mo><mn>9</mn><mo>×</mo><mn>12</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>644</mn></mrow><annotation encoding="application/x-tex">30+10\times50+9\times12+6=644</annotation></semantics></math> ciclos, es decir, <strong>184 µs</strong>.</li>
+</ol>
+</div>
+</details>
+</section>
+<section id="un-dato-que-no-coincide-con-su-posición" class="exercise-item">
+<h3>15. Un dato que no coincide con su posición</h3>
+<p><strong>Enunciado.</strong> En el listado anterior sustituimos <code>M(001A)</code> por <code>00FF</code>. ¿En qué vuelta cambia la salida? ¿Qué contendrá <code>r3</code> inmediatamente después del incremento de esa vuelta?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>La diferencia <code>001A − 0015</code> es 5. Como el primer índice es 0, se trata de la <strong>sexta</strong> vuelta. El puerto recibe <code>00FF</code> y el índice pasa de <code>0005</code> a <code>0006</code>. El programa sigue enviando diez datos: la condición depende del índice.</p>
+</div>
+</details>
+</section>
+<section id="mover-el-programa" class="exercise-item">
+<h3>16. Mover el programa</h3>
+<p><strong>Enunciado.</strong> Desplaza solo el programa de <code>0030</code> a <code>0040</code>. ¿Qué literales deben cambiar si se usan direcciones absolutas? ¿Qué ocurre si empleas etiquetas?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>Sumamos <code>0010</code> a las direcciones del código. <code>bucle</code> pasa de <code>0035</code> a <code>0045</code> y <code>fin</code> de <code>003E</code> a <code>004E</code>. Tras actualizar <code>ORG</code>, las cargas absolutas de <code>rD</code> deben usar <code>45</code> y <code>4E</code>. Con <code>lo(bucle)</code> y <code>lo(fin)</code> el ensamblador resuelve ambos valores. La base de datos sigue en <code>0015</code>.</p>
+</div>
+</details>
+</section>
+</section>
+<section id="ejecucion" class="lesson-section">
+<h2>3.5 · Ejecución de instrucciones</h2>
+<section id="accesos-de-una-carga-inmediata" class="exercise-item">
+<h3>17. Accesos de una carga inmediata</h3>
+<p><strong>Enunciado.</strong> Para ejecutar <code>LLI rx, v</code>, incluyendo la captación, ¿cuántas veces accede CODE2 a memoria? a) Tres. b) Ninguna. c) Una. d) Dos.</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p><strong>c) Una.</strong> Se lee la instrucción mediante <code>DR ← M(AR)</code>. El inmediato viaja en sus ocho bits bajos. Las dos escrituras parciales del registro son operaciones internas.</p>
+</div>
+</details>
+</section>
+<section id="accesos-de-una-carga-desde-memoria" class="exercise-item">
+<h3>18. Accesos de una carga desde memoria</h3>
+<p><strong>Enunciado.</strong> ¿Cuántos accesos a memoria requiere <code>LD rx, [v]</code>, incluyendo la captación? a) Tres. b) Ninguno. c) Uno. d) Dos.</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p><strong>d) Dos.</strong> Primero se lee la palabra de instrucción. Después se forma la dirección <code>rD + v</code> y se lee el dato. La instrucción completa dura nueve ciclos.</p>
+</div>
+</details>
+</section>
+<section id="nueve-ciclos-a-2-ghz" class="exercise-item">
+<h3>19. Nueve ciclos a 2 GHz</h3>
+<p><strong>Enunciado.</strong> ¿Cuánto tarda <code>LD</code> a 2 GHz? a) 0,11 ns. b) 4,5 ns. c) 18 ns. d) 18 µs.</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p><strong>b) 4,5 ns.</strong> El periodo es <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>×</mo><msup><mn>10</mn><mn>9</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1/(2\times10^9)</annotation></semantics></math> s, equivalente a 0,5 ns. Los nueve ciclos ya incluyen la captación: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>×</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo>=</mo><mn>4</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">9\times0{,}5=4{,}5</annotation></semantics></math> ns.</p>
+</div>
+</details>
+</section>
+<section id="dirección-efectiva" class="exercise-item">
+<h3>20. Dirección efectiva</h3>
+<p><strong>Enunciado.</strong> Con <code>rD = 35A0</code>, ¿qué posición se lee al ejecutar <code>LD rA, [3C]</code>? a) <code>35DC</code>. b) <code>003C</code>. c) <code>45A0</code>. d) <code>71A0</code>.</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p><strong>a) <code>35DC</code>.</strong> Se suma <code>35A0 + 003C</code> en hexadecimal. El registro <code>rA</code> recibirá <code>M(35DC)</code>, cuyo contenido no conocemos.</p>
+</div>
+</details>
+</section>
+<section id="traza-in" class="exercise-item">
+<h3>21. Seguir una instrucción IN</h3>
+<p><strong>Enunciado.</strong> Partimos de <code>PC = A001</code>, <code>AR = 70BC</code>, <code>DR = A000</code>, <code>IR = 00BC</code> y <code>r7 = 00AB</code>. En <code>M(A001)</code> está <code>47A3</code> y el puerto <code>IPA3</code> proporciona <code>C3C3</code>. Anota el estado tras cada transferencia de captación y ejecución.</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p><code>47A3</code> se decodifica como <code>IN r7, IPA3</code>. Se destacan los valores actualizados. La memoria conserva <code>47A3</code> en <code>A001</code> durante toda la secuencia.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Transferencia</th>
+<th style="text-align: left;">PC</th>
+<th style="text-align: left;">AR</th>
+<th style="text-align: left;">DR</th>
+<th style="text-align: left;">IR</th>
+<th style="text-align: left;">r7</th>
+<th style="text-align: left;">M(A001)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Inicio</td>
+<td style="text-align: left;">A001</td>
+<td style="text-align: left;">70BC</td>
+<td style="text-align: left;">A000</td>
+<td style="text-align: left;">00BC</td>
+<td style="text-align: left;">00AB</td>
+<td style="text-align: left;">47A3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">AR ← PC</td>
+<td style="text-align: left;">A001</td>
+<td style="text-align: left;"><strong>A001</strong></td>
+<td style="text-align: left;">A000</td>
+<td style="text-align: left;">00BC</td>
+<td style="text-align: left;">00AB</td>
+<td style="text-align: left;">47A3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DR ← M(AR)</td>
+<td style="text-align: left;">A001</td>
+<td style="text-align: left;">A001</td>
+<td style="text-align: left;"><strong>47A3</strong></td>
+<td style="text-align: left;">00BC</td>
+<td style="text-align: left;">00AB</td>
+<td style="text-align: left;">47A3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">IR ← DR</td>
+<td style="text-align: left;">A001</td>
+<td style="text-align: left;">A001</td>
+<td style="text-align: left;">47A3</td>
+<td style="text-align: left;"><strong>47A3</strong></td>
+<td style="text-align: left;">00AB</td>
+<td style="text-align: left;">47A3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PC ← PC + 1</td>
+<td style="text-align: left;"><strong>A002</strong></td>
+<td style="text-align: left;">A001</td>
+<td style="text-align: left;">47A3</td>
+<td style="text-align: left;">47A3</td>
+<td style="text-align: left;">00AB</td>
+<td style="text-align: left;">47A3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">AR ← byte bajo de IR</td>
+<td style="text-align: left;">A002</td>
+<td style="text-align: left;"><strong>00A3</strong></td>
+<td style="text-align: left;">47A3</td>
+<td style="text-align: left;">47A3</td>
+<td style="text-align: left;">00AB</td>
+<td style="text-align: left;">47A3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DR ← IP(AR)</td>
+<td style="text-align: left;">A002</td>
+<td style="text-align: left;">00A3</td>
+<td style="text-align: left;"><strong>C3C3</strong></td>
+<td style="text-align: left;">47A3</td>
+<td style="text-align: left;">00AB</td>
+<td style="text-align: left;">47A3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">r7 ← DR</td>
+<td style="text-align: left;">A002</td>
+<td style="text-align: left;">00A3</td>
+<td style="text-align: left;">C3C3</td>
+<td style="text-align: left;">47A3</td>
+<td style="text-align: left;"><strong>C3C3</strong></td>
+<td style="text-align: left;">47A3</td>
+</tr>
+</tbody>
+</table>
+<p>Se muestran siete transferencias. El repertorio asigna <strong>ocho ciclos</strong> a <code>IN</code>. Contar filas de una traza de cambios visibles no permite deducir el número de ciclos.</p>
+</div>
+</details>
+</section>
+</section>
+<section id="memoria" class="lesson-section">
+<h2>3.6 · Jerarquía de memoria</h2>
+<section id="dos-tipos-de-localidad" class="exercise-item">
+<h3>22. Dos tipos de localidad</h3>
+<p><strong>Enunciado.</strong> En <code>tabla.asm</code>, ¿qué localidad encontramos al volver a <code>0035</code> y cuál al pasar de leer <code>0015</code> a leer <code>0016</code>?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>Volver a captar la instrucción de <code>0035</code> es reutilizar pronto la misma posición: <strong>localidad temporal</strong>. Leer posiciones de datos contiguas es un ejemplo de <strong>localidad espacial</strong>.</p>
+</div>
+</details>
+</section>
+<section id="cuántas-peticiones-alcanzan-cada-nivel" class="exercise-item">
+<h3>23. ¿Cuántas peticiones alcanzan cada nivel?</h3>
+<p><strong>Enunciado.</strong> De 10 000 peticiones, el 80 % acierta en caché. El 99,5 % de las que llegan a RAM se resuelve en ella. ¿Cuántas consultas recibe cada nivel si el disco resuelve los demás casos?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>Las 10 000 consultan la caché. Quedan <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mspace width="0.167em"></mspace><mn>000</mn><mo>×</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>=</mo><mn>2000</mn></mrow><annotation encoding="application/x-tex">10\,000\times0{,}2=2000</annotation></semantics></math> para la RAM. Allí se resuelven 1990 y solo <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2000</mn><mo>×</mo><mn>0</mn><mo>,</mo><mn>005</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">2000\times0{,}005=10</annotation></semantics></math> llegan al disco. Aplicar el 0,5 % a las 10 000 peticiones contaría también las que ya se resolvieron en caché.</p>
+</div>
+</details>
+</section>
+<section id="tiempo-medio-de-acceso-efectivo" class="exercise-item">
+<h3>24. Tiempo medio de acceso efectivo</h3>
+<p><strong>Enunciado.</strong> Una caché tarda 4 ns y acierta el 80 % de las veces. La RAM tarda 80 ns y acierta el 99,5 %. Todos los fallos de RAM se resuelven en un disco de 12 ms. Con consultas secuenciales y tasas condicionadas, calcula el tiempo medio desde la RAM y desde la caché. ¿Qué pasaría si todas las consultas a RAM acertasen?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<ol type="1">
+<li>Expresa los tiempos en ns: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow><mo>=</mo><mn>12</mn><mspace width="0.167em"></mspace><mn>000</mn><mspace width="0.167em"></mspace><mn>000</mn><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">12\ \mathrm{ms}=12\,000\,000\ \mathrm{ns}</annotation></semantics></math>.</li>
+<li>Desde la RAM: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>005</mn><mo>×</mo><mn>12</mn><mspace width="0.167em"></mspace><mn>000</mn><mspace width="0.167em"></mspace><mn>000</mn><mo>=</mo><mn>60</mn><mspace width="0.167em"></mspace><mn>080</mn></mrow><annotation encoding="application/x-tex">80+0{,}005\times12\,000\,000=60\,080</annotation></semantics></math> ns, es decir, <strong>60,08 µs</strong>.</li>
+<li>Desde la caché: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>×</mo><mn>60</mn><mspace width="0.167em"></mspace><mn>080</mn><mo>=</mo><mn>12</mn><mspace width="0.167em"></mspace><mn>020</mn></mrow><annotation encoding="application/x-tex">4+0{,}2\times60\,080=12\,020</annotation></semantics></math> ns, es decir, <strong>12,02 µs</strong>.</li>
+<li>Sin fallos en RAM, su tiempo efectivo sería 80 ns y el de la caché se reduciría a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>×</mo><mn>80</mn><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">4+0{,}2\times80=20</annotation></semantics></math> ns.</li>
+</ol>
+</div>
+</details>
+</section>
+</section>
+<div class="running-foot">
+<p>Fundamentos de Informática</p>
+<p>Tema 3 · Ejercicios</p>
+</div>
+</div>
+<div class="lesson-nav">
+<p><a href="../../teoria/tema3/06-memoria.html">← Anterior</a></p>
+<p><a href="../../teoria/tema3/tarjetas.html">Siguiente →</a></p>
+</div>
+
+
+<div class="book-navigation" data-book-navigation="">
+  <header class="book-toolbar" aria-label="Navegación principal del libro">
+    <button class="book-menu-button" type="button" data-nav-open="" aria-controls="book-drawer" aria-expanded="false">
+      <span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Índice</span>
+    </button>
+    <a class="book-brand" data-book-home="" href="#">Fundamentos de Informática</a>
+    <div class="book-location" aria-label="Ubicación actual">
+      <span data-nav-part="">Teoría</span><i aria-hidden="true">›</i><span data-nav-location="">Tema 1</span>
+    </div>
+    <button class="book-part-button" type="button" data-nav-part-button="" aria-controls="book-drawer" aria-expanded="false">
+      <span class="part-roman" data-nav-part-roman="">I</span>
+      <span data-nav-part-button-label="">Teoría</span>
+      <i aria-hidden="true">⌄</i>
+    </button>
+  </header>
+
+  <div class="book-nav-backdrop" data-nav-backdrop="" hidden=""></div>
+
+  <aside class="book-drawer" id="book-drawer" role="dialog" aria-modal="true" aria-label="Índice del libro" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <span class="drawer-kicker">FUNDAMENTOS DE INFORMÁTICA</span>
+        <strong>Índice del libro</strong>
+      </div>
+      <button class="drawer-close" type="button" data-nav-close="" aria-label="Cerrar índice">×</button>
+    </div>
+
+    <div class="drawer-parts" role="tablist" aria-label="Partes del libro">
+      <button type="button" role="tab" class="drawer-part is-active" data-part-tab="theory" aria-selected="true">
+        <span>I</span><strong>Teoría</strong>
+      </button>
+      <button type="button" role="tab" class="drawer-part" data-part-tab="practice" aria-selected="false">
+        <span>II</span><strong>Prácticas</strong>
+      </button>
+    </div>
+
+    <div class="drawer-scroll">
+      <section class="drawer-panel is-active" data-part-panel="theory" aria-label="Teoría">
+        <p class="drawer-part-label">PARTE I · TEORÍA</p>
+
+        <details class="nav-theme" open="" data-theme="tema1">
+          <summary><span><b>Tema 1</b><small>Introducción a los computadores</small></span><i aria-hidden="true"></i></summary>
+          <nav class="nav-sections" aria-label="Secciones del Tema 1">
+            <a data-book-path="teoria/tema1/01-que-es-computador.html"><span>1.1</span><strong>¿Qué es un computador?</strong></a>
+            <a data-book-path="teoria/tema1/02-representacion.html"><span>1.2</span><strong>¿Cómo representa la información?</strong></a>
+            <a data-book-path="teoria/tema1/03-componentes.html"><span>1.3</span><strong>¿Qué hay dentro de un computador?</strong></a>
+            <a data-book-path="teoria/tema1/04-comunicacion.html"><span>1.4</span><strong>¿Cómo se comunican sus componentes?</strong></a>
+            <a data-book-path="teoria/tema1/05-ejecucion.html"><span>1.5</span><strong>¿Cómo ejecuta un programa?</strong></a>
+            <a data-book-path="teoria/tema1/06-tipos.html"><span>1.6</span><strong>¿Todos los computadores son iguales?</strong></a>
+            <a data-book-path="teoria/tema1/07-software.html"><span>1.7</span><strong>¿Qué papel juega el software?</strong></a>
+            <a data-book-path="teoria/tema1/ejercicios.html"><span>•</span><strong>Ejercicios</strong></a>
+            <a class="nav-resource" data-book-path="teoria/tema1/tarjetas.html"><span>T</span><strong>Tarjetas de repaso</strong></a>
+            <a class="nav-resource" data-book-path="teoria/tema1/recursos.html"><span>+</span><strong>Material complementario</strong></a>
+          </nav>
+        </details>
+
+        <details class="nav-theme" data-theme="tema2">
+          <summary><span><b>Tema 2</b><small>Representación de la información</small></span><i aria-hidden="true"></i></summary>
+          <nav class="nav-sections" aria-label="Secciones del Tema 2">
+            <a data-book-path="teoria/tema2/00-sistemas-numeracion.html"><span>2.0</span><strong>¿Cómo contamos con dos cifras?</strong></a>
+            <a data-book-path="teoria/tema2/01-representacion.html"><span>2.1</span><strong>¿Qué significan estos bits?</strong></a>
+            <a data-book-path="teoria/tema2/02-textos.html"><span>2.2</span><strong>¿Cómo se guarda un texto?</strong></a>
+            <a data-book-path="teoria/tema2/03-sonidos.html"><span>2.3</span><strong>¿Cómo se digitaliza un sonido?</strong></a>
+            <a data-book-path="teoria/tema2/04-imagenes.html"><span>2.4</span><strong>¿Cómo se representa una imagen?</strong></a>
+            <a data-book-path="teoria/tema2/05-video.html"><span>2.5</span><strong>¿Cómo se guarda el movimiento?</strong></a>
+            <a data-book-path="teoria/tema2/06-enteros.html"><span>2.6</span><strong>¿Dónde se guarda el signo?</strong></a>
+            <a data-book-path="teoria/tema2/07-reales.html"><span>2.7</span><strong>¿Cómo se guardan los decimales?</strong></a>
+            <a data-book-path="teoria/tema2/ejercicios.html"><span>E</span><strong>Ejercicios</strong></a>
+            <a data-book-path="teoria/tema2/tarjetas.html"><span>T</span><strong>Tarjetas de repaso</strong></a>
+            <a data-book-path="teoria/tema2/recursos.html"><span>+</span><strong>Material complementario</strong></a>
+          </nav>
+        </details>
+        <details class="nav-theme" data-theme="tema3">
+          <summary><span><b>Tema 3</b><small>Estructura funcional de los ordenadores</small></span><i aria-hidden="true"></i></summary>
+          <nav class="nav-sections" aria-label="Secciones del Tema 3">
+            <a data-book-path="teoria/tema3/01-procesador.html"><span>3.1</span><strong>¿Qué hay dentro del procesador?</strong></a>
+            <a data-book-path="teoria/tema3/02-control.html"><span>3.2</span><strong>¿Quién coordina las operaciones?</strong></a>
+            <a data-book-path="teoria/tema3/03-lenguaje-maquina.html"><span>3.3</span><strong>¿Cómo se lee una instrucción de CODE2?</strong></a>
+            <a data-book-path="teoria/tema3/04-programacion.html"><span>3.4</span><strong>¿Cómo se programa un bucle en CODE2?</strong></a>
+            <a data-book-path="teoria/tema3/05-ejecucion.html"><span>3.5</span><strong>¿Qué ocurre en cada ciclo de reloj?</strong></a>
+            <a data-book-path="teoria/tema3/06-memoria.html"><span>3.6</span><strong>¿Por qué hay varios niveles de memoria?</strong></a>
+            <a data-book-path="teoria/tema3/ejercicios.html"><span>E</span><strong>Ejercicios</strong></a>
+            <a data-book-path="teoria/tema3/tarjetas.html"><span>T</span><strong>Tarjetas de repaso</strong></a>
+            <a data-book-path="teoria/tema3/recursos.html"><span>+</span><strong>Material complementario</strong></a>
+          </nav>
+        </details>
+        <details class="nav-theme nav-theme-future"><summary><span><b>Tema 4</b><small>Estructura preparada</small></span><i aria-hidden="true"></i></summary><p>Las secciones se incorporarán aquí manteniendo esta misma jerarquía.</p></details>
+      </section>
+
+      <section class="drawer-panel" data-part-panel="practice" aria-label="Prácticas" hidden="">
+        <p class="drawer-part-label">PARTE II · PRÁCTICAS</p>
+        <a class="practice-entry" data-book-path="practicas/index.html"><span>II</span><strong>Portada de prácticas</strong><i aria-hidden="true">→</i></a>
+
+        <details class="nav-theme" open="">
+          <summary><span><b>Tema 1</b><small>Área de prácticas</small></span><i aria-hidden="true"></i></summary>
+          <div class="nav-placeholder">Las prácticas concretas se incorporarán aquí cuando abordemos su estructura pedagógica.</div>
+        </details>
+        <details class="nav-theme nav-theme-future"><summary><span><b>Tema 2</b><small>Estructura preparada</small></span><i aria-hidden="true"></i></summary><p>Preparado para prácticas y secciones internas.</p></details>
+        <details class="nav-theme nav-theme-future"><summary><span><b>Tema 3</b><small>Estructura preparada</small></span><i aria-hidden="true"></i></summary><p>Preparado para prácticas y secciones internas.</p></details>
+        <details class="nav-theme nav-theme-future"><summary><span><b>Tema 4</b><small>Estructura preparada</small></span><i aria-hidden="true"></i></summary><p>Preparado para prácticas y secciones internas.</p></details>
+      </section>
+    </div>
+
+    <div class="drawer-foot">
+      <a data-book-home="" href="#">Portada del libro</a>
+      <span>El menú organiza; la página sigue siendo el libro.</span>
+    </div>
+  </aside>
+
+  <nav class="page-turn-nav" aria-label="Navegación secuencial del libro">
+    <a class="page-turn-link page-turn-prev" data-page-prev="" href="#" hidden="">
+      <span class="page-turn-arrow" aria-hidden="true">←</span>
+      <span class="page-turn-copy"><small>Anterior</small><strong data-page-prev-title=""></strong></span>
+    </a>
+    <a class="page-turn-link page-turn-next" data-page-next="" href="#" hidden="">
+      <span class="page-turn-copy"><small>Siguiente</small><strong data-page-next-title=""></strong></span>
+      <span class="page-turn-arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
+
+  <script>
+  (() => {
+    const root = document.querySelector('[data-book-navigation]');
+    if (!root || root.dataset.navigationReady === 'true') return;
+    root.dataset.navigationReady = 'true';
+
+    const repoMarker = '/fundamentos-informatica/';
+    const path = window.location.pathname;
+    const markerIndex = path.indexOf(repoMarker);
+    const bookRoot = markerIndex >= 0 ? path.slice(0, markerIndex + repoMarker.length) : '/';
+    const relativePath = markerIndex >= 0
+      ? (path.slice(markerIndex + repoMarker.length) || 'index.html')
+      : (path.replace(/^\/+/, '') || 'index.html');
+    const urlFor = (rel = '') => `${bookRoot}${rel}`;
+
+    const pages = {
+      'index.html': { part: 'Inicio', roman: '•', location: 'Portada', title: 'Portada del libro' },
+      'teoria/tema1/01-que-es-computador.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.1', panel: 'theory', title: '1.1 · ¿Qué es un computador?' },
+      'teoria/tema1/02-representacion.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.2', panel: 'theory', title: '1.2 · ¿Cómo representa la información?' },
+      'teoria/tema1/03-componentes.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.3', panel: 'theory', title: '1.3 · ¿Qué hay dentro de un computador?' },
+      'teoria/tema1/04-comunicacion.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.4', panel: 'theory', title: '1.4 · ¿Cómo se comunican sus componentes?' },
+      'teoria/tema1/05-ejecucion.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.5', panel: 'theory', title: '1.5 · ¿Cómo ejecuta un programa?' },
+      'teoria/tema1/06-tipos.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.6', panel: 'theory', title: '1.6 · ¿Todos los computadores son iguales?' },
+      'teoria/tema1/07-software.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.7', panel: 'theory', title: '1.7 · ¿Qué papel juega el software?' },
+      'teoria/tema1/ejercicios.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · Ejercicios', panel: 'theory', title: 'Ejercicios' },
+      'teoria/tema1/tarjetas.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · Tarjetas', panel: 'theory', title: 'Tarjetas de repaso' },
+      'teoria/tema1/recursos.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · Recursos', panel: 'theory', title: 'Material complementario' },
+      'teoria/tema2/00-sistemas-numeracion.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.0", "panel": "theory", "title": "2.0 · ¿Cómo contamos con dos cifras?"},
+      'teoria/tema2/01-representacion.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.1", "panel": "theory", "title": "2.1 · ¿Qué significan estos bits?"},
+      'teoria/tema2/02-textos.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.2", "panel": "theory", "title": "2.2 · ¿Cómo se guarda un texto?"},
+      'teoria/tema2/03-sonidos.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.3", "panel": "theory", "title": "2.3 · ¿Cómo se digitaliza un sonido?"},
+      'teoria/tema2/04-imagenes.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.4", "panel": "theory", "title": "2.4 · ¿Cómo se representa una imagen?"},
+      'teoria/tema2/05-video.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.5", "panel": "theory", "title": "2.5 · ¿Cómo se guarda el movimiento?"},
+      'teoria/tema2/06-enteros.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.6", "panel": "theory", "title": "2.6 · ¿Dónde se guarda el signo?"},
+      'teoria/tema2/07-reales.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.7", "panel": "theory", "title": "2.7 · ¿Cómo se guardan los decimales?"},
+      'teoria/tema2/ejercicios.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · Ejercicios", "panel": "theory", "title": "Tema 2 · Ejercicios"},
+      'teoria/tema2/tarjetas.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · Tarjetas de repaso", "panel": "theory", "title": "Tema 2 · Tarjetas de repaso"},
+      'teoria/tema2/recursos.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · Material complementario", "panel": "theory", "title": "Tema 2 · Material complementario"},
+      'teoria/tema3/01-procesador.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.1", "panel": "theory", "title": "3.1 · ¿Qué hay dentro del procesador?"},
+      'teoria/tema3/02-control.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.2", "panel": "theory", "title": "3.2 · ¿Quién coordina las operaciones?"},
+      'teoria/tema3/03-lenguaje-maquina.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.3", "panel": "theory", "title": "3.3 · ¿Cómo se lee una instrucción de CODE2?"},
+      'teoria/tema3/04-programacion.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.4", "panel": "theory", "title": "3.4 · ¿Cómo se programa un bucle en CODE2?"},
+      'teoria/tema3/05-ejecucion.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.5", "panel": "theory", "title": "3.5 · ¿Qué ocurre en cada ciclo de reloj?"},
+      'teoria/tema3/06-memoria.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.6", "panel": "theory", "title": "3.6 · ¿Por qué hay varios niveles de memoria?"},
+      'teoria/tema3/ejercicios.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · Ejercicios", "panel": "theory", "title": "Tema 3 · Ejercicios"},
+      'teoria/tema3/tarjetas.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · Tarjetas de repaso", "panel": "theory", "title": "Tema 3 · Tarjetas de repaso"},
+      'teoria/tema3/recursos.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · Material complementario", "panel": "theory", "title": "Tema 3 · Material complementario"},
+      'practicas/index.html': { part: 'Prácticas', roman: 'II', location: 'Portada de prácticas', panel: 'practice', title: 'Parte II · Prácticas' }
+    };
+
+    const readingOrder = [
+      'index.html',
+      'teoria/tema1/01-que-es-computador.html',
+      'teoria/tema1/02-representacion.html',
+      'teoria/tema1/03-componentes.html',
+      'teoria/tema1/04-comunicacion.html',
+      'teoria/tema1/05-ejecucion.html',
+      'teoria/tema1/06-tipos.html',
+      'teoria/tema1/07-software.html',
+      'teoria/tema1/ejercicios.html',
+      'teoria/tema2/00-sistemas-numeracion.html',
+      'teoria/tema2/01-representacion.html',
+      'teoria/tema2/02-textos.html',
+      'teoria/tema2/03-sonidos.html',
+      'teoria/tema2/04-imagenes.html',
+      'teoria/tema2/05-video.html',
+      'teoria/tema2/06-enteros.html',
+      'teoria/tema2/07-reales.html',
+      'teoria/tema2/ejercicios.html',
+      'teoria/tema3/01-procesador.html',
+      'teoria/tema3/02-control.html',
+      'teoria/tema3/03-lenguaje-maquina.html',
+      'teoria/tema3/04-programacion.html',
+      'teoria/tema3/05-ejecucion.html',
+      'teoria/tema3/06-memoria.html',
+      'teoria/tema3/ejercicios.html',
+      'practicas/index.html'
+    ];
+
+    const current = pages[relativePath] || { part: 'Libro', roman: '•', location: 'Fundamentos de Informática', panel: 'theory', title: 'Fundamentos de Informática' };
+    const drawer = root.querySelector('#book-drawer');
+    const backdrop = root.querySelector('[data-nav-backdrop]');
+    const openButtons = root.querySelectorAll('[data-nav-open], [data-nav-part-button]');
+    const menuButton = root.querySelector('[data-nav-open]');
+    const partButton = root.querySelector('[data-nav-part-button]');
+    const closeButton = root.querySelector('[data-nav-close]');
+    const tabs = [...root.querySelectorAll('[data-part-tab]')];
+    const panels = [...root.querySelectorAll('[data-part-panel]')];
+    const prevLink = root.querySelector('[data-page-prev]');
+    const nextLink = root.querySelector('[data-page-next]');
+    let lastFocus = null;
+
+    if (!drawer || !backdrop || !menuButton || !partButton || !closeButton) return;
+
+    root.querySelectorAll('[data-book-home]').forEach((link) => { link.href = urlFor('index.html'); });
+    root.querySelectorAll('[data-book-path]').forEach((link) => {
+      const rel = link.getAttribute('data-book-path');
+      link.href = urlFor(rel);
+      if (rel === relativePath) {
+        link.classList.add('is-current');
+        link.setAttribute('aria-current', 'page');
+        const theme = link.closest('details');
+        if (theme) theme.open = true;
+      }
+    });
+
+    const currentIndex = readingOrder.indexOf(relativePath);
+    const wireTurnLink = (link, targetPath, label, titleTarget) => {
+      if (!link || !targetPath || !pages[targetPath]) {
+        if (link) link.hidden = true;
+        return;
+      }
+      const target = pages[targetPath];
+      link.href = urlFor(targetPath);
+      link.hidden = false;
+      link.setAttribute('aria-label', `${label}: ${target.title}`);
+      link.title = `${label}: ${target.title}`;
+      const titleNode = link.querySelector(titleTarget);
+      if (titleNode) titleNode.textContent = target.title;
+    };
+
+    if (currentIndex >= 0) {
+      wireTurnLink(prevLink, readingOrder[currentIndex - 1], 'Página anterior', '[data-page-prev-title]');
+      wireTurnLink(nextLink, readingOrder[currentIndex + 1], 'Página siguiente', '[data-page-next-title]');
+    }
+
+    const partText = root.querySelector('[data-nav-part]');
+    const locationText = root.querySelector('[data-nav-location]');
+    const partRoman = root.querySelector('[data-nav-part-roman]');
+    const partButtonLabel = root.querySelector('[data-nav-part-button-label]');
+    if (partText) partText.textContent = current.part;
+    if (locationText) locationText.textContent = current.location;
+    if (partRoman) partRoman.textContent = current.roman;
+    if (partButtonLabel) partButtonLabel.textContent = current.part === 'Inicio' ? 'Explorar' : current.part;
+
+    const activatePanel = (name) => {
+      tabs.forEach((tab) => {
+        const active = tab.dataset.partTab === name;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((panel) => {
+        const active = panel.dataset.partPanel === name;
+        panel.classList.toggle('is-active', active);
+        panel.hidden = !active;
+      });
+    };
+
+    activatePanel(current.panel || 'theory');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => activatePanel(tab.dataset.partTab));
+    });
+
+    const setExpanded = (expanded) => {
+      openButtons.forEach((button) => button.setAttribute('aria-expanded', String(expanded)));
+    };
+
+    const openDrawer = (preferredPanel) => {
+      lastFocus = document.activeElement;
+      if (preferredPanel) activatePanel(preferredPanel);
+      drawer.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      if ('inert' in drawer) drawer.inert = false;
+      backdrop.hidden = false;
+      requestAnimationFrame(() => backdrop.classList.add('is-visible'));
+      document.documentElement.classList.add('nav-open');
+      setExpanded(true);
+      closeButton.focus();
+    };
+
+    const closeDrawer = () => {
+      drawer.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      if ('inert' in drawer) drawer.inert = true;
+      backdrop.classList.remove('is-visible');
+      window.setTimeout(() => { backdrop.hidden = true; }, 180);
+      document.documentElement.classList.remove('nav-open');
+      setExpanded(false);
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    };
+
+    if ('inert' in drawer) drawer.inert = true;
+    menuButton.addEventListener('click', () => openDrawer(current.panel || 'theory'));
+    partButton.addEventListener('click', () => openDrawer(current.panel || 'theory'));
+    closeButton.addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    drawer.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return;
+      const focusable = [...drawer.querySelectorAll('a[href], button:not([disabled]), summary')].filter((el) => !el.closest('[hidden]'));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+    });
+  })();
+  </script>
+</div>
+<script src="../../assets/tema2.js"></script>
+
+
+
+
+</body></html>

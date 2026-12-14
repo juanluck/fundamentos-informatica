@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 365" width="580" height="365" role="img">
+<title>CODE2: unidades de tratamiento y de control</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#132A3A"/></marker></defs>
+<g font-family="Verdana, sans-serif" fill="#132A3A" text-anchor="middle" font-size="17">
+<text x="162" y="24" font-size="16" font-weight="700" fill="#132A3A">TRATAMIENTO</text>
+<text x="452" y="24" font-size="16" font-weight="700" fill="#A03F22">CONTROL</text>
+<rect x="14" y="48" width="114" height="125" rx="5" fill="#E1EBEC" stroke="#132A3A"/>
+<text x="71" y="71" font-size="18" font-weight="400" fill="#132A3A">rF</text>
+<text x="71" y="94" font-size="18" font-weight="400" fill="#132A3A">…</text>
+<text x="71" y="117" font-size="18" font-weight="700" fill="#132A3A">RF</text>
+<text x="71" y="140" font-size="18" font-weight="400" fill="#132A3A">r1</text>
+<text x="71" y="163" font-size="18" font-weight="400" fill="#132A3A">r0</text>
+<rect x="175" y="48" width="104" height="38" rx="5" fill="#E1EBEC" stroke="#132A3A"/>
+<text x="227.0" y="73.0" font-size="17" font-weight="700" fill="#132A3A">RT</text>
+<path d="M155 128 H206 L218 143 L230 128 H281 L256 186 H180 Z" fill="#E1EBEC" stroke="#132A3A"/>
+<text x="218" y="169" font-size="19" font-weight="700" fill="#132A3A">ALU</text>
+<path d="M128 66 H175" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<path d="M128 106 H180 V128" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<path d="M245 86 V128" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<path d="M195 186 V206 H71 V173" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<path d="M245 186 V226" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<rect x="152" y="226" width="159" height="40" rx="5" fill="#FBF7EF" stroke="#132A3A"/>
+<text x="231.5" y="252.0" font-size="17" font-weight="700" fill="#132A3A">FF · Z S C V</text>
+<rect x="351" y="48" width="85" height="38" rx="5" fill="#F5E5D3" stroke="#132A3A"/>
+<text x="393.5" y="73.0" font-size="17" font-weight="700" fill="#132A3A">Reloj</text>
+<rect x="471" y="48" width="85" height="38" rx="5" fill="#F5E5D3" stroke="#132A3A"/>
+<text x="513.5" y="73.0" font-size="17" font-weight="700" fill="#132A3A">IR</text>
+<path d="M394 86 V128" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<path d="M514 86 V128" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<rect x="351" y="128" width="205" height="58" rx="5" fill="#F5E5D3" stroke="#132A3A"/>
+<text x="453.5" y="163.0" font-size="17" font-weight="700" fill="#132A3A">Lógica de control</text>
+<path d="M311 246 H329 V158 H351" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<rect x="351" y="226" width="85" height="40" rx="5" fill="#F5E5D3" stroke="#132A3A"/>
+<text x="393.5" y="252.0" font-size="17" font-weight="700" fill="#132A3A">PC</text>
+<rect x="453" y="226" width="103" height="40" rx="5" fill="#F5E5D3" stroke="#132A3A"/>
+<text x="504.5" y="252.0" font-size="17" font-weight="700" fill="#132A3A">SP · rE</text>
+<rect x="14" y="226" width="110" height="40" rx="5" fill="#FBF7EF" stroke="#132A3A"/>
+<text x="69.0" y="252.0" font-size="17" font-weight="700" fill="#132A3A">AR</text>
+<rect x="152" y="290" width="159" height="38" rx="5" fill="#FBF7EF" stroke="#132A3A"/>
+<text x="231.5" y="315.0" font-size="17" font-weight="700" fill="#132A3A">DR</text>
+<path d="M69 266 V328" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<path d="M311 309 H366" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="69" y="351" font-size="16" font-weight="400" fill="#132A3A">Direcciones</text>
+<text x="462" y="315" font-size="17" font-weight="400" fill="#132A3A">Bus de datos</text>
+</g></svg>
