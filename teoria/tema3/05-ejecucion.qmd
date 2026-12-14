@@ -1,0 +1,145 @@
+---
+title: "3.5 · ¿Qué ocurre en cada ciclo de reloj?"
+sidebar: false
+page-navigation: false
+toc: false
+---
+
+::::::: {.sheet .tema3-sheet}
+
+:::::: {.running-head}
+Tema 3 · Estructura funcional de los ordenadores
+
+3.5
+::::::
+
+:::::: {.opening}
+::::: {.kicker}
+LECCIÓN 3.5
+:::::
+
+# ¿Qué ocurre en cada ciclo de reloj?
+
+::::: {.deck}
+Al ejecutar LLI r1, H'02 vemos que r1 pasa a valer 0002. Entre la lectura de la instrucción y ese resultado han transcurrido seis ciclos. ¿Qué ha cambiado en cada uno?
+:::::
+
+::::: {.short-rule}
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 1. Captación: de PC a IR {#captacion}
+
+Situamos el programa de la [lección 3.3](03-lenguaje-maquina.qmd) al principio de la memoria. Ahora `M(0000) = 2102` y `M(0001) = F000`. Partimos de `PC = 0000`. Para descubrir qué operación debe ejecutar, CODE2 realiza primero cuatro microoperaciones comunes a todas las instrucciones.
+
+| Ciclo | Microoperación | Qué sabemos al terminar el ciclo |
+|--:|:--|:--|
+| 1 | `AR ← PC` | `AR = 0000`. Hemos seleccionado una dirección. |
+| 2 | `DR ← M(AR)` | `DR = 2102`. La memoria ha entregado la palabra. |
+| 3 | `IR ← DR` | `IR = 2102`. La instrucción queda disponible para el control. |
+| 4 | `PC ← PC + 1` | `PC = 0001`. Se ha preparado la dirección siguiente. |
+
+Al terminar el cuarto ciclo, **la instrucción en curso es la de la posición 0000**, aunque `PC` ya vale `0001`. Todavía no hemos almacenado el 2 en `r1`. El contenido de `IR` permite continuar sin volver a leer la instrucción.
+::::::
+
+:::::: {.lesson-section}
+## 2. Ejecución: interpretar 2102
+
+El secuenciador reconoce el código 2 de `LLI`, el registro 1 y el inmediato `02`. Si al empezar `r1` contenía, por ejemplo, `ABCD`, podemos observar por separado los cambios de sus dos mitades.
+
+| Ciclo | Microoperación | `r1` al terminar |
+|--:|:--|:--|
+| 5 | `r1(15:8) ← H'00` | `00CD` |
+| 6 | `r1(7:0) ← H'02` | `0002` |
+
+El siguiente ciclo inicia otra captación, ahora en `0001`. Al terminarla, `IR` contiene `F000` y `PC` vale `0002`. La ejecución de `HALT` detiene el procesador. Que el contador señale una posición no implica que se llegue a leer.
+
+::: {.rule-band}
+El programa ha ejecutado **dos instrucciones** en **doce ciclos** y ha realizado **dos lecturas de memoria**.
+:::
+::::::
+
+:::::: {.lesson-section}
+## 3. ¿Qué cambia después de la captación?
+
+En `LLI`, el dato forma parte de la instrucción. En `LD`, la unidad de tratamiento debe calcular la dirección efectiva y solicitar una lectura adicional. De forma resumida:
+
+$$AR\leftarrow rD+v,\qquad DR\leftarrow M(AR),\qquad rx\leftarrow DR$$
+
+Estas tres transferencias describen el efecto de la carga. No asignamos un ciclo a cada flecha: `LD` requiere cinco ciclos de ejecución además de los cuatro de captación.
+
+- `ST` también calcula una dirección, pero escribe el dato del registro en memoria.
+- `ADDS` toma sus operandos de los registros y actualiza el resultado y los indicadores. No necesita otra lectura de memoria.
+- Un salto tomado sustituye el valor secuencial de `PC` por `rD`. Una llamada tomada guarda antes la dirección de retorno en la pila. `RET` realiza la lectura que permite recuperarla.
+::::::
+
+:::::: {.lesson-section}
+## 4. Una entrada desde el puerto A3 {#entrada}
+
+En la posición `A001` está la palabra `47A3`. La cifra 4 identifica `IN`, el 7 selecciona `r7` y `A3` identifica el puerto. Si `IPA3` proporciona `C3C3`, ¿por qué llega a haber dos valores distintos en `DR` durante la misma instrucción?
+
+1. En la captación, `AR` recibe `A001` y `DR` recibe la **instrucción** `47A3`. Esta pasa a `IR` y `PC` avanza a `A002`.
+2. En la ejecución, `AR` recibe `00A3` a partir del byte bajo de `IR`. La unidad de control solicita una lectura de **puerto**.
+3. El dato `C3C3` sustituye a `47A3` en `DR` y se copia a `r7`. `IR` sigue conteniendo `47A3` y la memoria conserva su contenido.
+
+En el [ejercicio de la traza](ejercicios.qmd#traza-in) puedes reconstruir el estado de todos los registros. La tabla de estados recoge los cambios visibles, no cada pulso del reloj.
+::::::
+
+:::::: {.lesson-section}
+## 5. Ciclos por instrucción {#ciclos}
+
+La última columna incluye la captación. Para conocer la duración de la fase de ejecución basta restar cuatro ciclos.
+
+| Codop | Instrucción | Formato | Ciclos totales |
+|:--|:--|:--:|--:|
+| `0` | `LD` | F3 | 9 |
+| `1` | `ST` | F3 | 9 |
+| `2` | `LLI` | F3 | 6 |
+| `3` | `LHI` | F3 | 8 |
+| `4`, `5` | `IN`, `OUT` | F3 | 8 |
+| `6`, `7`, `8` | `ADDS`, `SUBS`, `NAND` | F4 | 7 |
+| `9`, `A`, `B` | `SHL`, `SHR`, `SHRA` | F1 | 6 |
+| `C` | Saltos | F2 | 6 |
+| `D` | Llamadas | F2 | 6 si no se toman; 9 si se toman |
+| `E` | `RET` | F0 | 8 |
+| `F` | `HALT` | F0 | 6 |
+
+Si el reloj trabaja a frecuencia $f$, cada ciclo dura $T=1/f$. Una instrucción de $c$ ciclos tarda $c/f$. Por ejemplo, a 2 GHz un ciclo dura 0,5 ns, por lo que `LD` tarda $9\times0{,}5=4{,}5$ ns.
+::::::
+
+:::::: {.lesson-section}
+## 6. ¿Cuánto tarda tabla.asm? {#tiempo-tabla}
+
+Volvamos al [listado de la tabla](04-programacion.qmd#listado). En el papel hay quince instrucciones. Para medir el tiempo necesitamos saber cuántas **se ejecutan**, contando las repeticiones.
+
+| Tramo | Ciclos por paso | Veces | Ciclos acumulados en el tramo |
+|:--|:--|--:|--:|
+| `0030–0034` · cinco cargas inmediatas | $5\times6=30$ | 1 | 30 |
+| `0035–0037` · dirección, lectura y salida | $7+9+8=24$ | 10 | 240 |
+| `0038–003B` · incremento y prueba | $7+6+7+6=26$ | 10 | 260 |
+| `003C–003D` · volver | $6+6=12$ | 9 | 108 |
+| `003E` · parada | 6 | 1 | 6 |
+
+En total son $5+10\times7+9\times2+1=94$ instrucciones ejecutadas y $30+240+260+108+6=644$ ciclos. Para el reloj de 3,5 MHz del enunciado:
+
+::: {.rule-band}
+$$t=\frac{644}{3{,}5\times10^6}\ \mathrm{s}=184\ \mu\mathrm{s}$$
+:::
+
+Este cálculo usa los tiempos del modelo de CODE2. En un computador real también importa dónde están las instrucciones y los datos. El bucle lee repetidamente las mismas instrucciones y, a la vez, recorre posiciones de datos consecutivas. Ambas propiedades nos ayudarán a entender [la jerarquía de memoria](06-memoria.qmd).
+::::::
+
+:::::: {.running-foot}
+Fundamentos de Informática
+
+Tema 3 · 3.5
+::::::
+
+:::::::
+
+::: {.lesson-nav}
+[← Anterior](04-programacion.qmd)
+
+[Siguiente →](06-memoria.qmd)
+:::

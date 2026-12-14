@@ -1,0 +1,460 @@
+---
+title: "Ejercicios · Ponte a prueba"
+sidebar: false
+page-navigation: false
+toc: false
+---
+
+::::::: {.sheet .tema3-sheet}
+
+:::::: {.running-head}
+Tema 3 · Estructura funcional de los ordenadores
+
+Ejercicios
+::::::
+
+:::::: {.opening}
+::::: {.kicker}
+TEMA 3 · EJERCICIOS
+:::::
+
+# Ponte a prueba
+
+::::: {.deck}
+24 ejercicios organizados por lección. Antes de abrir cada resolución, anota los valores de partida y distingue direcciones, contenidos y unidades. En los listados de CODE2 las palabras se expresan en hexadecimal.
+:::::
+
+::::: {.short-rule}
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 3.1 · Componentes del procesador {#procesador}
+
+::::: {.exercise-item}
+### 1. ¿Qué permanece en el registro?
+
+**Enunciado.** Un registro de ocho bits contiene `01001110`. En su entrada hay `10100101`. Se desactiva la carga durante un pulso y se activa durante el siguiente. ¿Cuánto vale la salida después de cada pulso? ¿Qué ocurriría si después la entrada pasara a cero con la carga desactivada?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+El primer pulso conserva `01001110`. El segundo copia los ocho bits a la vez: `10100101`. Aunque la entrada pase a cero, la salida seguirá siendo `10100101` hasta que se ordene otra carga.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 2. Incrementar o cargar
+
+**Enunciado.** Un contador de ocho bits contiene `FE`. Recibe dos órdenes de incremento y después una de carga con entrada `A5`. ¿Qué tres valores aparecen a la salida?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+`FE` equivale a 254. El primer incremento produce `FF`, es decir, 255. En el siguiente se necesitan nueve bits para representar 256 y solo se conservan los ocho bajos: `00`. La carga sustituye la cuenta por `A5`.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 3. Buses, memoria y registros
+
+**Enunciado.** En un procesador con buses paralelos, `AR` tiene 16 bits y `DR` tiene 8. Se transfiere un byte por operación, cada dirección identifica un byte y tanto `PC` como `SP` pueden recorrer todo el espacio. Determina la anchura de ambos buses, la capacidad máxima en bytes y el tamaño mínimo de `PC` y `SP`.
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+1. `AR` presenta la dirección en **16 líneas**. `DR` recibe o entrega un byte en **8 líneas**.
+2. Hay $2^{16}=65\,536$ direcciones. Con un byte por posición obtenemos **65 536 B = 64 KiB**.
+3. `PC` y `SP` guardan direcciones entre `0000` y `FFFF`. Ambos necesitan **16 bits**. El tamaño de `DR` no limita la amplitud de estas direcciones.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 4. ¿Cuántas posiciones?
+
+**Enunciado.** Otra memoria tiene 12 líneas de dirección y almacena una palabra de 16 bits en cada posición. ¿Cuál es la última dirección? ¿Cuántos bytes caben?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+Hay $2^{12}=4096$ posiciones. La primera es 0 y la última es 4095, es decir, `FFF`. Cada palabra contiene dos bytes: $4096\times2=8192$ B, equivalentes a 8 KiB.
+::::
+
+</details>
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 3.2 · Unidad de control {#control}
+
+::::: {.exercise-item}
+### 5. Seguir los operandos
+
+**Enunciado.** Se pide `r0 ← r1 + r2` con `r1 = 0008` y `r2 = 0005`. Tras la operación, `r0` conserva su valor anterior y `r2` contiene `000D`. Si la ALU ha recibido los operandos previstos, ¿qué decisión de control revisarías?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+$8+5=13$, que se escribe `000D`. El cálculo concuerda con la suma. El valor se ha escrito en `r2`, así que hay que revisar la selección del destino y la habilitación de escritura: debía cargarse `r0`.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 6. Dos pasos con los mismos indicadores
+
+**Enunciado.** Durante la captación hay que copiar primero `PC` en `AR` y después leer la posición seleccionada. ¿Cómo sabe la unidad de control cuál de las dos operaciones corresponde si los indicadores de la ALU no han cambiado?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+El secuenciador conserva el paso alcanzado y avanza con el reloj. Los indicadores describen un resultado, no la posición en la secuencia. Tras preparar `AR`, corresponde solicitar la lectura y recibir su resultado en `DR`.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 7. ¿Cuándo se activa Z?
+
+**Enunciado.** Se resta diez a un índice de 16 bits. Compara los casos $i=9$ e $i=10$. ¿Qué decisión tomará un salto si cero en cada caso?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+Para 9 obtenemos `FFFF`, que representa $-1$: `Z = 0` y se sigue en orden. Para 10 obtenemos `0000`: `Z = 1` y se carga `PC` con el destino preparado en `rD`.
+::::
+
+</details>
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 3.3 · Lenguaje máquina {#lenguaje}
+
+::::: {.exercise-item}
+### 8. De hexadecimal a ensamblador
+
+**Enunciado.** Decodifica `2102`, `6012`, `C200` y `F000`. ¿Qué representa la segunda cifra en cada caso?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+- `2102`: F3, `LLI r1, H'02`. El 1 selecciona `r1`.
+- `6012`: F4, `ADDS r0, r1, r2`. El 0 selecciona el destino `r0`.
+- `C200`: F2, `BS`. El 2 selecciona la condición `S = 1`.
+- `F000`: F0, `HALT`. La segunda cifra no selecciona ningún operando.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 9. Dos mitades de una palabra
+
+**Enunciado.** Escribe las instrucciones para obtener `EFAF` en `r2`, sea cual sea el valor inicial. Codifícalas y explica qué ocurre en orden inverso.
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+`LLI r2, H'AF` se codifica como `22AF` y deja `00AF`. `LHI r2, H'EF` se codifica como `32EF` y deja `EFAF`. En orden inverso, la última carga es `LLI` y borra el byte `EF`. El resultado sería `00AF`.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 10. De una posición a otra
+
+**Enunciado.** Con `rD = 0003`, `M(0006) = 0026` y `M(0005) = FFFF`, ejecuta `0103` y después `1102`. Determina el contenido final de `r1` y de las dos posiciones.
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+`0103` carga en `r1` la palabra de `0003 + 0003 = 0006`. `1102` almacena ese valor en `0003 + 0002 = 0005`. Las dos posiciones y `r1` contienen **`0026`**. Leer la posición de origen no la borra.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 11. El bit que sale
+
+**Enunciado.** Aplica por separado `SHL`, `SHR` y `SHRA` a `8003`. En cada caso indica el resultado y `C`.
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+La entrada es `1000 0000 0000 0011`. Por la izquierda sale un 1 y por la derecha también.
+
+| Operación | Resultado | `C` |
+|:--|:--|:--|
+| `SHL` | `0006` | 1 |
+| `SHR` | `4001` | 1 |
+| `SHRA` | `C001` | 1 |
+
+La diferencia entre las dos últimas filas está en el bit que entra: cero en `SHR` y el signo original en `SHRA`.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 12. ¿Qué sale por OP03?
+
+**Enunciado.** Se ejecutan `SUBS r0, r1, r2` y `BS`. La rama secuencial envía `CAFE`; la dirección de `rD` lleva a la salida de `C0DE`. ¿Qué se envía si `r1 = 0010` y `r2 = 0012`? ¿Y si ambos valen `0010`?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+En el primer caso, `0010 − 0012 = FFFE`. `S = 1`, se toma el salto y sale **`C0DE`**. En el segundo, el resultado es cero: `Z = 1` pero `S = 0`. `BS` consulta el signo y no salta. Sale **`CAFE`**.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 13. Dos llamadas anidadas
+
+**Enunciado.** Partimos de `rE = 0100`. Una llamada en `0020` lleva a `0080`. Dentro de esa subrutina hay otra llamada en `0084`. Suponiendo que se han preparado los destinos y que la pila no se usa para otra cosa, ¿qué se guarda y en qué orden vuelven los dos `RET`?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+La primera llamada decrementa `rE` a `00FF` y guarda `0021`. La segunda lo decrementa a `00FE` y guarda `0085`. El primer `RET` recupera `0085` y deja `rE = 00FF`. El segundo recupera `0021` y restaura `rE = 0100`. Se vuelve siempre a la instrucción posterior a la llamada correspondiente.
+::::
+
+</details>
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 3.4 · Programación de CODE2 {#programacion}
+
+::::: {.exercise-item}
+### 14. Ejercicio 6 de clase: tabla.asm
+
+**Enunciado.** Desde `0015` hay diez enteros. Escribe un programa en `0030` que los envíe en orden a `OP02`. Traza el organigrama, asigna registros, escribe el código y comprueba la primera y la última iteración. Con un reloj de 3,5 MHz, ¿cuánto tarda?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+1. Inicializa $i=0$. Lee $M(0015_{16}+i)$, envía el dato e incrementa $i$. Repite mientras $i\ne10$.
+2. Usa `r0` para el dato, `r1` para el incremento, `r2` para el límite, `r3` para el índice, `r4` para la base, `r5` para la diferencia y `rD` para las direcciones.
+3. En el [listado completo](04-programacion.qmd#listado), `0035` inicia el cuerpo y `003E` contiene la parada. `SUBS r5, r3, r2` prepara la decisión de `BZ`.
+4. Comprueba que se leen `0015` y `001E` en las vueltas 1 y 10. Solo hay nueve saltos de vuelta.
+5. Con los [ciclos de CODE2](05-ejecucion.qmd#tiempo-tabla), el total es $30+10\times50+9\times12+6=644$ ciclos, es decir, **184 µs**.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 15. Un dato que no coincide con su posición
+
+**Enunciado.** En el listado anterior sustituimos `M(001A)` por `00FF`. ¿En qué vuelta cambia la salida? ¿Qué contendrá `r3` inmediatamente después del incremento de esa vuelta?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+La diferencia `001A − 0015` es 5. Como el primer índice es 0, se trata de la **sexta** vuelta. El puerto recibe `00FF` y el índice pasa de `0005` a `0006`. El programa sigue enviando diez datos: la condición depende del índice.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 16. Mover el programa
+
+**Enunciado.** Desplaza solo el programa de `0030` a `0040`. ¿Qué literales deben cambiar si se usan direcciones absolutas? ¿Qué ocurre si empleas etiquetas?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+Sumamos `0010` a las direcciones del código. `bucle` pasa de `0035` a `0045` y `fin` de `003E` a `004E`. Tras actualizar `ORG`, las cargas absolutas de `rD` deben usar `45` y `4E`. Con `lo(bucle)` y `lo(fin)` el ensamblador resuelve ambos valores. La base de datos sigue en `0015`.
+::::
+
+</details>
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 3.5 · Ejecución de instrucciones {#ejecucion}
+
+::::: {.exercise-item}
+### 17. Accesos de una carga inmediata
+
+**Enunciado.** Para ejecutar `LLI rx, v`, incluyendo la captación, ¿cuántas veces accede CODE2 a memoria? a) Tres. b) Ninguna. c) Una. d) Dos.
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+**c) Una.** Se lee la instrucción mediante `DR ← M(AR)`. El inmediato viaja en sus ocho bits bajos. Las dos escrituras parciales del registro son operaciones internas.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 18. Accesos de una carga desde memoria
+
+**Enunciado.** ¿Cuántos accesos a memoria requiere `LD rx, [v]`, incluyendo la captación? a) Tres. b) Ninguno. c) Uno. d) Dos.
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+**d) Dos.** Primero se lee la palabra de instrucción. Después se forma la dirección `rD + v` y se lee el dato. La instrucción completa dura nueve ciclos.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 19. Nueve ciclos a 2 GHz
+
+**Enunciado.** ¿Cuánto tarda `LD` a 2 GHz? a) 0,11 ns. b) 4,5 ns. c) 18 ns. d) 18 µs.
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+**b) 4,5 ns.** El periodo es $1/(2\times10^9)$ s, equivalente a 0,5 ns. Los nueve ciclos ya incluyen la captación: $9\times0{,}5=4{,}5$ ns.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 20. Dirección efectiva
+
+**Enunciado.** Con `rD = 35A0`, ¿qué posición se lee al ejecutar `LD rA, [3C]`? a) `35DC`. b) `003C`. c) `45A0`. d) `71A0`.
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+**a) `35DC`.** Se suma `35A0 + 003C` en hexadecimal. El registro `rA` recibirá `M(35DC)`, cuyo contenido no conocemos.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 21. Seguir una instrucción IN {#traza-in}
+
+**Enunciado.** Partimos de `PC = A001`, `AR = 70BC`, `DR = A000`, `IR = 00BC` y `r7 = 00AB`. En `M(A001)` está `47A3` y el puerto `IPA3` proporciona `C3C3`. Anota el estado tras cada transferencia de captación y ejecución.
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+`47A3` se decodifica como `IN r7, IPA3`. Se destacan los valores actualizados. La memoria conserva `47A3` en `A001` durante toda la secuencia.
+
+| Transferencia | PC | AR | DR | IR | r7 | M(A001) |
+|:--|:--|:--|:--|:--|:--|:--|
+| Inicio | A001 | 70BC | A000 | 00BC | 00AB | 47A3 |
+| AR ← PC | A001 | **A001** | A000 | 00BC | 00AB | 47A3 |
+| DR ← M(AR) | A001 | A001 | **47A3** | 00BC | 00AB | 47A3 |
+| IR ← DR | A001 | A001 | 47A3 | **47A3** | 00AB | 47A3 |
+| PC ← PC + 1 | **A002** | A001 | 47A3 | 47A3 | 00AB | 47A3 |
+| AR ← byte bajo de IR | A002 | **00A3** | 47A3 | 47A3 | 00AB | 47A3 |
+| DR ← IP(AR) | A002 | 00A3 | **C3C3** | 47A3 | 00AB | 47A3 |
+| r7 ← DR | A002 | 00A3 | C3C3 | 47A3 | **C3C3** | 47A3 |
+
+Se muestran siete transferencias. El repertorio asigna **ocho ciclos** a `IN`. Contar filas de una traza de cambios visibles no permite deducir el número de ciclos.
+::::
+
+</details>
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 3.6 · Jerarquía de memoria {#memoria}
+
+::::: {.exercise-item}
+### 22. Dos tipos de localidad
+
+**Enunciado.** En `tabla.asm`, ¿qué localidad encontramos al volver a `0035` y cuál al pasar de leer `0015` a leer `0016`?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+Volver a captar la instrucción de `0035` es reutilizar pronto la misma posición: **localidad temporal**. Leer posiciones de datos contiguas es un ejemplo de **localidad espacial**.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 23. ¿Cuántas peticiones alcanzan cada nivel?
+
+**Enunciado.** De 10 000 peticiones, el 80 % acierta en caché. El 99,5 % de las que llegan a RAM se resuelve en ella. ¿Cuántas consultas recibe cada nivel si el disco resuelve los demás casos?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+Las 10 000 consultan la caché. Quedan $10\,000\times0{,}2=2000$ para la RAM. Allí se resuelven 1990 y solo $2000\times0{,}005=10$ llegan al disco. Aplicar el 0,5 % a las 10 000 peticiones contaría también las que ya se resolvieron en caché.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item}
+### 24. Tiempo medio de acceso efectivo
+
+**Enunciado.** Una caché tarda 4 ns y acierta el 80 % de las veces. La RAM tarda 80 ns y acierta el 99,5 %. Todos los fallos de RAM se resuelven en un disco de 12 ms. Con consultas secuenciales y tasas condicionadas, calcula el tiempo medio desde la RAM y desde la caché. ¿Qué pasaría si todas las consultas a RAM acertasen?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+1. Expresa los tiempos en ns: $12\ \mathrm{ms}=12\,000\,000\ \mathrm{ns}$.
+2. Desde la RAM: $80+0{,}005\times12\,000\,000=60\,080$ ns, es decir, **60,08 µs**.
+3. Desde la caché: $4+0{,}2\times60\,080=12\,020$ ns, es decir, **12,02 µs**.
+4. Sin fallos en RAM, su tiempo efectivo sería 80 ns y el de la caché se reduciría a $4+0{,}2\times80=20$ ns.
+::::
+
+</details>
+:::::
+::::::
+
+:::::: {.running-foot}
+Fundamentos de Informática
+
+Tema 3 · Ejercicios
+::::::
+
+:::::::
+
+::: {.lesson-nav}
+[← Anterior](06-memoria.qmd)
+
+[Siguiente →](tarjetas.qmd)
+:::

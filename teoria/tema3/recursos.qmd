@@ -1,0 +1,78 @@
+---
+title: "Recursos · Para volver al material"
+sidebar: false
+page-navigation: false
+toc: false
+---
+
+::::::: {.sheet .tema3-sheet}
+
+:::::: {.running-head}
+Tema 3 · Estructura funcional de los ordenadores
+
+Recursos
+::::::
+
+:::::: {.opening}
+::::: {.kicker}
+TEMA 3 · MATERIAL COMPLEMENTARIO
+:::::
+
+# Para volver al material
+
+::::: {.deck}
+Consulta las diapositivas, descarga el programa de la tabla o vuelve directamente a una instrucción y a su traza.
+:::::
+
+::::: {.short-rule}
+:::::
+::::::
+
+:::::: {.lesson-section}
+## Diapositivas con notas
+
+**[Abrir el PDF original del Tema 3](../../assets/media/tema3/tema3-resumen-ejercicios-con-notas.pdf)** · 201 páginas. Los enlaces de la primera columna llevan al inicio de cada bloque en el PDF.
+
+| Páginas | Lección | Ejemplo de consulta |
+|:--|:--|:--|
+| [5–46](../../assets/media/tema3/tema3-resumen-ejercicios-con-notas.pdf#page=5) | [3.1 · Procesador](01-procesador.qmd) | Buses, registros y capacidad. |
+| [48–52](../../assets/media/tema3/tema3-resumen-ejercicios-con-notas.pdf#page=48) | [3.2 · Control](02-control.qmd) | Entradas y salidas del secuenciador. |
+| [54–109](../../assets/media/tema3/tema3-resumen-ejercicios-con-notas.pdf#page=54) | [3.3 · Lenguaje máquina](03-lenguaje-maquina.qmd#formatos) | Formatos, operaciones y saltos. |
+| [111–135](../../assets/media/tema3/tema3-resumen-ejercicios-con-notas.pdf#page=111) | [3.4 · Programación](04-programacion.qmd#listado) | Organigrama y ensamblador. |
+| [137–175](../../assets/media/tema3/tema3-resumen-ejercicios-con-notas.pdf#page=137) | [3.5 · Ejecución](05-ejecucion.qmd#ciclos) | Captación y ciclos por instrucción. |
+| [177–200](../../assets/media/tema3/tema3-resumen-ejercicios-con-notas.pdf#page=177) | [3.6 · Memoria](06-memoria.qmd#tae) | Tasas y tiempo efectivo. |
+
+::: {.resource-note}
+**Al cotejar las soluciones.** En la página 85, `SUBS` realiza una resta: `0026 − 1001 = F025`. En las páginas 199–200, las equivalencias correctas son 60 080 ns = 60,08 µs y 12 020 ns = 12,02 µs.
+:::
+::::::
+
+:::::: {.lesson-section}
+## Programa de ejemplo
+
+**[Descargar tabla.asm](../../assets/media/tema3/tabla.asm){download="tabla.asm"}** · Ejercicio 6. El programa empieza en `0030` y los datos en `0015`. Tras ensamblarlo, inicia la ejecución con `PC = 0030` y observa las escrituras en `OP02`. Deben aparecer, por orden, los valores `0001` a `000A`.
+
+Para comprobar que se envía el contenido de la tabla, cambia un dato sin modificar las instrucciones. Compara el resultado con la [traza del bucle](04-programacion.qmd#traza) y el [cálculo del tiempo](05-ejecucion.qmd#tiempo-tabla).
+::::::
+
+:::::: {.lesson-section}
+## Repasar y resolver
+
+- [36 tarjetas de repaso](tarjetas.qmd), seis por lección.
+- [24 ejercicios con resolución desplegable](ejercicios.qmd).
+- [Traza de una entrada por puerto](ejercicios.qmd#traza-in) y [ejemplo de llamada y retorno](03-lenguaje-maquina.qmd#pila).
+::::::
+
+:::::: {.running-foot}
+Fundamentos de Informática
+
+Tema 3 · Recursos
+::::::
+
+:::::::
+
+::: {.lesson-nav}
+[← Anterior](tarjetas.qmd)
+
+[Siguiente →](../../index.qmd)
+:::

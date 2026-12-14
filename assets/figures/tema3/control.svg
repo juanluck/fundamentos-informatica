@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 233" width="580" height="233" role="img">
+<title>Entradas, estado y salidas del secuenciador</title>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#132A3A"/></marker></defs>
+<g font-family="Verdana, sans-serif" fill="#132A3A" text-anchor="middle" font-size="17">
+<rect x="8" y="4" width="160" height="40" rx="5" fill="#F5E5D3" stroke="#132A3A"/>
+<text x="88.0" y="30.0" font-size="17" font-weight="700" fill="#132A3A">Reloj</text>
+<path d="M88 44 V84" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<rect x="210" y="4" width="160" height="40" rx="5" fill="#F5E5D3" stroke="#132A3A"/>
+<text x="290.0" y="30.0" font-size="17" font-weight="700" fill="#132A3A">IR</text>
+<path d="M290 44 V84" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<rect x="412" y="4" width="160" height="40" rx="5" fill="#F5E5D3" stroke="#132A3A"/>
+<text x="492.0" y="30.0" font-size="17" font-weight="700" fill="#132A3A">Z · S · C · V</text>
+<path d="M492 44 V84" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<rect x="29" y="84" width="522" height="62" rx="5" fill="#E1EBEC" stroke="#132A3A"/>
+<text x="290" y="109" font-size="19" font-weight="700" fill="#132A3A">Secuenciador</text>
+<text x="290" y="132" font-size="17" font-weight="400" fill="#132A3A">Estado interno de la secuencia</text>
+<path d="M88 146 V185" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<rect x="8" y="185" width="160" height="40" rx="5" fill="#FBF7EF" stroke="#132A3A"/>
+<text x="88.0" y="211.0" font-size="17" font-weight="700" fill="#132A3A">Registros</text>
+<path d="M290 146 V185" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<rect x="210" y="185" width="160" height="40" rx="5" fill="#FBF7EF" stroke="#132A3A"/>
+<text x="290.0" y="211.0" font-size="17" font-weight="700" fill="#132A3A">ALU</text>
+<path d="M492 146 V185" fill="none" stroke="#132A3A" stroke-width="1.7" marker-end="url(#arrow)" />
+<rect x="412" y="185" width="160" height="40" rx="5" fill="#FBF7EF" stroke="#132A3A"/>
+<text x="492.0" y="211.0" font-size="17" font-weight="700" fill="#132A3A">Memoria y E/S</text>
+</g></svg>
