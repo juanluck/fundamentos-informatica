@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="237" viewBox="0 0 600 237" font-family="Arial,sans-serif" fill="#163245">
+<title>Turnos de CPU y operaciones de entrada y salida simultáneas</title>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#163245"/></marker></defs>
+<text x="179" y="24" text-anchor="middle" font-size="18" font-weight="700" fill="#163245">Primera vuelta</text>
+<text x="365" y="24" text-anchor="middle" font-size="18" font-weight="700" fill="#ae3916">SO</text>
+<text x="493" y="24" text-anchor="middle" font-size="18" font-weight="700" fill="#163245">Proceso</text>
+<rect x="330" y="10" width="14" height="14" rx="0" fill="#ae3916" stroke="#163245" stroke-width="1.25"/>
+<rect x="430" y="10" width="14" height="14" rx="0" fill="#e1ecee" stroke="#163245" stroke-width="1.25"/>
+<text x="38" y="78" text-anchor="middle" font-size="17" font-weight="700" fill="#163245">CPU</text>
+<rect x="76" y="48" width="13" height="48" rx="0" fill="#ae3916" stroke="#163245" stroke-width="1.25"/>
+<rect x="89" y="48" width="39" height="48" rx="0" fill="#e1ecee" stroke="#163245" stroke-width="1.25"/>
+<text x="108.5" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#163245">P1</text>
+<rect x="128" y="48" width="13" height="48" rx="0" fill="#ae3916" stroke="#163245" stroke-width="1.25"/>
+<rect x="141" y="48" width="39" height="48" rx="0" fill="#e1ecee" stroke="#163245" stroke-width="1.25"/>
+<text x="160.5" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#163245">P2</text>
+<rect x="180" y="48" width="13" height="48" rx="0" fill="#ae3916" stroke="#163245" stroke-width="1.25"/>
+<rect x="193" y="48" width="39" height="48" rx="0" fill="#e1ecee" stroke="#163245" stroke-width="1.25"/>
+<text x="212.5" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#163245">P3</text>
+<rect x="232" y="48" width="13" height="48" rx="0" fill="#ae3916" stroke="#163245" stroke-width="1.25"/>
+<rect x="245" y="48" width="39" height="48" rx="0" fill="#e1ecee" stroke="#163245" stroke-width="1.25"/>
+<text x="264.5" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#163245">P4</text>
+<path d="M76 41v-6H284v6" stroke="#163245" fill="none"/>
+<rect x="284" y="48" width="13" height="48" rx="0" fill="#ae3916" stroke="#163245" stroke-width="1.25"/>
+<rect x="297" y="48" width="26" height="48" rx="0" fill="#e1ecee" stroke="#163245" stroke-width="1.25"/>
+<text x="310.0" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#163245">P1</text>
+<rect x="323" y="120" width="247" height="36" rx="0" fill="#f4e4d4" stroke="#163245" stroke-width="1.25"/>
+<text x="38" y="144" text-anchor="middle" font-size="16" font-weight="700" fill="#163245">E/S 1</text>
+<text x="446.5" y="144" text-anchor="middle" font-size="16" font-weight="700" fill="#163245">P1 bloqueado</text>
+<path d="M323 96V120" stroke="#163245" stroke-dasharray="4 3"/>
+<rect x="323" y="48" width="13" height="48" rx="0" fill="#ae3916" stroke="#163245" stroke-width="1.25"/>
+<rect x="336" y="48" width="26" height="48" rx="0" fill="#e1ecee" stroke="#163245" stroke-width="1.25"/>
+<text x="349.0" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#163245">P2</text>
+<rect x="362" y="166" width="208" height="36" rx="0" fill="#f4e4d4" stroke="#163245" stroke-width="1.25"/>
+<text x="38" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#163245">E/S 2</text>
+<text x="466.0" y="190" text-anchor="middle" font-size="16" font-weight="700" fill="#163245">P2 bloqueado</text>
+<path d="M362 96V166" stroke="#163245" stroke-dasharray="4 3"/>
+<rect x="362" y="48" width="13" height="48" rx="0" fill="#ae3916" stroke="#163245" stroke-width="1.25"/>
+<rect x="375" y="48" width="39" height="48" rx="0" fill="#e1ecee" stroke="#163245" stroke-width="1.25"/>
+<text x="394.5" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#163245">P3</text>
+<rect x="414" y="48" width="13" height="48" rx="0" fill="#ae3916" stroke="#163245" stroke-width="1.25"/>
+<rect x="427" y="48" width="39" height="48" rx="0" fill="#e1ecee" stroke="#163245" stroke-width="1.25"/>
+<text x="446.5" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#163245">P4</text>
+<rect x="466" y="48" width="13" height="48" rx="0" fill="#ae3916" stroke="#163245" stroke-width="1.25"/>
+<rect x="479" y="48" width="39" height="48" rx="0" fill="#e1ecee" stroke="#163245" stroke-width="1.25"/>
+<text x="498.5" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#163245">P3</text>
+<rect x="518" y="48" width="13" height="48" rx="0" fill="#ae3916" stroke="#163245" stroke-width="1.25"/>
+<rect x="531" y="48" width="39" height="48" rx="0" fill="#e1ecee" stroke="#163245" stroke-width="1.25"/>
+<text x="550.5" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#163245">P4</text>
+<path d="M76 217 H577" fill="none" stroke="#163245" stroke-width="1.7" marker-end="url(#tip)"/>
+<text x="350" y="234" text-anchor="middle" font-size="16" font-weight="400" fill="#163245">Tiempo</text>
+</svg>

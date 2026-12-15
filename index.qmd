@@ -12,7 +12,7 @@ toc: false
   <section class="opening">
     <p class="kicker">PARTE I · TEORÍA</p>
     <h1>Fundamentos<br>de Informática</h1>
-    <p class="deck">Un recorrido gradual desde la información y su representación hasta los componentes de un computador, su comunicación y la ejecución de programas.</p>
+    <p class="deck">Un recorrido gradual desde la información y su representación hasta la ejecución de programas, la organización de los datos y la gestión del procesador.</p>
     <div class="short-rule" aria-hidden="true"></div>
   </section>
 
@@ -94,6 +94,23 @@ toc: false
     </div>
   </section>
 
-  <footer class="running-foot"><span>Fundamentos de Informática</span><span>Temas 1, 2, 3 y 4</span></footer>
+  <section class="lesson-section">
+    <h2>Tema 5 · Fundamentos de sistemas operativos</h2>
+    <p>Una consulta espera al disco mientras sigue sonando la música. <strong>¿Cómo reparte el sistema operativo una sola CPU entre varios procesos?</strong></p>
+    <div class="lesson-list" aria-label="Lecciones del Tema 5">
+      <a class="lesson-link" href="teoria/tema5/01-procesos.html"><span class="lesson-number">5.1</span><span class="lesson-title">¿Qué hace el sistema operativo?</span><span class="lesson-arrow" aria-hidden="true">→</span></a>
+      <a class="lesson-link" href="teoria/tema5/02-estados.html"><span class="lesson-number">5.2</span><span class="lesson-title">¿Cuándo puede ejecutarse un proceso?</span><span class="lesson-arrow" aria-hidden="true">→</span></a>
+      <a class="lesson-link" href="teoria/tema5/03-algoritmos.html"><span class="lesson-number">5.3</span><span class="lesson-title">¿Quién recibe la CPU?</span><span class="lesson-arrow" aria-hidden="true">→</span></a>
+      <a class="lesson-link" href="teoria/tema5/04-prestaciones.html"><span class="lesson-number">5.4</span><span class="lesson-title">¿Cuánto tarda un proceso?</span><span class="lesson-arrow" aria-hidden="true">→</span></a>
+      <a class="lesson-link exercise-link" href="teoria/tema5/ejercicios.html"><span class="lesson-number">E</span><span class="lesson-title">Ejercicios</span><span class="lesson-arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="theme-resources" aria-label="Recursos complementarios del Tema 5">
+      <span class="theme-resources-label">RECURSOS DEL TEMA</span>
+      <a href="teoria/tema5/tarjetas.html"><b>Tarjetas de repaso</b><small>24 preguntas y respuestas</small></a>
+      <a href="teoria/tema5/recursos.html"><b>Material complementario</b><small>diapositivas · cronogramas · plantillas</small></a>
+    </div>
+  </section>
+
+  <footer class="running-foot"><span>Fundamentos de Informática</span><span>Temas 1, 2, 3, 4 y 5</span></footer>
 </article>
 ```

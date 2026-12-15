@@ -1,0 +1,19 @@
+```{=html}
+<div class="cpu-lab" data-cpu-lab hidden>
+  <div class="cpu-options">
+    <label>Política <select data-policy></select></label>
+    <output data-time></output>
+  </div>
+  <div class="cpu-plot" role="img"></div>
+  <div class="cpu-ends"></div>
+  <input type="range" min="0" value="0" step="1" aria-label="Instante del cronograma">
+  <div class="cpu-actions">
+    <button type="button" data-action="start">Inicio</button>
+    <button type="button" data-action="back">Anterior</button>
+    <button type="button" data-action="next">Siguiente</button>
+    <button type="button" data-action="cut">70 ms</button>
+    <button type="button" data-action="end">Fin</button>
+  </div>
+  <div class="cpu-report" role="status" aria-atomic="true"></div>
+</div>
+```

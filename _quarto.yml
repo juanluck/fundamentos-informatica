@@ -53,6 +53,13 @@ book:
         - teoria/tema4/ejercicios.qmd
         - teoria/tema4/tarjetas.qmd
         - teoria/tema4/recursos.qmd
+        - teoria/tema5/01-procesos.qmd
+        - teoria/tema5/02-estados.qmd
+        - teoria/tema5/03-algoritmos.qmd
+        - teoria/tema5/04-prestaciones.qmd
+        - teoria/tema5/ejercicios.qmd
+        - teoria/tema5/tarjetas.qmd
+        - teoria/tema5/recursos.qmd
     - part: "PARTE II · PRÁCTICAS"
       chapters:
         - practicas/index.qmd
@@ -72,6 +79,7 @@ format:
       - styles/resources.css
       - styles/tema2.css
       - styles/tema4.css
+      - styles/tema5.css
     include-after-body:
       - assets/navigation.html
     toc: false

@@ -1,0 +1,77 @@
+---
+title: "Recursos · Para volver al material"
+sidebar: false
+page-navigation: false
+toc: false
+---
+
+::::::: {.sheet .tema5-sheet}
+
+:::::: {.running-head}
+Tema 5 · Fundamentos de sistemas operativos
+
+Recursos
+::::::
+
+:::::: {.opening}
+::::: {.kicker}
+TEMA 5 · MATERIAL COMPLEMENTARIO
+:::::
+
+# Para volver al material
+
+::::: {.deck}
+Puedes resolver los dos problemas de examen sobre una cuadrícula en blanco y luego avanzar por el cronograma del libro para comprobar cada decisión.
+:::::
+
+::::: {.short-rule}
+:::::
+::::::
+
+:::::: {.lesson-section}
+## Material de clase
+
+[Descargar las diapositivas originales · 121 páginas](../../assets/media/tema5/tema5-resumen-ejercicios.pdf)
+
+| Páginas del PDF | Lectura en el libro |
+|:--|:--|
+| [1–8](../../assets/media/tema5/tema5-resumen-ejercicios.pdf#page=1) | [5.1 · Funciones del SO, procesos y concurrencia](01-procesos.qmd) |
+| [9–19](../../assets/media/tema5/tema5-resumen-ejercicios.pdf#page=9) y [22](../../assets/media/tema5/tema5-resumen-ejercicios.pdf#page=22) | [5.2 · Planificadores, estados y suspensión](02-estados.qmd) |
+| [20–21](../../assets/media/tema5/tema5-resumen-ejercicios.pdf#page=20) y [24](../../assets/media/tema5/tema5-resumen-ejercicios.pdf#page=24) | [5.3 · Políticas y turnos de CPU](03-algoritmos.qmd) |
+| [25–26](../../assets/media/tema5/tema5-resumen-ejercicios.pdf#page=25) | [5.4 · La mañana de P47](04-prestaciones.qmd#p47) |
+| [28–74](../../assets/media/tema5/tema5-resumen-ejercicios.pdf#page=28) | [Ejercicio 1 · SPN y Round Robin](ejercicios.qmd#examen1) |
+| [75–120](../../assets/media/tema5/tema5-resumen-ejercicios.pdf#page=75) | [Ejercicio 4 · FCFS, prioridades y SPN](ejercicios.qmd#examen4) |
+::::::
+
+:::::: {.lesson-section}
+## Plantillas para los cronogramas {#plantillas}
+
+- [Ejercicio 1 · 20 columnas de 10 ms](../../assets/media/tema5/plantilla-1.csv){download="plantilla-1.csv"}. Para SPN deja vacías las columnas posteriores al final del lote.
+- [Ejercicio 4 · 22 columnas de 5 ms](../../assets/media/tema5/plantilla-4.csv){download="plantilla-4.csv"}. Anota las llegadas en 0, 10, 15 y 40 ms.
+
+Abre el CSV en una hoja de cálculo y utiliza el punto y coma como separador. Duplica la hoja para cada política. El número de cada columna es el instante en que **termina** el intervalo. En el ejercicio 4, la columna 15 corresponde al tramo 10–15 ms.
+
+1. Marca con una X la fila del SO cuando se prepara un turno. Marca después la fila del proceso que ejecuta. Solo puede haber una X por columna ocupada.
+2. Anota en la última columna el instante de fin de cada proceso. Comprueba que sus marcas multiplicadas por la anchura temporal de la columna suman su demanda de CPU.
+3. En los [cronogramas interactivos](ejercicios.qmd#examen1), selecciona la política y avanza con **Siguiente**. Si encuentras una diferencia, retrocede una columna y comprueba quién estaba preparado al tomar la decisión.
+::::::
+
+:::::: {.lesson-section}
+## Para repasar
+
+¿Has contado por error una espera de E/S como tiempo de CPU? Vuelve a [los tramos de P47](04-prestaciones.qmd#p47). Si has elegido un proceso que aún no podía participar, revisa [los estados](02-estados.qmd#estados). Para terminar, utiliza las [24 tarjetas](tarjetas.qmd) o los [ejercicios breves](ejercicios.qmd#procesos).
+::::::
+
+:::::: {.running-foot}
+Fundamentos de Informática
+
+Tema 5 · Recursos
+::::::
+
+:::::::
+
+::: {.lesson-nav}
+[← Anterior](tarjetas.qmd)
+
+[Siguiente →](../../index.qmd)
+:::

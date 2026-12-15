@@ -1,0 +1,24 @@
+¿Qué dos tareas generales realiza el sistema operativo?,Administra los recursos del computador y ofrece servicios a las aplicaciones.
+¿Qué diferencia hay entre un programa y un proceso?,El programa contiene instrucciones. El proceso es una ejecución concreta con estado y recursos propios.
+¿Qué conserva cada hilo de un proceso?,"Su contador de programa, sus registros y su pila. Comparte con los demás hilos el espacio de direcciones del proceso."
+¿Para qué sirve el PCB?,"Permite al SO identificar el proceso y mantener su estado, su contexto y la información necesaria para gestionarlo."
+¿Por qué no basta con guardar el contador de programa?,Para continuar correctamente también hay que restaurar los valores de los registros y el resto del contexto.
+¿Puede haber concurrencia con un solo núcleo?,Sí. Varios procesos avanzan alternando turnos aunque no ejecuten instrucciones a la vez.
+¿Qué diferencia a un bloqueado de un preparado?,El bloqueado espera un suceso. El preparado solo necesita recibir la CPU.
+¿Quién admite trabajos y quién elige al siguiente en usar la CPU?,El planificador a largo plazo admite trabajos. El de corto plazo elige entre los preparados.
+¿Qué gestiona el planificador a medio plazo?,La suspensión y la vuelta a memoria de procesos en el modelo de intercambio.
+¿A qué estado pasa un bloqueado intercambiado cuando termina su E/S?,A preparado intercambiado. Aún debe volver a memoria y recibir la CPU.
+¿En qué se diferencian roll-out y roll-in?,El primero lleva un proceso de memoria a disco. El segundo lo devuelve a memoria.
+¿Qué hace la CPU si el único proceso de usuario se bloquea en monoprogramación?,No puede ejecutar otro proceso de usuario hasta que el único vuelva a estar preparado o termine y se admita otro.
+¿Qué compara FCFS?,El orden de entrada de los procesos en la cola de preparados.
+¿Qué diferencia a SPN de SRTF?,SPN elige la próxima ráfaga más corta sin apropiación. SRTF compara el tiempo restante y puede retirar la CPU.
+¿Se consume siempre el cuántum completo en Round Robin?,No. El turno puede terminar antes si el proceso acaba o se bloquea.
+¿Qué ocurre al agotar el turno si todavía queda trabajo y no hay bloqueo?,En Round Robin el proceso vuelve al final de la cola de preparados.
+¿La llegada de un proceso con mayor prioridad obliga siempre a interrumpir al activo?,Solo si la política de prioridades es apropiativa. En la variante no apropiativa se espera a la siguiente decisión.
+¿Cómo selecciona HRRN al siguiente proceso?,Elige el mayor valor de (espera + servicio estimado) dividido por el servicio estimado.
+¿Cómo calculamos el tiempo en máquina de un proceso?,Restamos el instante de llegada al de finalización.
+¿Qué se suma en el denominador del coeficiente de respuesta?,"Todas las ráfagas de CPU del proceso estudiado. Se excluyen el SO, la E/S y los demás procesos."
+"Un proceso llega en 10 ms y termina en 55 ms. Si utiliza 20 ms de CPU, ¿cuánto vale R?","El tiempo en máquina es 45 ms. El cociente es 45 / 20 = 2,25."
+¿Qué unidades tiene el coeficiente de respuesta?,Ninguna. Hay que expresar ambos tiempos en la misma unidad antes de dividir.
+¿Cuánto suman las cuatro ráfagas de 20 ms de P47 en segundos?,"80 ms, equivalentes a 0,08 s. El resto de su estancia corresponde a esperas y E/S."
+¿Cómo se cuentan los procesos completados hasta el instante 70 ms incluido?,Se cuentan los procesos cuyo final es anterior o igual a 70 ms. Los que aún se están ejecutando no cuentan.
