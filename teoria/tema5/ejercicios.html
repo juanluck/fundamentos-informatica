@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Ejercicios · Ponte a prueba – Fundamentos de Informática</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+
+
+<link rel="stylesheet" href="../../styles/book.css">
+<link rel="stylesheet" href="../../styles/tema1.css">
+<link rel="stylesheet" href="../../styles/exercises.css">
+<link rel="stylesheet" href="../../styles/navigation.css">
+<link rel="stylesheet" href="../../styles/markdown-refactor.css">
+<link rel="stylesheet" href="../../styles/resources.css">
+<link rel="stylesheet" href="../../styles/tema2.css">
+<link rel="stylesheet" href="../../styles/tema4.css">
+<link rel="stylesheet" href="../../styles/tema5.css">
+</head>
+
+<body>
+
+
+<header id="title-block-header">
+<h1 class="title"><span class="chapter-title">Ejercicios · Ponte a prueba</span></h1>
+
+</header>
+
+
+<div class="sheet tema5-sheet">
+<div class="running-head">
+<p>Tema 5 · Fundamentos de sistemas operativos</p>
+<p>Ejercicios</p>
+</div>
+<div class="opening">
+<div class="kicker">
+<p>TEMA 5 · EJERCICIOS</p>
+</div>
+<h1 id="ponte-a-prueba">Ponte a prueba</h1>
+<div class="deck">
+<p>Resuelve primero los dos problemas de examen. Puedes construir cada cronograma paso a paso o trabajar en las <a href="../../teoria/tema5/recursos.html#plantillas">plantillas en blanco</a>. Después encontrarás doce ejercicios breves, tres por lección.</p>
+</div>
+<div class="short-rule">
+
+</div>
+</div>
+<section id="problemas-de-examen" class="lesson-section">
+<h2>Problemas de examen</h2>
+<p>Los números <strong>1 y 4</strong> corresponden al material de clase. Elige la política y pulsa <strong>Siguiente</strong> para avanzar una columna. El azul indica CPU de usuario, el naranja tiempo del SO y el rayado señala los intervalos posteriores al fin de un proceso. La marca vertical indica hasta dónde has avanzado. La lista de espera excluye al proceso elegido en cuanto comienza su despacho.</p>
+<div id="examen1" class="exercise-item">
+<h3 id="ejercicio-1-febrero-de-2009">Ejercicio 1 · Febrero de 2009</h3>
+<p><strong>Enunciado.</strong> Los cuatro procesos llegan en el instante 0. Hay una sola CPU y ninguno realiza E/S. Si necesitamos un orden inicial, usaremos A, B, C, D.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Proceso</th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">C</th>
+<th style="text-align: right;">D</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">CPU (ms)</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">40</td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li>Calcula el coeficiente de respuesta de <strong>B</strong> con SPN no apropiativo. El SO emplea 10 ms antes de iniciar cada proceso, incluido el primero.</li>
+<li>Repite el cálculo con <strong>Round Robin</strong>, cuántum de 10 ms. El SO consume 10 ms antes de <strong>cada turno</strong>.</li>
+<li>¿Cuántos procesos han terminado en los primeros <strong>70 ms</strong> en cada caso?</li>
+</ol>
+<p>Cada columna abarca 10 ms. En el apartado b), antes de avanzar, intenta escribir la cola que quedará al terminar el turno de C.</p>
+<div class="cpu-lab" data-cpu-lab="" hidden="">
+  <div class="cpu-options">
+    <label>Política <select data-policy=""></select></label>
+    <output data-time=""></output>
+  </div>
+  <div class="cpu-plot" role="img"></div>
+  <div class="cpu-ends"></div>
+  <input type="range" min="0" value="0" step="1" aria-label="Instante del cronograma">
+  <div class="cpu-actions">
+    <button type="button" data-action="start">Inicio</button>
+    <button type="button" data-action="back">Anterior</button>
+    <button type="button" data-action="next">Siguiente</button>
+    <button type="button" data-action="cut">70 ms</button>
+    <button type="button" data-action="end">Fin</button>
+  </div>
+  <div class="cpu-report" role="status" aria-atomic="true"></div>
+</div>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p><strong>a) SPN.</strong> Están los cuatro disponibles. Ordenamos por duración y situamos antes de cada proceso un tramo del SO.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Proceso</th>
+<th style="text-align: left;">SO (ms)</th>
+<th style="text-align: left;">CPU (ms)</th>
+<th style="text-align: right;">Fin (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">0–10</td>
+<td style="text-align: left;">10–20</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">20–30</td>
+<td style="text-align: left;">30–50</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">50–60</td>
+<td style="text-align: left;">60–90</td>
+<td style="text-align: right;">90</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">90–100</td>
+<td style="text-align: left;">100–140</td>
+<td style="text-align: right;">140</td>
+</tr>
+</tbody>
+</table>
+<p>B llega en 0 y termina en 50. Su coeficiente es <strong>(50 − 0) / 20 = 2,5</strong>.</p>
+<p><strong>b) Round Robin.</strong> A y B vuelven al final de la cola después del primer turno. C termina en el suyo y no vuelve a entrar. En el instante 60 la cola queda D, A, B.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">SO (ms)</th>
+<th style="text-align: left;">CPU (ms)</th>
+<th style="text-align: left;">Proceso</th>
+<th style="text-align: left;">CPU pendiente de ese proceso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">0–10</td>
+<td style="text-align: left;">10–20</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">20 ms</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">20–30</td>
+<td style="text-align: left;">30–40</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">10 ms</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">40–50</td>
+<td style="text-align: left;">50–60</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">Termina</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">60–70</td>
+<td style="text-align: left;">70–80</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">30 ms</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">80–90</td>
+<td style="text-align: left;">90–100</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">10 ms</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">100–110</td>
+<td style="text-align: left;">110–120</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">Termina</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">120–130</td>
+<td style="text-align: left;">130–140</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">20 ms</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">140–150</td>
+<td style="text-align: left;">150–160</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">Termina</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">160–170</td>
+<td style="text-align: left;">170–180</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">10 ms</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">180–190</td>
+<td style="text-align: left;">190–200</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">Termina</td>
+</tr>
+</tbody>
+</table>
+<p>B consume dos turnos, de 30 a 40 y de 110 a 120 ms. Pasa 120 ms en el sistema, de los que 20 son de CPU propia. Por tanto, <strong>(120 − 0) / 20 = 6</strong>. El último despacho se cobra aunque solo quede D, tal como se ha fijado para este ejercicio.</p>
+<p><strong>c) Corte en 70 ms.</strong> Con SPN han terminado C y B (<strong>dos</strong>). A ya está activo, pero aún no ha acabado. Con RR solo ha terminado C (<strong>uno</strong>). En ese instante el SO acaba de preparar a D.</p>
+<p>Como comprobación, ambos casos suman 100 ms de CPU útil. SPN añade cuatro despachos y RR diez: los finales del lote son 140 y 200 ms.</p>
+</div>
+</details>
+</div>
+<div id="examen4" class="exercise-item">
+<h3 id="ejercicio-4-7-de-febrero-de-2012">Ejercicio 4 · 7 de febrero de 2012</h3>
+<p><strong>Enunciado.</strong> El sistema es <strong>no apropiativo</strong> y el SO emplea 5 ms antes de cada proceso, incluido el primero. El valor <strong>1</strong> indica la mayor prioridad. Calcula el coeficiente de respuesta de <strong>PB</strong> con a) FCFS, b) prioridades y c) SPN.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Proceso</th>
+<th style="text-align: right;">Prioridad</th>
+<th style="text-align: right;">Llegada (ms)</th>
+<th style="text-align: right;">CPU (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">PA</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PB</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PC</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PD</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">30</td>
+</tr>
+</tbody>
+</table>
+<p>Cada columna abarca 5 ms. Detente en 30 ms. ¿Qué candidatos hay realmente? Avanza hasta 40 ms y decide si la llegada de PD puede interrumpir al proceso activo.</p>
+<div class="cpu-lab" data-cpu-lab="" hidden="">
+  <div class="cpu-options">
+    <label>Política <select data-policy=""></select></label>
+    <output data-time=""></output>
+  </div>
+  <div class="cpu-plot" role="img"></div>
+  <div class="cpu-ends"></div>
+  <input type="range" min="0" value="0" step="1" aria-label="Instante del cronograma">
+  <div class="cpu-actions">
+    <button type="button" data-action="start">Inicio</button>
+    <button type="button" data-action="back">Anterior</button>
+    <button type="button" data-action="next">Siguiente</button>
+    <button type="button" data-action="cut">70 ms</button>
+    <button type="button" data-action="end">Fin</button>
+  </div>
+  <div class="cpu-report" role="status" aria-atomic="true"></div>
+</div>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p><strong>Primer tramo común.</strong> En 0 solo ha llegado PA. El SO ocupa 0–5 y PA ejecuta de 5 a 30. Mientras tanto llegan PB y PC. En 30 aún no podemos elegir PD. En cada fila de la tabla hay 5 ms de SO inmediatamente antes de cada intervalo de CPU.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Política</th>
+<th style="text-align: left;">Primer tramo</th>
+<th style="text-align: left;">Segundo</th>
+<th style="text-align: left;">Tercero</th>
+<th style="text-align: left;">Cuarto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">FCFS</td>
+<td style="text-align: left;">PA 5–30</td>
+<td style="text-align: left;">PB 35–55</td>
+<td style="text-align: left;">PC 60–75</td>
+<td style="text-align: left;">PD 80–110</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Prioridades</td>
+<td style="text-align: left;">PA 5–30</td>
+<td style="text-align: left;">PC 35–50</td>
+<td style="text-align: left;">PD 55–85</td>
+<td style="text-align: left;">PB 90–110</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SPN</td>
+<td style="text-align: left;">PA 5–30</td>
+<td style="text-align: left;">PC 35–50</td>
+<td style="text-align: left;">PB 55–75</td>
+<td style="text-align: left;">PD 80–110</td>
+</tr>
+</tbody>
+</table>
+<p><strong>a) FCFS.</strong> PB llegó en 10 y PC en 15. Se elige PB. Cuando llega PD en 40, PB continúa hasta 55. El coeficiente es <strong>(55 − 10) / 20 = 2,25</strong>.</p>
+<p><strong>b) Prioridades.</strong> En 30 gana PC porque 2 tiene preferencia sobre 4. PD llega en 40 con prioridad 1, pero debe esperar hasta 50. Se ejecuta antes que PB. El coeficiente de PB es <strong>(110 − 10) / 20 = 5</strong>.</p>
+<p><strong>c) SPN.</strong> En 30 gana PC porque necesita 15 ms frente a 20. En 50 comparamos los 20 de PB con los 30 de PD. Ahora gana PB. Su coeficiente es <strong>(75 − 10) / 20 = 3,25</strong>.</p>
+<p>En las tres filas se obtienen 90 ms útiles y 20 ms de SO. El fin del lote es el mismo, pero el instante de salida de PB cambia. Recuerda restar sus 10 ms de llegada.</p>
+</div>
+</details>
+</div>
+</section>
+<section id="procesos" class="lesson-section">
+<h2>5.1 · Procesos</h2>
+<div id="p1" class="exercise-item">
+<h3 id="dos-ventanas-y-un-programa">1. Dos ventanas y un programa</h3>
+<p><strong>Enunciado.</strong> El mismo ejecutable se inicia en dos procesos independientes. Uno muestra Madrid y el otro Barcelona. ¿Por qué al cerrar el primero no tiene que terminar también el segundo?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>El fichero contiene las instrucciones. Cada ejecución tiene identidad, contexto y recursos propios. Al cerrar el primer proceso, el SO libera los recursos que le corresponden. El segundo conserva su estado y puede continuar.</p>
+</div>
+</details>
+</div>
+<div id="p2" class="exercise-item">
+<h3 id="la-suma-interrumpida">2. La suma interrumpida</h3>
+<p><strong>Enunciado.</strong> Al detener P1, el contador de programa señala la instrucción siguiente y el registro que acumula una suma contiene 23. P2 deja 80 en el mismo registro físico. ¿Qué valor debe encontrar P1 al volver? ¿Basta con restaurar el contador de programa?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>P1 debe recuperar <strong>23</strong>. El contador indica por dónde seguir, pero no conserva el resultado parcial. Restaurar solo el contador haría que P1 continuase con el valor que dejó P2. El SO debe recuperar también los registros del contexto de P1.</p>
+</div>
+</details>
+</div>
+<div id="p3" class="exercise-item">
+<h3 id="dos-recursos-ocupados">3. Dos recursos ocupados</h3>
+<p><strong>Enunciado.</strong> En un único núcleo, entre 4 y 9 ms P1 espera una transferencia del disco mientras P2 ejecuta instrucciones. ¿Cuánto tiempo de CPU recibe P1 en ese intervalo? ¿Hay dos procesos ejecutando instrucciones en paralelo?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>P1 recibe <strong>0 ms</strong> de CPU en esos 5 ms. Hay concurrencia entre los procesos y solapamiento entre el disco y la CPU, pero solo P2 está ejecutando instrucciones de usuario.</p>
+</div>
+</details>
+</div>
+</section>
+<section id="estados" class="lesson-section">
+<h2>5.2 · Estados y planificación</h2>
+<div id="p4" class="exercise-item">
+<h3 id="una-impresora-ocupada">4. Una impresora ocupada</h3>
+<p><strong>Enunciado.</strong> P1 solicita una impresión y se bloquea. P2 espera en la cola de trabajos, todavía sin admitir. ¿Puede el planificador a corto plazo elegirlo directamente? ¿Qué sucede en monoprogramación?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>Primero debe intervenir la <strong>admisión</strong>. El planificador de CPU solo puede elegir procesos preparados. En la monoprogramación del tema no se admite P2 hasta el fin de P1: durante la espera no hay proceso de usuario que ejecutar.</p>
+</div>
+</details>
+</div>
+<div id="p5" class="exercise-item">
+<h3 id="dos-sucesos-en-distinto-orden">5. Dos sucesos en distinto orden</h3>
+<p><strong>Enunciado.</strong> P1 está bloqueado e intercambiado. Compara los recorridos si primero termina su E/S o si primero se produce el <em>roll-in</em>. ¿En qué momento pasa a activo?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>Si termina la E/S primero, queda preparado intercambiado y, al regresar a memoria, preparado. Si vuelve primero, queda bloqueado en memoria y después preparado al terminar la E/S. En ambos casos solo pasa a <strong>activo</strong> cuando se le asigna la CPU.</p>
+</div>
+</details>
+</div>
+<div id="p6" class="exercise-item">
+<h3 id="un-turno-que-dura-6-ms">6. Un turno que dura 6 ms</h3>
+<p><strong>Enunciado.</strong> Con un cuántum de 20 ms, P1 se bloquea en el instante 6. P2 está preparado. Si el despacho cuesta 2 ms, ¿cuándo puede empezar P2? ¿Ha sufrido P1 una retirada por fin de turno?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>El despacho ocupa de 6 a 8 ms. P2 puede comenzar en <strong>8 ms</strong>. P1 se bloqueó al pedir la E/S, antes de agotar su cuántum. No pasará a preparado hasta que termine la operación.</p>
+</div>
+</details>
+</div>
+</section>
+<section id="algoritmos" class="lesson-section">
+<h2>5.3 · Algoritmos</h2>
+<div id="p7" class="exercise-item">
+<h3 id="lo-que-queda-de-a">7. Lo que queda de A</h3>
+<p><strong>Enunciado.</strong> A necesita 16 ms y comienza en 0. En 12 llega B con una ráfaga de 5 ms. No hay costes ni E/S. ¿Qué hace SRTF? ¿Qué cambiaría si B llegara en 10?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>En 12 a A le quedan 4 ms. Como 4 es menor que 5, termina A en 16 y B en 21. Si B llega en 10, quedan 6 ms de A. B ejecuta de 10 a 15 y A completa sus 6 ms de 15 a 21.</p>
+</div>
+</details>
+</div>
+<div id="p8" class="exercise-item">
+<h3 id="esperar-también-cuenta">8. Esperar también cuenta</h3>
+<p><strong>Enunciado.</strong> X lleva 12 ms esperando y necesita 6 ms. Y lleva 30 ms esperando y necesita 10 ms. ¿Qué elegirían SPN y HRRN?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>SPN compara 6 y 10: elige <strong>X</strong>. HRRN calcula para X el valor (12 + 6) / 6 = 3 y para Y el valor (30 + 10) / 10 = 4. Elige <strong>Y</strong>, cuyo cociente es mayor.</p>
+</div>
+</details>
+</div>
+<div id="p9" class="exercise-item">
+<h3 id="prioridad-de-llegada">9. Prioridad de llegada</h3>
+<p><strong>Enunciado.</strong> A comienza en 0 con prioridad 3 y necesita 12 ms. B llega en 4 con prioridad 1 y necesita 3 ms. El número más bajo tiene preferencia. Sin coste del SO, ¿cuándo termina B en cada variante de prioridades?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>Sin apropiación, A termina en 12 y B en <strong>15 ms</strong>. Con apropiación, B desplaza a A en 4 y termina en <strong>7 ms</strong>. A conserva los 4 ms ya ejecutados y completa los 8 que le quedan entre 7 y 15.</p>
+</div>
+</details>
+</div>
+</section>
+<section id="prestaciones" class="lesson-section">
+<h2>5.4 · Prestaciones</h2>
+<div id="p10" class="exercise-item">
+<h3 id="primera-ejecución-y-fin">10. Primera ejecución y fin</h3>
+<p><strong>Enunciado.</strong> Un proceso llega en 15 ms, empieza a ejecutar en 25 ms, usa la CPU de 25 a 30 y de 50 a 55 ms. ¿Cuánto tarda en empezar? ¿Cuál es su coeficiente de respuesta?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>La demora inicial es 25 − 15 = <strong>10 ms</strong>. El tiempo en máquina es 55 − 15 = 40 ms. Las dos ráfagas suman 10 ms de CPU. Por tanto, <strong>R = 40 / 10 = 4</strong>. Dividir la demora inicial por la CPU respondería a otra pregunta.</p>
+</div>
+</details>
+</div>
+<div id="p11" class="exercise-item">
+<h3 id="el-reloj-de-p47">11. El reloj de P47</h3>
+<p><strong>Enunciado.</strong> Si empezamos a contar la estancia de P47 al salir de la cola de entrada, ¿qué coeficiente obtenemos? Utiliza la <a href="../../teoria/tema5/04-prestaciones.html#p47">tabla de estados</a>.</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>Quitamos 11 172 s a los 11 475,14 s originales. Quedan 195,14 s. Dividimos entre 0,08 s y obtenemos <strong>2 439,25</strong>. Los 80 ms de CPU no cambian. Lo que hemos modificado es el origen del tiempo.</p>
+</div>
+</details>
+</div>
+<div id="p12" class="exercise-item">
+<h3 id="justo-en-el-límite">12. Justo en el límite</h3>
+<p><strong>Enunciado.</strong> En el ejercicio 1, ¿cuántos trabajos han concluido hasta el instante 60 ms incluido con cada política? ¿Cuántos hay en el instante 59?</p>
+<details class="exercise-solution">
+<summary>
+Resolución paso a paso
+</summary>
+<div class="resolution-body">
+<p>Con SPN ya han terminado C en 20 y B en 50: <strong>dos</strong> en ambos cortes. Con Round Robin, C termina justo en 60: hay <strong>uno</strong> en 60 y <strong>ninguno</strong> en 59. Empezar una ráfaga no cuenta como finalizarla.</p>
+</div>
+</details>
+</div>
+<script src="../../assets/cronogramas-tema5.js" defer=""></script>
+</section>
+<div class="running-foot">
+<p>Fundamentos de Informática</p>
+<p>Tema 5 · Ejercicios</p>
+</div>
+</div>
+<div class="lesson-nav">
+<p><a href="../../teoria/tema5/04-prestaciones.html">← Anterior</a></p>
+<p><a href="../../teoria/tema5/tarjetas.html">Siguiente →</a></p>
+</div>
+
+
+<div class="book-navigation" data-book-navigation="">
+  <header class="book-toolbar" aria-label="Navegación principal del libro">
+    <button class="book-menu-button" type="button" data-nav-open="" aria-controls="book-drawer" aria-expanded="false">
+      <span class="menu-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Índice</span>
+    </button>
+    <a class="book-brand" data-book-home="" href="#">Fundamentos de Informática</a>
+    <div class="book-location" aria-label="Ubicación actual">
+      <span data-nav-part="">Teoría</span><i aria-hidden="true">›</i><span data-nav-location="">Tema 1</span>
+    </div>
+    <button class="book-part-button" type="button" data-nav-part-button="" aria-controls="book-drawer" aria-expanded="false">
+      <span class="part-roman" data-nav-part-roman="">I</span>
+      <span data-nav-part-button-label="">Teoría</span>
+      <i aria-hidden="true">⌄</i>
+    </button>
+  </header>
+
+  <div class="book-nav-backdrop" data-nav-backdrop="" hidden=""></div>
+
+  <aside class="book-drawer" id="book-drawer" role="dialog" aria-modal="true" aria-label="Índice del libro" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <span class="drawer-kicker">FUNDAMENTOS DE INFORMÁTICA</span>
+        <strong>Índice del libro</strong>
+      </div>
+      <button class="drawer-close" type="button" data-nav-close="" aria-label="Cerrar índice">×</button>
+    </div>
+
+    <div class="drawer-parts" role="tablist" aria-label="Partes del libro">
+      <button type="button" role="tab" class="drawer-part is-active" data-part-tab="theory" aria-selected="true">
+        <span>I</span><strong>Teoría</strong>
+      </button>
+      <button type="button" role="tab" class="drawer-part" data-part-tab="practice" aria-selected="false">
+        <span>II</span><strong>Prácticas</strong>
+      </button>
+    </div>
+
+    <div class="drawer-scroll">
+      <section class="drawer-panel is-active" data-part-panel="theory" aria-label="Teoría">
+        <p class="drawer-part-label">PARTE I · TEORÍA</p>
+
+        <details class="nav-theme" open="" data-theme="tema1">
+          <summary><span><b>Tema 1</b><small>Introducción a los computadores</small></span><i aria-hidden="true"></i></summary>
+          <nav class="nav-sections" aria-label="Secciones del Tema 1">
+            <a data-book-path="teoria/tema1/01-que-es-computador.html"><span>1.1</span><strong>¿Qué es un computador?</strong></a>
+            <a data-book-path="teoria/tema1/02-representacion.html"><span>1.2</span><strong>¿Cómo representa la información?</strong></a>
+            <a data-book-path="teoria/tema1/03-componentes.html"><span>1.3</span><strong>¿Qué hay dentro de un computador?</strong></a>
+            <a data-book-path="teoria/tema1/04-comunicacion.html"><span>1.4</span><strong>¿Cómo se comunican sus componentes?</strong></a>
+            <a data-book-path="teoria/tema1/05-ejecucion.html"><span>1.5</span><strong>¿Cómo ejecuta un programa?</strong></a>
+            <a data-book-path="teoria/tema1/06-tipos.html"><span>1.6</span><strong>¿Todos los computadores son iguales?</strong></a>
+            <a data-book-path="teoria/tema1/07-software.html"><span>1.7</span><strong>¿Qué papel juega el software?</strong></a>
+            <a data-book-path="teoria/tema1/ejercicios.html"><span>•</span><strong>Ejercicios</strong></a>
+            <a class="nav-resource" data-book-path="teoria/tema1/tarjetas.html"><span>T</span><strong>Tarjetas de repaso</strong></a>
+            <a class="nav-resource" data-book-path="teoria/tema1/recursos.html"><span>+</span><strong>Material complementario</strong></a>
+          </nav>
+        </details>
+
+        <details class="nav-theme" data-theme="tema2">
+          <summary><span><b>Tema 2</b><small>Representación de la información</small></span><i aria-hidden="true"></i></summary>
+          <nav class="nav-sections" aria-label="Secciones del Tema 2">
+            <a data-book-path="teoria/tema2/00-sistemas-numeracion.html"><span>2.0</span><strong>¿Cómo contamos con dos cifras?</strong></a>
+            <a data-book-path="teoria/tema2/01-representacion.html"><span>2.1</span><strong>¿Qué significan estos bits?</strong></a>
+            <a data-book-path="teoria/tema2/02-textos.html"><span>2.2</span><strong>¿Cómo se guarda un texto?</strong></a>
+            <a data-book-path="teoria/tema2/03-sonidos.html"><span>2.3</span><strong>¿Cómo se digitaliza un sonido?</strong></a>
+            <a data-book-path="teoria/tema2/04-imagenes.html"><span>2.4</span><strong>¿Cómo se representa una imagen?</strong></a>
+            <a data-book-path="teoria/tema2/05-video.html"><span>2.5</span><strong>¿Cómo se guarda el movimiento?</strong></a>
+            <a data-book-path="teoria/tema2/06-enteros.html"><span>2.6</span><strong>¿Dónde se guarda el signo?</strong></a>
+            <a data-book-path="teoria/tema2/07-reales.html"><span>2.7</span><strong>¿Cómo se guardan los decimales?</strong></a>
+            <a data-book-path="teoria/tema2/ejercicios.html"><span>E</span><strong>Ejercicios</strong></a>
+            <a data-book-path="teoria/tema2/tarjetas.html"><span>T</span><strong>Tarjetas de repaso</strong></a>
+            <a data-book-path="teoria/tema2/recursos.html"><span>+</span><strong>Material complementario</strong></a>
+          </nav>
+        </details>
+        <details class="nav-theme" data-theme="tema3">
+          <summary><span><b>Tema 3</b><small>Estructura funcional de los ordenadores</small></span><i aria-hidden="true"></i></summary>
+          <nav class="nav-sections" aria-label="Secciones del Tema 3">
+            <a data-book-path="teoria/tema3/01-procesador.html"><span>3.1</span><strong>¿Qué hay dentro del procesador?</strong></a>
+            <a data-book-path="teoria/tema3/02-control.html"><span>3.2</span><strong>¿Quién coordina las operaciones?</strong></a>
+            <a data-book-path="teoria/tema3/03-lenguaje-maquina.html"><span>3.3</span><strong>¿Cómo se lee una instrucción de CODE2?</strong></a>
+            <a data-book-path="teoria/tema3/04-programacion.html"><span>3.4</span><strong>¿Cómo se programa un bucle en CODE2?</strong></a>
+            <a data-book-path="teoria/tema3/05-ejecucion.html"><span>3.5</span><strong>¿Qué ocurre en cada ciclo de reloj?</strong></a>
+            <a data-book-path="teoria/tema3/06-memoria.html"><span>3.6</span><strong>¿Por qué hay varios niveles de memoria?</strong></a>
+            <a data-book-path="teoria/tema3/ejercicios.html"><span>E</span><strong>Ejercicios</strong></a>
+            <a data-book-path="teoria/tema3/tarjetas.html"><span>T</span><strong>Tarjetas de repaso</strong></a>
+            <a data-book-path="teoria/tema3/recursos.html"><span>+</span><strong>Material complementario</strong></a>
+          </nav>
+        </details>
+        <details class="nav-theme" data-theme="tema4">
+          <summary><span><b>Tema 4</b><small>Bases de datos</small></span><i aria-hidden="true"></i></summary>
+          <nav class="nav-sections" aria-label="Secciones del Tema 4">
+            <a data-book-path="teoria/tema4/01-modelos.html"><span>4.1</span><strong>¿Para qué sirve una base de datos?</strong></a>
+            <a data-book-path="teoria/tema4/02-relacionales.html"><span>4.2</span><strong>¿Cómo se relacionan las tablas?</strong></a>
+            <a data-book-path="teoria/tema4/03-sql.html"><span>4.3</span><strong>¿Cómo se trabaja con SQL?</strong></a>
+            <a data-book-path="teoria/tema4/ejercicios.html"><span>E</span><strong>Ejercicios</strong></a>
+            <a data-book-path="teoria/tema4/tarjetas.html"><span>T</span><strong>Tarjetas de repaso</strong></a>
+            <a data-book-path="teoria/tema4/recursos.html"><span>+</span><strong>Material complementario</strong></a>
+          </nav>
+        </details>
+        <details class="nav-theme" data-theme="tema5">
+          <summary><span><b>Tema 5</b><small>Fundamentos de sistemas operativos</small></span><i aria-hidden="true"></i></summary>
+          <nav class="nav-sections" aria-label="Secciones del Tema 5">
+            <a data-book-path="teoria/tema5/01-procesos.html"><span>5.1</span><strong>¿Qué hace el sistema operativo?</strong></a>
+            <a data-book-path="teoria/tema5/02-estados.html"><span>5.2</span><strong>¿Cuándo puede ejecutarse un proceso?</strong></a>
+            <a data-book-path="teoria/tema5/03-algoritmos.html"><span>5.3</span><strong>¿Quién recibe la CPU?</strong></a>
+            <a data-book-path="teoria/tema5/04-prestaciones.html"><span>5.4</span><strong>¿Cuánto tarda un proceso?</strong></a>
+            <a data-book-path="teoria/tema5/ejercicios.html"><span>E</span><strong>Ejercicios</strong></a>
+            <a data-book-path="teoria/tema5/tarjetas.html"><span>T</span><strong>Tarjetas de repaso</strong></a>
+            <a data-book-path="teoria/tema5/recursos.html"><span>+</span><strong>Material complementario</strong></a>
+          </nav>
+        </details>
+      </section>
+
+      <section class="drawer-panel" data-part-panel="practice" aria-label="Prácticas" hidden="">
+        <p class="drawer-part-label">PARTE II · PRÁCTICAS</p>
+        <a class="practice-entry" data-book-path="practicas/index.html"><span>II</span><strong>Portada de prácticas</strong><i aria-hidden="true">→</i></a>
+
+        <details class="nav-theme" open="">
+          <summary><span><b>Tema 1</b><small>Área de prácticas</small></span><i aria-hidden="true"></i></summary>
+          <div class="nav-placeholder">Las prácticas concretas se incorporarán aquí cuando abordemos su estructura pedagógica.</div>
+        </details>
+        <details class="nav-theme nav-theme-future"><summary><span><b>Tema 2</b><small>Estructura preparada</small></span><i aria-hidden="true"></i></summary><p>Preparado para prácticas y secciones internas.</p></details>
+        <details class="nav-theme nav-theme-future"><summary><span><b>Tema 3</b><small>Estructura preparada</small></span><i aria-hidden="true"></i></summary><p>Preparado para prácticas y secciones internas.</p></details>
+        <details class="nav-theme nav-theme-future"><summary><span><b>Tema 4</b><small>Estructura preparada</small></span><i aria-hidden="true"></i></summary><p>Preparado para prácticas y secciones internas.</p></details>
+      </section>
+    </div>
+
+    <div class="drawer-foot">
+      <a data-book-home="" href="#">Portada del libro</a>
+      <span>El menú organiza; la página sigue siendo el libro.</span>
+    </div>
+  </aside>
+
+  <nav class="page-turn-nav" aria-label="Navegación secuencial del libro">
+    <a class="page-turn-link page-turn-prev" data-page-prev="" href="#" hidden="">
+      <span class="page-turn-arrow" aria-hidden="true">←</span>
+      <span class="page-turn-copy"><small>Anterior</small><strong data-page-prev-title=""></strong></span>
+    </a>
+    <a class="page-turn-link page-turn-next" data-page-next="" href="#" hidden="">
+      <span class="page-turn-copy"><small>Siguiente</small><strong data-page-next-title=""></strong></span>
+      <span class="page-turn-arrow" aria-hidden="true">→</span>
+    </a>
+  </nav>
+
+  <script>
+  (() => {
+    const root = document.querySelector('[data-book-navigation]');
+    if (!root || root.dataset.navigationReady === 'true') return;
+    root.dataset.navigationReady = 'true';
+
+    const repoMarker = '/fundamentos-informatica/';
+    const path = window.location.pathname;
+    const markerIndex = path.indexOf(repoMarker);
+    const bookRoot = markerIndex >= 0 ? path.slice(0, markerIndex + repoMarker.length) : '/';
+    const relativePath = markerIndex >= 0
+      ? (path.slice(markerIndex + repoMarker.length) || 'index.html')
+      : (path.replace(/^\/+/, '') || 'index.html');
+    const urlFor = (rel = '') => `${bookRoot}${rel}`;
+
+    const pages = {
+      'index.html': { part: 'Inicio', roman: '•', location: 'Portada', title: 'Portada del libro' },
+      'teoria/tema1/01-que-es-computador.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.1', panel: 'theory', title: '1.1 · ¿Qué es un computador?' },
+      'teoria/tema1/02-representacion.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.2', panel: 'theory', title: '1.2 · ¿Cómo representa la información?' },
+      'teoria/tema1/03-componentes.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.3', panel: 'theory', title: '1.3 · ¿Qué hay dentro de un computador?' },
+      'teoria/tema1/04-comunicacion.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.4', panel: 'theory', title: '1.4 · ¿Cómo se comunican sus componentes?' },
+      'teoria/tema1/05-ejecucion.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.5', panel: 'theory', title: '1.5 · ¿Cómo ejecuta un programa?' },
+      'teoria/tema1/06-tipos.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.6', panel: 'theory', title: '1.6 · ¿Todos los computadores son iguales?' },
+      'teoria/tema1/07-software.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · 1.7', panel: 'theory', title: '1.7 · ¿Qué papel juega el software?' },
+      'teoria/tema1/ejercicios.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · Ejercicios', panel: 'theory', title: 'Ejercicios' },
+      'teoria/tema1/tarjetas.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · Tarjetas', panel: 'theory', title: 'Tarjetas de repaso' },
+      'teoria/tema1/recursos.html': { part: 'Teoría', roman: 'I', location: 'Tema 1 · Recursos', panel: 'theory', title: 'Material complementario' },
+      'teoria/tema2/00-sistemas-numeracion.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.0", "panel": "theory", "title": "2.0 · ¿Cómo contamos con dos cifras?"},
+      'teoria/tema2/01-representacion.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.1", "panel": "theory", "title": "2.1 · ¿Qué significan estos bits?"},
+      'teoria/tema2/02-textos.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.2", "panel": "theory", "title": "2.2 · ¿Cómo se guarda un texto?"},
+      'teoria/tema2/03-sonidos.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.3", "panel": "theory", "title": "2.3 · ¿Cómo se digitaliza un sonido?"},
+      'teoria/tema2/04-imagenes.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.4", "panel": "theory", "title": "2.4 · ¿Cómo se representa una imagen?"},
+      'teoria/tema2/05-video.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.5", "panel": "theory", "title": "2.5 · ¿Cómo se guarda el movimiento?"},
+      'teoria/tema2/06-enteros.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.6", "panel": "theory", "title": "2.6 · ¿Dónde se guarda el signo?"},
+      'teoria/tema2/07-reales.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · 2.7", "panel": "theory", "title": "2.7 · ¿Cómo se guardan los decimales?"},
+      'teoria/tema2/ejercicios.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · Ejercicios", "panel": "theory", "title": "Tema 2 · Ejercicios"},
+      'teoria/tema2/tarjetas.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · Tarjetas de repaso", "panel": "theory", "title": "Tema 2 · Tarjetas de repaso"},
+      'teoria/tema2/recursos.html': {"part": "Teoría", "roman": "I", "location": "Tema 2 · Material complementario", "panel": "theory", "title": "Tema 2 · Material complementario"},
+      'teoria/tema3/01-procesador.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.1", "panel": "theory", "title": "3.1 · ¿Qué hay dentro del procesador?"},
+      'teoria/tema3/02-control.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.2", "panel": "theory", "title": "3.2 · ¿Quién coordina las operaciones?"},
+      'teoria/tema3/03-lenguaje-maquina.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.3", "panel": "theory", "title": "3.3 · ¿Cómo se lee una instrucción de CODE2?"},
+      'teoria/tema3/04-programacion.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.4", "panel": "theory", "title": "3.4 · ¿Cómo se programa un bucle en CODE2?"},
+      'teoria/tema3/05-ejecucion.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.5", "panel": "theory", "title": "3.5 · ¿Qué ocurre en cada ciclo de reloj?"},
+      'teoria/tema3/06-memoria.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · 3.6", "panel": "theory", "title": "3.6 · ¿Por qué hay varios niveles de memoria?"},
+      'teoria/tema3/ejercicios.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · Ejercicios", "panel": "theory", "title": "Tema 3 · Ejercicios"},
+      'teoria/tema3/tarjetas.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · Tarjetas de repaso", "panel": "theory", "title": "Tema 3 · Tarjetas de repaso"},
+      'teoria/tema3/recursos.html': {"part": "Teoría", "roman": "I", "location": "Tema 3 · Material complementario", "panel": "theory", "title": "Tema 3 · Material complementario"},
+      'teoria/tema4/01-modelos.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · 4.1", "panel": "theory", "title": "4.1 · ¿Para qué sirve una base de datos?"},
+      'teoria/tema4/02-relacionales.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · 4.2", "panel": "theory", "title": "4.2 · ¿Cómo se relacionan las tablas?"},
+      'teoria/tema4/03-sql.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · 4.3", "panel": "theory", "title": "4.3 · ¿Cómo se trabaja con SQL?"},
+      'teoria/tema4/ejercicios.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · Ejercicios", "panel": "theory", "title": "Tema 4 · Ejercicios"},
+      'teoria/tema4/tarjetas.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · Tarjetas de repaso", "panel": "theory", "title": "Tema 4 · Tarjetas de repaso"},
+      'teoria/tema4/recursos.html': {"part": "Teoría", "roman": "I", "location": "Tema 4 · Material complementario", "panel": "theory", "title": "Tema 4 · Material complementario"},
+      'teoria/tema5/01-procesos.html': {"part": "Teoría", "roman": "I", "location": "Tema 5 · 5.1", "panel": "theory", "title": "5.1 · ¿Qué hace el sistema operativo?"},
+      'teoria/tema5/02-estados.html': {"part": "Teoría", "roman": "I", "location": "Tema 5 · 5.2", "panel": "theory", "title": "5.2 · ¿Cuándo puede ejecutarse un proceso?"},
+      'teoria/tema5/03-algoritmos.html': {"part": "Teoría", "roman": "I", "location": "Tema 5 · 5.3", "panel": "theory", "title": "5.3 · ¿Quién recibe la CPU?"},
+      'teoria/tema5/04-prestaciones.html': {"part": "Teoría", "roman": "I", "location": "Tema 5 · 5.4", "panel": "theory", "title": "5.4 · ¿Cuánto tarda un proceso?"},
+      'teoria/tema5/ejercicios.html': {"part": "Teoría", "roman": "I", "location": "Tema 5 · Ejercicios", "panel": "theory", "title": "Tema 5 · Ejercicios"},
+      'teoria/tema5/tarjetas.html': {"part": "Teoría", "roman": "I", "location": "Tema 5 · Tarjetas de repaso", "panel": "theory", "title": "Tema 5 · Tarjetas de repaso"},
+      'teoria/tema5/recursos.html': {"part": "Teoría", "roman": "I", "location": "Tema 5 · Material complementario", "panel": "theory", "title": "Tema 5 · Material complementario"},
+      'practicas/index.html': { part: 'Prácticas', roman: 'II', location: 'Portada de prácticas', panel: 'practice', title: 'Parte II · Prácticas' }
+    };
+
+    const readingOrder = [
+      'index.html',
+      'teoria/tema1/01-que-es-computador.html',
+      'teoria/tema1/02-representacion.html',
+      'teoria/tema1/03-componentes.html',
+      'teoria/tema1/04-comunicacion.html',
+      'teoria/tema1/05-ejecucion.html',
+      'teoria/tema1/06-tipos.html',
+      'teoria/tema1/07-software.html',
+      'teoria/tema1/ejercicios.html',
+      'teoria/tema2/00-sistemas-numeracion.html',
+      'teoria/tema2/01-representacion.html',
+      'teoria/tema2/02-textos.html',
+      'teoria/tema2/03-sonidos.html',
+      'teoria/tema2/04-imagenes.html',
+      'teoria/tema2/05-video.html',
+      'teoria/tema2/06-enteros.html',
+      'teoria/tema2/07-reales.html',
+      'teoria/tema2/ejercicios.html',
+      'teoria/tema3/01-procesador.html',
+      'teoria/tema3/02-control.html',
+      'teoria/tema3/03-lenguaje-maquina.html',
+      'teoria/tema3/04-programacion.html',
+      'teoria/tema3/05-ejecucion.html',
+      'teoria/tema3/06-memoria.html',
+      'teoria/tema3/ejercicios.html',
+      'teoria/tema4/01-modelos.html',
+      'teoria/tema4/02-relacionales.html',
+      'teoria/tema4/03-sql.html',
+      'teoria/tema4/ejercicios.html',
+      'teoria/tema5/01-procesos.html',
+      'teoria/tema5/02-estados.html',
+      'teoria/tema5/03-algoritmos.html',
+      'teoria/tema5/04-prestaciones.html',
+      'teoria/tema5/ejercicios.html',
+      'practicas/index.html'
+    ];
+
+    const current = pages[relativePath] || { part: 'Libro', roman: '•', location: 'Fundamentos de Informática', panel: 'theory', title: 'Fundamentos de Informática' };
+    const drawer = root.querySelector('#book-drawer');
+    const backdrop = root.querySelector('[data-nav-backdrop]');
+    const openButtons = root.querySelectorAll('[data-nav-open], [data-nav-part-button]');
+    const menuButton = root.querySelector('[data-nav-open]');
+    const partButton = root.querySelector('[data-nav-part-button]');
+    const closeButton = root.querySelector('[data-nav-close]');
+    const tabs = [...root.querySelectorAll('[data-part-tab]')];
+    const panels = [...root.querySelectorAll('[data-part-panel]')];
+    const prevLink = root.querySelector('[data-page-prev]');
+    const nextLink = root.querySelector('[data-page-next]');
+    let lastFocus = null;
+
+    if (!drawer || !backdrop || !menuButton || !partButton || !closeButton) return;
+
+    root.querySelectorAll('[data-book-home]').forEach((link) => { link.href = urlFor('index.html'); });
+    root.querySelectorAll('[data-book-path]').forEach((link) => {
+      const rel = link.getAttribute('data-book-path');
+      link.href = urlFor(rel);
+      if (rel === relativePath) {
+        link.classList.add('is-current');
+        link.setAttribute('aria-current', 'page');
+        const theme = link.closest('details');
+        if (theme) theme.open = true;
+      }
+    });
+
+    const currentIndex = readingOrder.indexOf(relativePath);
+    const wireTurnLink = (link, targetPath, label, titleTarget) => {
+      if (!link || !targetPath || !pages[targetPath]) {
+        if (link) link.hidden = true;
+        return;
+      }
+      const target = pages[targetPath];
+      link.href = urlFor(targetPath);
+      link.hidden = false;
+      link.setAttribute('aria-label', `${label}: ${target.title}`);
+      link.title = `${label}: ${target.title}`;
+      const titleNode = link.querySelector(titleTarget);
+      if (titleNode) titleNode.textContent = target.title;
+    };
+
+    if (currentIndex >= 0) {
+      wireTurnLink(prevLink, readingOrder[currentIndex - 1], 'Página anterior', '[data-page-prev-title]');
+      wireTurnLink(nextLink, readingOrder[currentIndex + 1], 'Página siguiente', '[data-page-next-title]');
+    }
+
+    const partText = root.querySelector('[data-nav-part]');
+    const locationText = root.querySelector('[data-nav-location]');
+    const partRoman = root.querySelector('[data-nav-part-roman]');
+    const partButtonLabel = root.querySelector('[data-nav-part-button-label]');
+    if (partText) partText.textContent = current.part;
+    if (locationText) locationText.textContent = current.location;
+    if (partRoman) partRoman.textContent = current.roman;
+    if (partButtonLabel) partButtonLabel.textContent = current.part === 'Inicio' ? 'Explorar' : current.part;
+
+    const activatePanel = (name) => {
+      tabs.forEach((tab) => {
+        const active = tab.dataset.partTab === name;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((panel) => {
+        const active = panel.dataset.partPanel === name;
+        panel.classList.toggle('is-active', active);
+        panel.hidden = !active;
+      });
+    };
+
+    activatePanel(current.panel || 'theory');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => activatePanel(tab.dataset.partTab));
+    });
+
+    const setExpanded = (expanded) => {
+      openButtons.forEach((button) => button.setAttribute('aria-expanded', String(expanded)));
+    };
+
+    const openDrawer = (preferredPanel) => {
+      lastFocus = document.activeElement;
+      if (preferredPanel) activatePanel(preferredPanel);
+      drawer.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      if ('inert' in drawer) drawer.inert = false;
+      backdrop.hidden = false;
+      requestAnimationFrame(() => backdrop.classList.add('is-visible'));
+      document.documentElement.classList.add('nav-open');
+      setExpanded(true);
+      closeButton.focus();
+    };
+
+    const closeDrawer = () => {
+      drawer.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      if ('inert' in drawer) drawer.inert = true;
+      backdrop.classList.remove('is-visible');
+      window.setTimeout(() => { backdrop.hidden = true; }, 180);
+      document.documentElement.classList.remove('nav-open');
+      setExpanded(false);
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    };
+
+    if ('inert' in drawer) drawer.inert = true;
+    menuButton.addEventListener('click', () => openDrawer(current.panel || 'theory'));
+    partButton.addEventListener('click', () => openDrawer(current.panel || 'theory'));
+    closeButton.addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    drawer.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return;
+      const focusable = [...drawer.querySelectorAll('a[href], button:not([disabled]), summary')].filter((el) => !el.closest('[hidden]'));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+    });
+  })();
+  </script>
+</div>
+<script src="../../assets/tema2.js"></script>
+
+
+
+
+</body></html>
