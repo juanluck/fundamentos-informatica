@@ -1,0 +1,120 @@
+---
+title: "5.1 · ¿Qué hace el sistema operativo?"
+sidebar: false
+page-navigation: false
+toc: false
+---
+
+::::::: {.sheet .tema5-sheet}
+
+:::::: {.running-head}
+Tema 5 · Fundamentos de sistemas operativos
+
+5.1
+::::::
+
+:::::: {.opening}
+::::: {.kicker}
+LECCIÓN 5.1
+:::::
+
+# ¿Qué hace el sistema operativo?
+
+::::: {.deck}
+Mientras buscas un vuelo, el ordenador sigue reproduciendo música. La consulta necesita leer un archivo y la canción no se interrumpe. Si el computador solo tiene un núcleo, ¿cómo consigue atender las dos tareas?
+:::::
+
+::::: {.short-rule}
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 1. De la consulta al procesador
+
+En el [Tema 4](../tema4/03-sql.qmd#join) enlazamos VUELOS y FLOTA para averiguar cuántos asientos tiene el avión del vuelo 1257. El gestor sabe qué significa la consulta y qué tablas debe relacionar. Para leerlas necesita acceder al archivo que contiene la base de datos. ¿Tiene que saber cómo se controla cada modelo de disco?
+
+El **sistema operativo** (SO) es el conjunto de programas que administra los recursos del computador y ofrece servicios a las aplicaciones. Una aplicación solicita, por ejemplo, la lectura de un archivo mediante una **llamada al sistema**. El SO comprueba si puede efectuarla y se ocupa de acceder al dispositivo si los datos no están ya en memoria.
+
+Podemos seguir la consulta por los niveles que hemos recorrido en la asignatura:
+
+| Nivel | ¿Qué vemos en el ejemplo? |
+|:--|:--|
+| Usuario y aplicaciones | Pedimos el número de asientos. El gestor interpreta la sentencia SQL. |
+| Máquina operativa | El SO, por ejemplo Linux, ofrece archivos, memoria y tiempo de procesador. |
+| Máquina convencional | La CPU ejecuta instrucciones de máquina. CODE2 nos sirvió para estudiar este nivel. |
+| Micromáquina | La unidad de control coordina transferencias entre registros y operaciones de la ALU. |
+| Lógica digital y dispositivos | Los circuitos almacenan y transforman los bits que representan los datos. |
+
+La respuesta «150 asientos» tiene sentido para el viajero. Para la CPU, obtenerla ha supuesto ejecutar instrucciones. El SO interviene entre ambos niveles, pero no interpreta el significado de la consulta SQL.
+::::::
+
+:::::: {.lesson-section}
+## 2. Cuatro recursos, una misma lectura
+
+Al abrir la base de datos entran en juego las cuatro funciones principales que estudiaremos.
+
+| Gestión | Decisión que corresponde al sistema operativo |
+|:--|:--|
+| Procesador | ¿Qué proceso usará la CPU mientras llega la información del disco? |
+| Memoria | ¿En qué zona se depositarán los datos? ¿Cómo se evita que otro proceso sobrescriba esa zona sin permiso? |
+| Entrada/salida (E/S) | ¿Cómo se ordenan las peticiones y se comunica la lectura al controlador del dispositivo? |
+| Archivos | ¿Dónde está el fichero dentro del directorio? ¿Tenemos permiso para leerlo? |
+
+La gestión de archivos da un nombre y una organización a la información. La de E/S permite efectuar la transferencia. A partir de aquí nos centraremos en la **gestión del procesador**.
+::::::
+
+:::::: {.lesson-section}
+## 3. Programa y proceso {#proceso}
+
+Supón que abres dos instancias del programa de consulta en procesos independientes. En uno buscas los vuelos a Madrid; en el otro, los de Barcelona. Ambos ejecutan el mismo código, aunque cada uno conserva su búsqueda y puede encontrarse en una instrucción distinta.
+
+El **programa** es el conjunto de instrucciones almacenado. Un **proceso** es una instancia del programa en ejecución, con su estado, su espacio de direcciones y los recursos que tiene asignados. Sigue existiendo mientras espera una lectura, aunque en ese instante no ejecute ninguna instrucción.
+
+![Dos procesos pueden compartir el código de un programa y conservar estados distintos.](../../assets/figures/tema5/procesos.svg){fig-alt="Un mismo programa da lugar a P1, que consulta Madrid y espera una lectura, y a P2, que consulta Barcelona y utiliza la CPU."}
+
+Un proceso puede tener varios **hilos de ejecución**. Los hilos de un mismo proceso comparten su espacio de direcciones, pero cada uno necesita su propio contador de programa, registros y pila. En los problemas del tema supondremos un hilo por proceso y una sola CPU, salvo indicación expresa.
+::::::
+
+:::::: {.lesson-section}
+## 4. ¿Cómo se reanuda una tarea? {#contexto}
+
+Recuerda el [ciclo de instrucción de CODE2](../tema3/05-ejecucion.qmd). Si paramos una suma a mitad de un bucle, necesitamos saber qué instrucción toca ejecutar, cuánto llevamos sumado y en qué posición de la tabla estamos. Volver al principio del programa perdería el trabajo ya hecho.
+
+El SO mantiene para cada proceso un **bloque de control de proceso** (PCB, *Process Control Block*). Contiene su identificador, estado e información de planificación, y permite localizar el contexto guardado, la memoria y los recursos que utiliza.
+
+Supongamos que el proceso P1 necesita esperar al disco y P2 puede seguir trabajando. Al cambiar de contexto ocurre lo siguiente:
+
+1. El SO guarda el estado necesario para reanudar P1: contador de programa, registros, indicadores y puntero de pila, entre otros.
+2. Anota que P1 espera la lectura. El planificador elige P2 entre los procesos preparados.
+3. El despachador restaura el contexto de P2 y le cede la CPU. Cuando vuelva a ejecutarse P1, recuperará **sus propios valores**.
+
+El **cambio de contexto** consume tiempo de procesador. Durante ese intervalo la CPU trabaja para el SO y ninguno de los dos procesos de usuario avanza.
+::::::
+
+:::::: {.lesson-section}
+## 5. Concurrencia y paralelismo
+
+En un único núcleo, P1 y P2 pueden progresar durante el mismo intervalo de tiempo alternando sus turnos. Hablamos de **concurrencia**. Si dos núcleos ejecutan al mismo tiempo instrucciones de P1 y de P2, hay además **paralelismo**.
+
+Incluso con un único núcleo, el disco puede transferir datos mientras la CPU ejecuta otro proceso. Hay dos recursos distintos trabajando. Al completar la lectura, el dispositivo puede avisar al procesador mediante una interrupción.
+
+::: {.rule-band}
+**Vuelve a la pregunta inicial.** Mientras la consulta espera al disco, el reproductor puede preparar más audio. Cuando llegan los datos, ¿recupera la consulta la CPU de inmediato? Para responder hay que distinguir estar preparado de estar activo.
+:::
+
+[Estudia los estados de un proceso](02-estados.qmd#estados) o [prueba a reconstruir un contexto](ejercicios.qmd#procesos).
+::::::
+
+:::::: {.running-foot}
+Fundamentos de Informática
+
+Tema 5 · 5.1
+::::::
+
+:::::::
+
+::: {.lesson-nav}
+[← Anterior](../tema4/ejercicios.qmd)
+
+[Siguiente →](02-estados.qmd)
+:::

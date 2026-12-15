@@ -1,0 +1,49 @@
+.tema5-sheet [id] { scroll-margin-top: 72px }
+.cpu-lab {
+  margin: 20px 0 6px;
+  scroll-margin-block: 72px;
+  padding: clamp(8px,2vw,16px);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 15px;
+}
+.cpu-options,.cpu-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap }
+.cpu-options { justify-content: space-between }
+.cpu-options output { color: var(--accent-text); font-weight: bold; font-variant-numeric: tabular-nums }
+.cpu-lab button,.cpu-lab select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+.cpu-lab button[data-action="next"] { background: var(--ink); color: var(--paper) }
+.cpu-lab button:disabled { opacity: .48; cursor: default }
+.cpu-lab input { display: block; width: 100%; margin: 6px 0 12px; accent-color: var(--accent-text) }
+.cpu-plot {
+  display: grid;
+  grid-template-columns: 26px repeat(var(--slots), minmax(0,1fr));
+  grid-auto-rows: 24px;
+  gap: 1px;
+  font: bold 13px/24px sans-serif;
+  margin: 18px 6px 4px 0;
+}
+.cpu-slot { background: #e4e0d9 }
+.cpu-slot.active { background: #23465d }
+.cpu-slot.system { background: #bc481e }
+.cpu-slot.edge { border-right: 2px solid #c74718 }
+.cpu-slot.system.edge { border-color: var(--ink) }
+.cpu-slot.done { background: repeating-linear-gradient(135deg, transparent 0 3px,#d2cec7 3px 4px) }
+.cpu-tick { font-size: 11px; font-weight: normal; text-align: right; transform: translateX(6px) }
+.cpu-ends { font-variant-numeric: tabular-nums; font-size: 14px }
+.cpu-report { margin-top: 12px; min-height: 6em; line-height: 1.4; white-space: pre-line }
+@media (max-width: 470px) {
+  .cpu-lab button,.cpu-lab select { padding: 7px 5px; font-size: 13px }
+  .cpu-actions { gap: 4px }
+  .cpu-plot { grid-template-columns: 21px repeat(var(--slots),minmax(0,1fr)); font-size: 11px }
+  .cpu-tick { font-size: 10px }
+  .tema5-sheet .table-scroll table { min-width: 0 }
+}
+@media print { .cpu-lab { display: none } }

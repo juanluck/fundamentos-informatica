@@ -86,5 +86,5 @@ Tema 4 · Recursos
 ::: {.lesson-nav}
 [← Anterior](tarjetas.qmd)
 
-[Siguiente →](../../index.qmd)
+[Siguiente →](../tema5/01-procesos.qmd)
 :::

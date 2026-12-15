@@ -1,0 +1,139 @@
+---
+title: "5.3 · ¿Quién recibe la CPU?"
+sidebar: false
+page-navigation: false
+toc: false
+---
+
+::::::: {.sheet .tema5-sheet}
+
+:::::: {.running-head}
+Tema 5 · Fundamentos de sistemas operativos
+
+5.3
+::::::
+
+:::::: {.opening}
+::::: {.kicker}
+LECCIÓN 5.3
+:::::
+
+# ¿Quién recibe la CPU?
+
+::::: {.deck}
+La CPU queda libre. Un proceso lleva más tiempo esperando, otro tiene mayor prioridad y un tercero acabaría antes. Los tres están preparados. ¿Qué información usa el planificador para elegir?
+:::::
+
+::::: {.short-rule}
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 1. Una decisión, tres resultados {#eleccion}
+
+Vamos a situarnos en el instante 50 ms de un ejemplo. Hasta ahora la CPU ha estado ocupada con otro trabajo. Los tres procesos de la tabla tienen pendiente una única **ráfaga de CPU**, es decir, un tramo de ejecución sin bloqueos. El número 1 indica la prioridad más alta.
+
+| Proceso | Llegada (ms) | CPU (ms) | Prioridad |
+|:--|--:|--:|--:|
+| A | 0 | 30 | 3 |
+| B | 10 | 20 | 1 |
+| C | 45 | 10 | 2 |
+
+- **FCFS** (*First Come, First Served*) elige A. Fue el primero en entrar en la cola de preparados. Que su ráfaga sea larga no cambia la decisión.
+- **SPN** (*Shortest Process Next*), también llamado **SJF** (*Shortest Job First*) en este modelo, elige C. Su próxima ráfaga es la más corta. En un ejercicio conocemos la duración; en un sistema real normalmente hay que estimarla.
+- **Prioridades** elige B. Hay que leer siempre la convención del enunciado: aquí 1 tiene preferencia sobre 2 y 3.
+
+En las tres variantes no apropiativas, una vez elegido el proceso, una llegada posterior no altera la ráfaga en curso. Las prioridades también admiten una variante apropiativa.
+::::::
+
+:::::: {.lesson-section}
+## 2. ¿Cuánto queda por ejecutar? {#srtf}
+
+Ahora A llega solo en el instante 0 y necesita 30 ms. En el instante 10 llega B, que necesita 8 ms. No hay E/S ni coste del SO.
+
+Con SPN, A era la única opción cuando se tomó la decisión. Termina en 30 ms y B se ejecuta de 30 a 38 ms.
+
+Con **SRTF** (*Shortest Remaining Time First*), al llegar B comparamos sus 8 ms con los **20 ms que le quedan** a A. B recibe la CPU de 10 a 18 ms. A reanuda el cálculo y termina en 38 ms.
+
+| Política | Fin de A | Fin de B | Fin del conjunto |
+|:--|--:|--:|--:|
+| SPN | 30 ms | 38 ms | 38 ms |
+| SRTF | 38 ms | 18 ms | 38 ms |
+
+¿Y si B necesitara 25 ms? Su ráfaga sería más corta que la duración original de A, pero más larga que los 20 ms pendientes. SRTF mantendría A en la CPU.
+::::::
+
+:::::: {.lesson-section}
+## 3. Turno rotatorio o Round Robin {#rr}
+
+En **Round Robin** (RR) el planificador toma el primer proceso de la cola y le concede un **cuántum** $T$. Un temporizador permite al SO recuperar el control cuando se agota el turno. Si el proceso aún necesita CPU y sigue preparado, vuelve al final de la cola.
+
+Un cuántum de 20 ms es un máximo. Si P1 solicita una lectura bloqueante tras 6 ms, P2 puede recibir la CPU en cuanto el SO complete el cambio. Los 14 ms que no consumió P1 no obligan a mantener ociosa la CPU.
+
+Volvamos al ejemplo de clase con cuatro procesos. En la primera vuelta reciben la CPU P1, P2, P3 y P4. En la segunda, P1 y P2 se bloquean al solicitar E/S en periféricos distintos. ¿Quién participa en la tercera vuelta?
+
+![Ejemplo de turnos rotatorios. Cada franja de SO precede a la ejecución de un proceso. Las operaciones de E/S pueden solaparse con el trabajo de la CPU.](../../assets/figures/tema5/turnos.svg){fig-alt="Tras una vuelta completa, P1 y P2 se bloquean en su segundo turno. Mientras los dos periféricos trabajan, P3 y P4 vuelven a alternarse en la CPU."}
+
+Mientras duren las dos operaciones, solo P3 y P4 se reparten la CPU. Cuando acabe una lectura, el proceso correspondiente se incorporará a la cola. En el [ejercicio 1](ejercicios.qmd#examen1) podrás seguir cómo cambia esa cola al terminar cada turno.
+
+Un cuántum muy grande permite que muchos procesos acaben en su primer turno y aproxima RR a FCFS. Uno muy pequeño reparte antes la CPU, pero aumenta la frecuencia de los cambios. Si un turno útil dura 10 ms y prepararlo cuesta otros 10 ms, solo la mitad de esos 20 ms se dedica al proceso.
+::::::
+
+:::::: {.lesson-section}
+## 4. ¿Cómo cuenta el tiempo de espera? {#hrrn}
+
+Si siempre se elige el trabajo más corto y siguen llegando trabajos breves, el largo puede esperar indefinidamente. A este problema lo llamamos **inanición**. También puede ocurrir con prioridades fijas.
+
+**HRRN** (*Highest Response Ratio Next*) considera tanto la espera acumulada $W$ como el servicio estimado $S$ de cada candidato. Al quedar libre la CPU se calcula:
+
+$$
+H = \frac{W+S}{S} = 1+\frac{W}{S}.
+$$
+
+Se elige el mayor cociente. HRRN es no apropiativo. Cuando haya que elegir otra vez se recalcularán los cocientes de quienes sigan esperando.
+
+Retoma los tres procesos del instante 50. Como ninguno ha empezado, su espera es 50 menos su llegada.
+
+| Proceso | Espera (ms) | Servicio (ms) | Cociente |
+|:--|--:|--:|--:|
+| A | 50 | 30 | 80/30 ≈ 2,67 |
+| B | 40 | 20 | 60/20 = 3 |
+| C | 5 | 10 | 15/10 = 1,5 |
+
+Gana **B**. C tiene la ráfaga más breve, pero acaba de llegar. Si no hay coste de despacho, cuando B termine en 70 ms, A tendrá un cociente de 100/30 y C de 35/10. Ahora se elige C.
+
+::: {.rule-band}
+**¿Cuándo se calcula el cociente?** HRRN utiliza una estimación antes de asignar la CPU. El coeficiente de respuesta de los problemas de examen se obtiene después, con los tiempos reales de llegada y finalización.
+:::
+::::::
+
+:::::: {.lesson-section}
+## 5. Qué mirar en cada enunciado
+
+| Política | Criterio entre preparados | ¿Puede retirar la CPU? |
+|:--|:--|:--|
+| FCFS | Orden de entrada en la cola | No |
+| SPN o SJF | Menor próxima ráfaga | No |
+| SRTF | Menor tiempo pendiente | Sí |
+| Prioridades | Mayor preferencia | Depende de la variante |
+| Round Robin | Cabecera de la cola rotatoria | Sí, al vencer el turno |
+| HRRN | Mayor relación entre espera más servicio y servicio | No |
+
+En caso de empate usaremos el orden de entrada en la cola, salvo que el enunciado indique otro criterio. Nunca se elige un proceso que aún no ha llegado.
+
+[Practica la elección del siguiente proceso](ejercicios.qmd#algoritmos) o [aprende a medir el resultado](04-prestaciones.qmd).
+::::::
+
+:::::: {.running-foot}
+Fundamentos de Informática
+
+Tema 5 · 5.3
+::::::
+
+:::::::
+
+::: {.lesson-nav}
+[← Anterior](02-estados.qmd)
+
+[Siguiente →](04-prestaciones.qmd)
+:::

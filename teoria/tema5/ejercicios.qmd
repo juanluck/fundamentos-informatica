@@ -1,0 +1,344 @@
+---
+title: "Ejercicios · Ponte a prueba"
+sidebar: false
+page-navigation: false
+toc: false
+---
+
+::::::: {.sheet .tema5-sheet}
+
+:::::: {.running-head}
+Tema 5 · Fundamentos de sistemas operativos
+
+Ejercicios
+::::::
+
+:::::: {.opening}
+::::: {.kicker}
+TEMA 5 · EJERCICIOS
+:::::
+
+# Ponte a prueba
+
+::::: {.deck}
+Resuelve primero los dos problemas de examen. Puedes construir cada cronograma paso a paso o trabajar en las [plantillas en blanco](recursos.qmd#plantillas). Después encontrarás doce ejercicios breves, tres por lección.
+:::::
+
+::::: {.short-rule}
+:::::
+::::::
+
+:::::: {.lesson-section}
+## Problemas de examen
+
+Los números **1 y 4** corresponden al material de clase. Elige la política y pulsa **Siguiente** para avanzar una columna. El azul indica CPU de usuario, el naranja tiempo del SO y el rayado señala los intervalos posteriores al fin de un proceso. La marca vertical indica hasta dónde has avanzado. La lista de espera excluye al proceso elegido en cuanto comienza su despacho.
+
+::::: {.exercise-item #examen1}
+### Ejercicio 1 · Febrero de 2009
+
+**Enunciado.** Los cuatro procesos llegan en el instante 0. Hay una sola CPU y ninguno realiza E/S. Si necesitamos un orden inicial, usaremos A, B, C, D.
+
+| Proceso | A | B | C | D |
+|:--|--:|--:|--:|--:|
+| CPU (ms) | 30 | 20 | 10 | 40 |
+
+a) Calcula el coeficiente de respuesta de **B** con SPN no apropiativo. El SO emplea 10 ms antes de iniciar cada proceso, incluido el primero.
+b) Repite el cálculo con **Round Robin**, cuántum de 10 ms. El SO consume 10 ms antes de **cada turno**.
+c) ¿Cuántos procesos han terminado en los primeros **70 ms** en cada caso?
+
+Cada columna abarca 10 ms. En el apartado b), antes de avanzar, intenta escribir la cola que quedará al terminar el turno de C.
+
+{{< include ../../components/tema5/_cronograma.qmd >}}
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+**a) SPN.** Están los cuatro disponibles. Ordenamos por duración y situamos antes de cada proceso un tramo del SO.
+
+| Proceso | SO (ms) | CPU (ms) | Fin (ms) |
+|:--|:--|:--|--:|
+| C | 0–10 | 10–20 | 20 |
+| B | 20–30 | 30–50 | 50 |
+| A | 50–60 | 60–90 | 90 |
+| D | 90–100 | 100–140 | 140 |
+
+B llega en 0 y termina en 50. Su coeficiente es **(50 − 0) / 20 = 2,5**.
+
+**b) Round Robin.** A y B vuelven al final de la cola después del primer turno. C termina en el suyo y no vuelve a entrar. En el instante 60 la cola queda D, A, B.
+
+| SO (ms) | CPU (ms) | Proceso | CPU pendiente de ese proceso |
+|:--|:--|:--|:--|
+| 0–10 | 10–20 | A | 20 ms |
+| 20–30 | 30–40 | B | 10 ms |
+| 40–50 | 50–60 | C | Termina |
+| 60–70 | 70–80 | D | 30 ms |
+| 80–90 | 90–100 | A | 10 ms |
+| 100–110 | 110–120 | B | Termina |
+| 120–130 | 130–140 | D | 20 ms |
+| 140–150 | 150–160 | A | Termina |
+| 160–170 | 170–180 | D | 10 ms |
+| 180–190 | 190–200 | D | Termina |
+
+B consume dos turnos, de 30 a 40 y de 110 a 120 ms. Pasa 120 ms en el sistema, de los que 20 son de CPU propia. Por tanto, **(120 − 0) / 20 = 6**. El último despacho se cobra aunque solo quede D, tal como se ha fijado para este ejercicio.
+
+**c) Corte en 70 ms.** Con SPN han terminado C y B (**dos**). A ya está activo, pero aún no ha acabado. Con RR solo ha terminado C (**uno**). En ese instante el SO acaba de preparar a D.
+
+Como comprobación, ambos casos suman 100 ms de CPU útil. SPN añade cuatro despachos y RR diez: los finales del lote son 140 y 200 ms.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item #examen4}
+### Ejercicio 4 · 7 de febrero de 2012
+
+**Enunciado.** El sistema es **no apropiativo** y el SO emplea 5 ms antes de cada proceso, incluido el primero. El valor **1** indica la mayor prioridad. Calcula el coeficiente de respuesta de **PB** con a) FCFS, b) prioridades y c) SPN.
+
+| Proceso | Prioridad | Llegada (ms) | CPU (ms) |
+|:--|--:|--:|--:|
+| PA | 3 | 0 | 25 |
+| PB | 4 | 10 | 20 |
+| PC | 2 | 15 | 15 |
+| PD | 1 | 40 | 30 |
+
+Cada columna abarca 5 ms. Detente en 30 ms. ¿Qué candidatos hay realmente? Avanza hasta 40 ms y decide si la llegada de PD puede interrumpir al proceso activo.
+
+{{< include ../../components/tema5/_cronograma.qmd >}}
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+**Primer tramo común.** En 0 solo ha llegado PA. El SO ocupa 0–5 y PA ejecuta de 5 a 30. Mientras tanto llegan PB y PC. En 30 aún no podemos elegir PD. En cada fila de la tabla hay 5 ms de SO inmediatamente antes de cada intervalo de CPU.
+
+| Política | Primer tramo | Segundo | Tercero | Cuarto |
+|:--|:--|:--|:--|:--|
+| FCFS | PA 5–30 | PB 35–55 | PC 60–75 | PD 80–110 |
+| Prioridades | PA 5–30 | PC 35–50 | PD 55–85 | PB 90–110 |
+| SPN | PA 5–30 | PC 35–50 | PB 55–75 | PD 80–110 |
+
+**a) FCFS.** PB llegó en 10 y PC en 15. Se elige PB. Cuando llega PD en 40, PB continúa hasta 55. El coeficiente es **(55 − 10) / 20 = 2,25**.
+
+**b) Prioridades.** En 30 gana PC porque 2 tiene preferencia sobre 4. PD llega en 40 con prioridad 1, pero debe esperar hasta 50. Se ejecuta antes que PB. El coeficiente de PB es **(110 − 10) / 20 = 5**.
+
+**c) SPN.** En 30 gana PC porque necesita 15 ms frente a 20. En 50 comparamos los 20 de PB con los 30 de PD. Ahora gana PB. Su coeficiente es **(75 − 10) / 20 = 3,25**.
+
+En las tres filas se obtienen 90 ms útiles y 20 ms de SO. El fin del lote es el mismo, pero el instante de salida de PB cambia. Recuerda restar sus 10 ms de llegada.
+::::
+
+</details>
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 5.1 · Procesos {#procesos}
+
+::::: {.exercise-item #p1}
+### 1. Dos ventanas y un programa
+
+**Enunciado.** El mismo ejecutable se inicia en dos procesos independientes. Uno muestra Madrid y el otro Barcelona. ¿Por qué al cerrar el primero no tiene que terminar también el segundo?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+El fichero contiene las instrucciones. Cada ejecución tiene identidad, contexto y recursos propios. Al cerrar el primer proceso, el SO libera los recursos que le corresponden. El segundo conserva su estado y puede continuar.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item #p2}
+### 2. La suma interrumpida
+
+**Enunciado.** Al detener P1, el contador de programa señala la instrucción siguiente y el registro que acumula una suma contiene 23. P2 deja 80 en el mismo registro físico. ¿Qué valor debe encontrar P1 al volver? ¿Basta con restaurar el contador de programa?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+P1 debe recuperar **23**. El contador indica por dónde seguir, pero no conserva el resultado parcial. Restaurar solo el contador haría que P1 continuase con el valor que dejó P2. El SO debe recuperar también los registros del contexto de P1.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item #p3}
+### 3. Dos recursos ocupados
+
+**Enunciado.** En un único núcleo, entre 4 y 9 ms P1 espera una transferencia del disco mientras P2 ejecuta instrucciones. ¿Cuánto tiempo de CPU recibe P1 en ese intervalo? ¿Hay dos procesos ejecutando instrucciones en paralelo?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+P1 recibe **0 ms** de CPU en esos 5 ms. Hay concurrencia entre los procesos y solapamiento entre el disco y la CPU, pero solo P2 está ejecutando instrucciones de usuario.
+::::
+
+</details>
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 5.2 · Estados y planificación {#estados}
+
+::::: {.exercise-item #p4}
+### 4. Una impresora ocupada
+
+**Enunciado.** P1 solicita una impresión y se bloquea. P2 espera en la cola de trabajos, todavía sin admitir. ¿Puede el planificador a corto plazo elegirlo directamente? ¿Qué sucede en monoprogramación?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+Primero debe intervenir la **admisión**. El planificador de CPU solo puede elegir procesos preparados. En la monoprogramación del tema no se admite P2 hasta el fin de P1: durante la espera no hay proceso de usuario que ejecutar.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item #p5}
+### 5. Dos sucesos en distinto orden
+
+**Enunciado.** P1 está bloqueado e intercambiado. Compara los recorridos si primero termina su E/S o si primero se produce el *roll-in*. ¿En qué momento pasa a activo?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+Si termina la E/S primero, queda preparado intercambiado y, al regresar a memoria, preparado. Si vuelve primero, queda bloqueado en memoria y después preparado al terminar la E/S. En ambos casos solo pasa a **activo** cuando se le asigna la CPU.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item #p6}
+### 6. Un turno que dura 6 ms
+
+**Enunciado.** Con un cuántum de 20 ms, P1 se bloquea en el instante 6. P2 está preparado. Si el despacho cuesta 2 ms, ¿cuándo puede empezar P2? ¿Ha sufrido P1 una retirada por fin de turno?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+El despacho ocupa de 6 a 8 ms. P2 puede comenzar en **8 ms**. P1 se bloqueó al pedir la E/S, antes de agotar su cuántum. No pasará a preparado hasta que termine la operación.
+::::
+
+</details>
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 5.3 · Algoritmos {#algoritmos}
+
+::::: {.exercise-item #p7}
+### 7. Lo que queda de A
+
+**Enunciado.** A necesita 16 ms y comienza en 0. En 12 llega B con una ráfaga de 5 ms. No hay costes ni E/S. ¿Qué hace SRTF? ¿Qué cambiaría si B llegara en 10?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+En 12 a A le quedan 4 ms. Como 4 es menor que 5, termina A en 16 y B en 21. Si B llega en 10, quedan 6 ms de A. B ejecuta de 10 a 15 y A completa sus 6 ms de 15 a 21.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item #p8}
+### 8. Esperar también cuenta
+
+**Enunciado.** X lleva 12 ms esperando y necesita 6 ms. Y lleva 30 ms esperando y necesita 10 ms. ¿Qué elegirían SPN y HRRN?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+SPN compara 6 y 10: elige **X**. HRRN calcula para X el valor (12 + 6) / 6 = 3 y para Y el valor (30 + 10) / 10 = 4. Elige **Y**, cuyo cociente es mayor.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item #p9}
+### 9. Prioridad de llegada
+
+**Enunciado.** A comienza en 0 con prioridad 3 y necesita 12 ms. B llega en 4 con prioridad 1 y necesita 3 ms. El número más bajo tiene preferencia. Sin coste del SO, ¿cuándo termina B en cada variante de prioridades?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+Sin apropiación, A termina en 12 y B en **15 ms**. Con apropiación, B desplaza a A en 4 y termina en **7 ms**. A conserva los 4 ms ya ejecutados y completa los 8 que le quedan entre 7 y 15.
+::::
+
+</details>
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 5.4 · Prestaciones {#prestaciones}
+
+::::: {.exercise-item #p10}
+### 10. Primera ejecución y fin
+
+**Enunciado.** Un proceso llega en 15 ms, empieza a ejecutar en 25 ms, usa la CPU de 25 a 30 y de 50 a 55 ms. ¿Cuánto tarda en empezar? ¿Cuál es su coeficiente de respuesta?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+La demora inicial es 25 − 15 = **10 ms**. El tiempo en máquina es 55 − 15 = 40 ms. Las dos ráfagas suman 10 ms de CPU. Por tanto, **R = 40 / 10 = 4**. Dividir la demora inicial por la CPU respondería a otra pregunta.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item #p11}
+### 11. El reloj de P47
+
+**Enunciado.** Si empezamos a contar la estancia de P47 al salir de la cola de entrada, ¿qué coeficiente obtenemos? Utiliza la [tabla de estados](04-prestaciones.qmd#p47).
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+Quitamos 11 172 s a los 11 475,14 s originales. Quedan 195,14 s. Dividimos entre 0,08 s y obtenemos **2 439,25**. Los 80 ms de CPU no cambian. Lo que hemos modificado es el origen del tiempo.
+::::
+
+</details>
+:::::
+
+::::: {.exercise-item #p12}
+### 12. Justo en el límite
+
+**Enunciado.** En el ejercicio 1, ¿cuántos trabajos han concluido hasta el instante 60 ms incluido con cada política? ¿Cuántos hay en el instante 59?
+
+<details class="exercise-solution">
+<summary>Resolución paso a paso</summary>
+
+:::: {.resolution-body}
+Con SPN ya han terminado C en 20 y B en 50: **dos** en ambos cortes. Con Round Robin, C termina justo en 60: hay **uno** en 60 y **ninguno** en 59. Empezar una ráfaga no cuenta como finalizarla.
+::::
+
+</details>
+:::::
+
+{{< include ../../components/tema5/_script.qmd >}}
+::::::
+
+:::::: {.running-foot}
+Fundamentos de Informática
+
+Tema 5 · Ejercicios
+::::::
+
+:::::::
+
+::: {.lesson-nav}
+[← Anterior](04-prestaciones.qmd)
+
+[Siguiente →](tarjetas.qmd)
+:::

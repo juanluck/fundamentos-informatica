@@ -1,0 +1,124 @@
+---
+title: "5.4 · ¿Cuánto tarda un proceso?"
+sidebar: false
+page-navigation: false
+toc: false
+---
+
+::::::: {.sheet .tema5-sheet}
+
+:::::: {.running-head}
+Tema 5 · Fundamentos de sistemas operativos
+
+5.4
+::::::
+
+:::::: {.opening}
+::::: {.kicker}
+LECCIÓN 5.4
+:::::
+
+# ¿Cuánto tarda un proceso?
+
+::::: {.deck}
+P47 entra en el sistema a las 07:25:48 y termina a las 10:37:03,14. En toda la mañana ha utilizado solo 80 ms de CPU. ¿En qué se han ido las tres horas restantes?
+:::::
+
+::::: {.short-rule}
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 1. Tres instantes, dos preguntas {#tiempos}
+
+Llamaremos $t_i$ al instante de llegada, $t_1$ al comienzo de la primera ejecución del proceso y $t_f$ al instante en que termina. Las tres marcas se leen en el mismo reloj.
+
+- **¿Cuánto tardó en empezar a ejecutarse?** La demora hasta recibir la CPU por primera vez es $t_1-t_i$.
+- **¿Cuánto tardó en completarse?** El tiempo en máquina, también llamado tiempo de retorno, es $t_q=t_f-t_i$. Incluye todo lo que sucede desde que llega hasta que termina.
+
+Los enunciados del tema llaman «tiempo de respuesta» a este segundo intervalo. Para el coeficiente de respuesta usaremos siempre el **tiempo hasta la finalización**.
+::::::
+
+:::::: {.lesson-section}
+## 2. Reconstruir la mañana de P47 {#p47}
+
+Antes de su primera ejecución P47 permanece en la cola de entrada durante 3 h, 6 min y 12 s. A las 10:32:00 empieza a trabajar. Cada fila de la tabla empieza donde termina la anterior.
+
+| Estado de P47 | Duración | Reloj al salir del estado |
+|:--|--:|--:|
+| En cola de entrada | 3 h 6 min 12 s | 10:32:00,00 |
+| Activo | 20 ms | 10:32:00,02 |
+| Bloqueado por E/S | 900 ms | 10:32:00,92 |
+| Preparado | 600 ms | 10:32:01,52 |
+| Activo | 20 ms | 10:32:01,54 |
+| Preparado | 800 ms | 10:32:02,34 |
+| Activo | 20 ms | 10:32:02,36 |
+| Bloqueado por E/S | 5 min | 10:37:02,36 |
+| Preparado | 760 ms | 10:37:03,12 |
+| Activo | 20 ms | 10:37:03,14 |
+
+Tras el segundo tramo de CPU, P47 pasa directamente a preparado. No espera ninguna operación de E/S durante los 800 ms siguientes. Podría calcular si le dieran la CPU.
+
+Agrupemos las filas por el motivo que mantiene a P47 en el sistema. En este ejemplo la espera incluye la cola de entrada, ya que el reloj de P47 comienza antes de su admisión.
+
+| Concepto | Suma en segundos | Total |
+|:--|:--|--:|
+| Espera | 11 172 + 0,60 + 0,80 + 0,76 | 11 174,16 s |
+| CPU | 4 × 0,020 | 0,08 s |
+| E/S | 0,90 + 300 | 300,90 s |
+| Tiempo en máquina | 11 174,16 + 0,08 + 300,90 | **11 475,14 s** |
+
+La suma coincide con la diferencia entre las horas de entrada y salida: **3 h, 11 min y 15,14 s**. Si empezásemos a medir a las 10:32:00, solo contaríamos 195,14 s. Estaríamos respondiendo a otra pregunta.
+::::::
+
+:::::: {.lesson-section}
+## 3. Coeficiente de respuesta {#coeficiente}
+
+El coeficiente $R$ indica cuánto tiempo pasa el proceso en el sistema por cada unidad de tiempo que utiliza la CPU. El denominador suma **todas** sus ráfagas de CPU, sin contar las de otros procesos ni las del SO.
+
+$$
+R=\frac{t_q}{t_{\mathrm{CPU}}}
+ =\frac{t_f-t_i}{t_{\mathrm{CPU}}}.
+$$
+
+Para P47 dividimos 11 475,14 s entre 0,08 s. El resultado es **143 439,25**. Como los segundos se cancelan, el coeficiente no tiene unidades. La mayor contribución procede de la larga cola de entrada. Acelerar únicamente las cuatro ráfagas apenas cambiaría la hora de salida si las esperas se mantuvieran.
+
+::: {.rule-band}
+**Comprobación rápida.** Para un proceso de un solo hilo con tiempo de CPU positivo, $R$ no puede ser menor que 1. Vale 1 si todo el tiempo desde su llegada hasta el fin se dedica a ejecutar el proceso.
+:::
+::::::
+
+:::::: {.lesson-section}
+## 4. ¿Qué mide el rendimiento? {#rendimiento}
+
+Imagina tres procesos que concluyen en los instantes 20, 50 y 90 ms. Al cerrar la observación en 70 ms se han completado **dos**. No contamos el tercero aunque esté utilizando la CPU en ese instante.
+
+En el ejercicio 1 se pide el **número de procesos finalizados** en una ventana fija. Si quisiéramos una tasa, dividiríamos ese número por la duración del intervalo: 2 procesos en 0,07 s equivalen a unos 28,57 procesos por segundo durante ese intervalo.
+
+El rendimiento del conjunto y el coeficiente de un proceso miden cosas diferentes. En el ejercicio 4 las tres políticas terminan el lote en 110 ms. Sin embargo, PB acaba en un instante distinto en cada una.
+::::::
+
+:::::: {.lesson-section}
+## 5. Cómo leer un cronograma
+
+1. Anota las llegadas y la CPU que necesita cada proceso. Marca si el SO cobra también el primer despacho.
+2. En cada decisión considera solo los procesos preparados. Dibuja por separado el tramo del SO y el de ejecución útil.
+3. Descuenta la CPU consumida del trabajo pendiente. Si llega a cero, marca el fin en el **extremo derecho** del tramo.
+4. Para calcular $R$, resta la llegada a ese extremo y divide por la CPU total del proceso. Para medir el rendimiento, cuenta los finales hasta el instante indicado, incluido ese instante.
+
+[Construye los cinco cronogramas de examen](ejercicios.qmd#examen1) y compara tus cálculos con las soluciones.
+::::::
+
+:::::: {.running-foot}
+Fundamentos de Informática
+
+Tema 5 · 5.4
+::::::
+
+:::::::
+
+::: {.lesson-nav}
+[← Anterior](03-algoritmos.qmd)
+
+[Siguiente →](ejercicios.qmd)
+:::

@@ -1,0 +1,122 @@
+---
+title: "5.2 · ¿Cuándo puede ejecutarse un proceso?"
+sidebar: false
+page-navigation: false
+toc: false
+---
+
+::::::: {.sheet .tema5-sheet}
+
+:::::: {.running-head}
+Tema 5 · Fundamentos de sistemas operativos
+
+5.2
+::::::
+
+:::::: {.opening}
+::::: {.kicker}
+LECCIÓN 5.2
+:::::
+
+# ¿Cuándo puede ejecutarse un proceso?
+
+::::: {.deck}
+P1 pide una lectura de disco y P2 empieza a calcular. Al terminar la lectura, P1 ya tiene los datos. ¿Qué le falta para poder continuar?
+:::::
+
+::::: {.short-rule}
+:::::
+::::::
+
+:::::: {.lesson-section}
+## 1. ¿Quién trabaja durante la lectura?
+
+En la **monoprogramación** del ejemplo de clase, la memoria principal alberga el SO y un solo programa de usuario. P1 calcula, solicita una lectura, vuelve a calcular e imprime el resultado. P2 no se admite hasta que P1 termina. Si P1 se bloquea, la CPU se queda sin trabajo de usuario aunque quede memoria libre.
+
+En **multiprogramación** pueden residir varios procesos en memoria. Si P1 se bloquea y P2 está preparado, el SO puede asignar la CPU a P2. El disco sigue atendiendo a P1. Veamos qué cambia con números.
+
+Supongamos que P1 calcula durante 2 ms, espera una lectura de 6 ms y calcula otros 2 ms. P2 solo necesita 4 ms de CPU. Ambos solicitan entrar en el instante 0, se atiende primero a P1 e ignoramos el coste del SO.
+
+![Con dos procesos admitidos, los 4 ms de P2 caben dentro de la lectura de P1.](../../assets/figures/tema5/lectura.svg){fig-alt="En monoprogramación la CPU queda libre de 2 a 8 y P2 termina en 14 ms. En multiprogramación P2 ocupa de 2 a 6 y el último proceso termina en 10 ms."}
+
+En ambos casos P1 acaba en el instante 10. Lo que cambia es el fin de P2: pasa de 14 a 6 ms. El conjunto termina en **10 ms en lugar de 14**. Entre 6 y 8 ms no queda nadie preparado, de modo que incluso con multiprogramación hay un intervalo ocioso.
+::::::
+
+:::::: {.lesson-section}
+## 2. Tres decisiones de planificación {#planificadores}
+
+Preguntar «¿qué proceso entra?» resulta ambiguo. Puede entrar al sistema, regresar a memoria o empezar a utilizar la CPU. En el modelo clásico de las diapositivas cada decisión corresponde a un planificador.
+
+| Plazo | Nombre | Pregunta |
+|:--|:--|:--|
+| Largo | Planificador de trabajos | ¿Qué trabajo pendiente admitimos? |
+| Medio | Intercambiador | ¿Qué proceso suspendemos o devolvemos a memoria principal? |
+| Corto | Planificador de CPU | ¿A cuál de los preparados asignamos ahora la CPU? |
+
+El primero regula cuántos trabajos se admiten. El segundo permite variar cuántos permanecen residentes. El tercero decide con mucha más frecuencia: puede actuar cada vez que termina un turno. El **despachador** lleva a cabo la decisión del planificador a corto plazo.
+
+En monoprogramación todavía hay que elegir el siguiente trabajo al terminar el anterior. Sin embargo, mientras ese único proceso reside en memoria no hay competencia entre procesos de usuario por la CPU y en este esquema sencillo tampoco se intercambian para alternarlos.
+::::::
+
+:::::: {.lesson-section}
+## 3. Sigue a P1 de un estado a otro {#estados}
+
+Antes de ser admitido, el trabajo está en la cola de entrada. Las diapositivas llaman **nonato** a este estado inicial. Tras la admisión, P1 podría ejecutar instrucciones si le dieran la CPU: está **preparado**.
+
+![Estados de un proceso residente. El sentido de cada flecha indica el estado que se alcanza después del suceso.](../../assets/figures/tema5/estados.svg){fig-alt="La admisión conduce a preparado. El despacho lleva a activo. Al agotar el turno se vuelve a preparado; al esperar una lectura se pasa a bloqueado. El fin de la lectura devuelve el proceso a preparado. Desde activo puede concluir."}
+
+| Suceso | Nuevo estado de P1 | ¿Qué le falta? |
+|:--|:--|:--|
+| Lo admite el SO | Preparado | La CPU. |
+| Recibe la CPU | Activo o en ejecución | Nada: ejecuta instrucciones. |
+| Solicita una lectura y debe esperar | Bloqueado | Que termine la E/S. |
+| Termina la lectura | Preparado | Que el planificador vuelva a elegirlo. |
+| Recibe la CPU de nuevo | Activo | Continúa desde el contexto guardado. |
+| Ejecuta su última instrucción y sale | Concluido | Su ejecución ha finalizado. |
+
+Una cancelación o un error también pueden hacer que un proceso concluya. En cambio, si se agota su turno mientras aún puede calcular, pasa de activo a **preparado**. No tiene ninguna operación pendiente que le impida continuar.
+::::::
+
+:::::: {.lesson-section}
+## 4. ¿Puede el SO retirar la CPU? {#apropiacion}
+
+Supón que P1 está calculando y llega P2, de mayor prioridad. Para saber si P2 empieza ahora debemos conocer la política.
+
+- En la **multiprogramación no apropiativa**, P1 conserva la CPU hasta que termina, se bloquea o la cede voluntariamente. Un proceso con una ráfaga muy larga puede hacer esperar a todos los demás.
+- En la **apropiativa**, el SO puede retirar la CPU a P1 aunque todavía tenga trabajo y pueda ejecutarlo. Según la política, el motivo puede ser una prioridad superior o el vencimiento del turno.
+
+Una interrupción permite al SO recuperar el control y tomar una decisión. No obliga a cambiar de proceso. Una petición de E/S que bloquea a P1, por su parte, deja la CPU disponible en **ambos** esquemas.
+::::::
+
+:::::: {.lesson-section}
+## 5. Bloqueo y suspensión {#intercambio}
+
+Si necesitamos liberar memoria principal, el intercambiador puede trasladar un proceso a almacenamiento secundario (*roll-out*). Más adelante puede devolverlo a memoria (*roll-in*). Este intercambio se denomina **swapping**. En el modelo de clase se considera el proceso completo. El movimiento de los datos puede apoyarse en el acceso directo a memoria (DMA).
+
+La presión de memoria es un motivo habitual para suspender procesos. También se puede reducir deliberadamente el número de procesos residentes. Lo que define el intercambio es el traslado, no que se haya agotado el último byte de memoria.
+
+| Situación | Residente | Suspendido en disco |
+|:--|:--|:--|
+| Necesita esperar un suceso | Bloqueado | Bloqueado intercambiado |
+| Ya no espera ningún suceso de E/S | Preparado | Preparado intercambiado |
+
+Sigamos el caso más delicado. P1 espera al disco y el intercambiador lo suspende. La lectura termina mientras sigue suspendido. El suceso que esperaba ya se ha producido: pasa de **bloqueado intercambiado** a **preparado intercambiado**. Cuando vuelve a memoria queda preparado. Solo será activo cuando reciba la CPU.
+
+Si el orden se invierte y P1 regresa a memoria antes de que termine la lectura, vuelve bloqueado. La residencia y la espera de un suceso son dos cuestiones distintas.
+
+[Practica las transiciones](ejercicios.qmd#estados) o [compara los algoritmos que eligen al siguiente proceso](03-algoritmos.qmd).
+::::::
+
+:::::: {.running-foot}
+Fundamentos de Informática
+
+Tema 5 · 5.2
+::::::
+
+:::::::
+
+::: {.lesson-nav}
+[← Anterior](01-procesos.qmd)
+
+[Siguiente →](03-algoritmos.qmd)
+:::
